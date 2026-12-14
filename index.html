@@ -236,7 +236,7 @@
         .dropdown-menu li a:hover::before { transform: scaleY(1); }
 
         /* =========================================
-           PORTADA HERO: DESARMADO EN 9 FIGURAS Y REUNIÓN AL CENTRO
+           PORTADA HERO: POSICIÓN MÁS ARRIBA Y MEJOR APROVECHAMIENTO
            ========================================= */
         .badge-dot {
             display: inline-block; width: 7px; height: 7px; flex-shrink: 0;
@@ -249,7 +249,7 @@
             width: 100vw;
             height: 100vh;
             min-height: 100vh;
-            padding: 80px 10px 10px 10px;
+            padding: 72px 8px 6px 8px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -347,8 +347,8 @@
         .sacred-mandala-wrap {
             position: relative;
             z-index: 15;
-            width: 96%;
-            height: 96%;
+            width: 98%;
+            height: 98%;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -495,7 +495,7 @@
         }
 
         @media (max-width: 768px) {
-            .digital-hero { padding: 78px 6px 8px 6px; height: 100vh; min-height: 100vh; }
+            .digital-hero { padding: 74px 4px 4px 4px; height: 100vh; min-height: 100vh; }
             .digital-placeholder-section { padding: 50px 20px; }
 
             /* MENÚ MÓVIL DESPLEGABLE */
@@ -621,7 +621,7 @@
         </div>
     </nav>
 
-    <!-- PORTADA HERO: DESARMADO EN 9 FIGURAS Y REUNIÓN AL CENTRO CON GIRO RÁPIDO -->
+    <!-- PORTADA HERO: POSICIÓN MÁS ARRIBA Y MEJOR APROVECHAMIENTO -->
     <header class="digital-hero" id="inicio">
         <div class="mandala-stage" id="mandalaStage"></div>
     </header>
@@ -891,19 +891,23 @@
             let mainExpanded = false;
             let mainAngle = 0;
             let mainVelocity = 0.55;
+            let mainTargetY = 0;
             let detachedCount = 0;
             let reunitedAtCenter = false;
             const detachedNodes = [];
 
             function computeDetachedLayout(count) {
                 const w = stage.clientWidth || window.innerWidth;
-                const h = stage.clientHeight || (window.innerHeight - 90);
+                const h = stage.clientHeight || (window.innerHeight - 74);
+                const isMobile = window.innerWidth <= 768;
 
                 const cols = 3;
                 const rows = 3;
                 const cellW = w / cols;
                 const cellH = h / rows;
-                const size = Math.max(58, Math.min(cellW, cellH) * 0.86);
+                const scaleFactor = isMobile ? 0.92 : 0.90;
+                const size = Math.max(64, Math.min(cellW, cellH) * scaleFactor);
+                const shiftY = -Math.min(h * 0.04, 24);
 
                 const positions = [];
                 for (let i = 0; i < count; i++) {
@@ -914,7 +918,7 @@
 
                     positions.push({
                         x: centerColOffset * cellW,
-                        y: centerRowOffset * cellH
+                        y: centerRowOffset * cellH + shiftY
                     });
                 }
 
@@ -923,17 +927,19 @@
 
             function refreshLayout() {
                 const w = stage.clientWidth || window.innerWidth;
-                const h = stage.clientHeight || (window.innerHeight - 90);
+                const h = stage.clientHeight || (window.innerHeight - 74);
                 const allDetached = detachedCount >= nineFigures.length;
-                const centerSize = Math.min(w * 0.92, h * 0.92);
+                const centerSize = Math.min(w * 0.96, h * 0.96);
+                const centerShiftY = -Math.min(h * 0.045, 28);
 
                 if (mainBox) {
                     const mainSize = allDetached
                         ? 0
                         : (mainExpanded
                             ? centerSize
-                            : Math.min(w * 0.42, h * 0.42, 220));
+                            : Math.min(w * 0.46, h * 0.46, 240));
 
+                    mainTargetY = centerShiftY;
                     mainBox.style.width = `${mainSize.toFixed(1)}px`;
                     mainBox.style.height = `${mainSize.toFixed(1)}px`;
                     mainBox.style.opacity = allDetached ? '0' : '1';
@@ -944,7 +950,7 @@
                     if (reunitedAtCenter) {
                         detachedNodes.forEach(node => {
                             node.targetX = 0;
-                            node.targetY = 0;
+                            node.targetY = centerShiftY;
                             node.boxEl.style.width = `${centerSize.toFixed(1)}px`;
                             node.boxEl.style.height = `${centerSize.toFixed(1)}px`;
                         });
@@ -1020,9 +1026,9 @@
                     boxEl: boxEl,
                     wrapEl: wrapEl,
                     x: 0,
-                    y: 0,
+                    y: mainTargetY,
                     targetX: 0,
-                    targetY: 0,
+                    targetY: mainTargetY,
                     angle: mainAngle + partIndex * 22,
                     velocity: spec.baseSpeed * 4.5,
                     baseSpeed: spec.baseSpeed,
@@ -1148,12 +1154,10 @@
                 if (detachedCount < nineFigures.length) {
                     peelNextFigure();
                 } else if (!reunitedAtCenter) {
-                    // Al siguiente clic después de separarse las 9, se reúnen al centro girando cada una por separado
                     reunitedAtCenter = true;
                     refreshLayout();
                     boostAllDetached(16);
                 } else {
-                    // Ya reunidas al centro: cada clic las hace girar rápido por separado
                     boostAllDetached(18);
                 }
             });
@@ -1180,7 +1184,7 @@
                         }
                     }
                     mainWrap.style.transform = `rotate(${mainAngle.toFixed(2)}deg)`;
-                    mainBox.style.transform = `translate(-50%, -50%) translate3d(0px, 0px, 0px)`;
+                    mainBox.style.transform = `translate(-50%, -50%) translate3d(0px, ${mainTargetY.toFixed(1)}px, 0px)`;
                 }
 
                 for (let i = 0; i < detachedNodes.length; i++) {
