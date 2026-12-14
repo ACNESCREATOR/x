@@ -509,7 +509,7 @@
         }
 
         @media (max-width: 768px) {
-            .digital-hero { padding: 76px 6px 6px 6px; height: 100vh; min-height: 100vh; }
+            .digital-hero { padding: 74px 4px 4px 4px; height: 100vh; min-height: 100vh; }
             .digital-placeholder-section { padding: 50px 20px; }
 
             /* MENÚ MÓVIL DESPLEGABLE */
@@ -711,7 +711,7 @@
             if (!hero || !stage) return;
 
             const figureStepMs = 360;
-            const maxSpeed = 120;
+            const maxSpeed = 180;
 
             const nineFigures = [
                 {
@@ -912,16 +912,16 @@
 
             function computeDetachedLayout(count) {
                 const w = stage.clientWidth || window.innerWidth;
-                const h = stage.clientHeight || (window.innerHeight - 90);
+                const h = stage.clientHeight || (window.innerHeight - 74);
                 const isMobile = window.innerWidth <= 768;
 
                 const cols = 3;
                 const rows = 3;
                 const cellW = w / cols;
-                const cellH = h / rows;
-                const scaleFactor = isMobile ? 0.89 : 0.86;
-                const shiftY = isMobile ? -Math.min(h * 0.025, 14) : 0;
-                const size = Math.max(58, Math.min(cellW, cellH) * scaleFactor);
+                const rowStep = isMobile ? (h / rows) * 0.84 : (h / rows);
+                const scaleFactor = isMobile ? 0.92 : 0.86;
+                const shiftY = isMobile ? -Math.min(h * 0.055, 34) : 0;
+                const size = Math.max(60, Math.min(cellW, h / rows) * scaleFactor);
 
                 const positions = [];
                 for (let i = 0; i < count; i++) {
@@ -932,7 +932,7 @@
 
                     positions.push({
                         x: centerColOffset * cellW,
-                        y: centerRowOffset * cellH + shiftY
+                        y: centerRowOffset * rowStep + shiftY
                     });
                 }
 
@@ -941,11 +941,11 @@
 
             function refreshLayout() {
                 const w = stage.clientWidth || window.innerWidth;
-                const h = stage.clientHeight || (window.innerHeight - 90);
+                const h = stage.clientHeight || (window.innerHeight - 74);
                 const isMobile = window.innerWidth <= 768;
                 const allDetached = detachedCount >= nineFigures.length;
                 const centerSize = Math.min(w * 0.92, h * 0.92);
-                const centerShiftY = isMobile ? -Math.min(h * 0.028, 16) : 0;
+                const centerShiftY = isMobile ? -Math.min(h * 0.055, 34) : 0;
 
                 if (mainBox) {
                     const mainSize = allDetached
@@ -1008,7 +1008,7 @@
             function boostAllDetached(extraBoost) {
                 detachedNodes.forEach((n, idx) => {
                     const dir = n.baseSpeed >= 0 ? 1 : -1;
-                    const mult = 1 + (idx % 4) * 0.35;
+                    const mult = 1 + (idx % 4) * 0.4;
                     const nextAbs = Math.min(maxSpeed, Math.abs(n.velocity) + extraBoost * mult);
                     n.velocity = nextAbs * dir;
                 });
@@ -1081,7 +1081,7 @@
                     node.lastAngle = pointerAngle(pt.x, pt.y);
 
                     if (reunitedAtCenter) {
-                        boostAllDetached(26);
+                        boostAllDetached(38);
                     } else {
                         const sign = node.velocity >= 0 ? 1 : -1;
                         node.velocity = Math.min(maxSpeed, Math.abs(node.velocity) + 12) * sign;
@@ -1106,9 +1106,9 @@
                         if (reunitedAtCenter) {
                             detachedNodes.forEach(item => {
                                 const dir = item.baseSpeed >= 0 ? 1 : -1;
-                                const signedDelta = delta * 2.2 * dir;
+                                const signedDelta = delta * 2.4 * dir;
                                 item.angle += signedDelta;
-                                item.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, item.velocity + signedDelta * 0.9));
+                                item.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, item.velocity + signedDelta * 1.0));
                             });
                         } else {
                             node.angle += delta * 1.6;
@@ -1171,9 +1171,9 @@
                 } else if (!reunitedAtCenter) {
                     reunitedAtCenter = true;
                     refreshLayout();
-                    boostAllDetached(32);
+                    boostAllDetached(48);
                 } else {
-                    boostAllDetached(36);
+                    boostAllDetached(55);
                 }
             });
 
