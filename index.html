@@ -236,7 +236,7 @@
         .dropdown-menu li a:hover::before { transform: scaleY(1); }
 
         /* =========================================
-           PORTADA HERO: POSICIÓN MÁS ARRIBA Y MEJOR APROVECHAMIENTO
+           PORTADA HERO: FONDO RECOMENDADO Y GIRO FINAL RÁPIDO
            ========================================= */
         .badge-dot {
             display: inline-block; width: 7px; height: 7px; flex-shrink: 0;
@@ -249,16 +249,30 @@
             width: 100vw;
             height: 100vh;
             min-height: 100vh;
-            padding: 72px 8px 6px 8px;
+            padding: 80px 10px 10px 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: #000000;
+            background:
+                radial-gradient(circle at 50% 48%, rgba(7, 97, 181, 0.16) 0%, rgba(0, 255, 247, 0.04) 32%, rgba(0, 0, 0, 0.96) 72%, #000000 100%),
+                linear-gradient(to right, rgba(0, 255, 247, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 247, 0.03) 1px, transparent 1px),
+                #000000;
+            background-size: 100% 100%, 48px 48px, 48px 48px, 100% 100%;
             overflow: hidden;
             cursor: pointer;
             -webkit-user-select: none;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
+        }
+
+        .digital-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 4;
+            background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.72) 100%);
         }
 
         .mandala-stage {
@@ -347,8 +361,8 @@
         .sacred-mandala-wrap {
             position: relative;
             z-index: 15;
-            width: 98%;
-            height: 98%;
+            width: 96%;
+            height: 96%;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -360,7 +374,7 @@
             width: 100%;
             height: 100%;
             overflow: visible;
-            filter: drop-shadow(0 0 14px rgba(0, 255, 247, 0.32));
+            filter: drop-shadow(0 0 16px rgba(0, 255, 247, 0.36));
         }
 
         .mandala-figure {
@@ -495,7 +509,7 @@
         }
 
         @media (max-width: 768px) {
-            .digital-hero { padding: 74px 4px 4px 4px; height: 100vh; min-height: 100vh; }
+            .digital-hero { padding: 76px 6px 6px 6px; height: 100vh; min-height: 100vh; }
             .digital-placeholder-section { padding: 50px 20px; }
 
             /* MENÚ MÓVIL DESPLEGABLE */
@@ -621,7 +635,7 @@
         </div>
     </nav>
 
-    <!-- PORTADA HERO: POSICIÓN MÁS ARRIBA Y MEJOR APROVECHAMIENTO -->
+    <!-- PORTADA HERO: FONDO RECOMENDADO Y GIRO FINAL RÁPIDO -->
     <header class="digital-hero" id="inicio">
         <div class="mandala-stage" id="mandalaStage"></div>
     </header>
@@ -697,7 +711,7 @@
             if (!hero || !stage) return;
 
             const figureStepMs = 360;
-            const maxSpeed = 68;
+            const maxSpeed = 120;
 
             const nineFigures = [
                 {
@@ -898,16 +912,16 @@
 
             function computeDetachedLayout(count) {
                 const w = stage.clientWidth || window.innerWidth;
-                const h = stage.clientHeight || (window.innerHeight - 74);
+                const h = stage.clientHeight || (window.innerHeight - 90);
                 const isMobile = window.innerWidth <= 768;
 
                 const cols = 3;
                 const rows = 3;
                 const cellW = w / cols;
                 const cellH = h / rows;
-                const scaleFactor = isMobile ? 0.92 : 0.90;
-                const size = Math.max(64, Math.min(cellW, cellH) * scaleFactor);
-                const shiftY = -Math.min(h * 0.04, 24);
+                const scaleFactor = isMobile ? 0.89 : 0.86;
+                const shiftY = isMobile ? -Math.min(h * 0.025, 14) : 0;
+                const size = Math.max(58, Math.min(cellW, cellH) * scaleFactor);
 
                 const positions = [];
                 for (let i = 0; i < count; i++) {
@@ -927,17 +941,18 @@
 
             function refreshLayout() {
                 const w = stage.clientWidth || window.innerWidth;
-                const h = stage.clientHeight || (window.innerHeight - 74);
+                const h = stage.clientHeight || (window.innerHeight - 90);
+                const isMobile = window.innerWidth <= 768;
                 const allDetached = detachedCount >= nineFigures.length;
-                const centerSize = Math.min(w * 0.96, h * 0.96);
-                const centerShiftY = -Math.min(h * 0.045, 28);
+                const centerSize = Math.min(w * 0.92, h * 0.92);
+                const centerShiftY = isMobile ? -Math.min(h * 0.028, 16) : 0;
 
                 if (mainBox) {
                     const mainSize = allDetached
                         ? 0
                         : (mainExpanded
                             ? centerSize
-                            : Math.min(w * 0.46, h * 0.46, 240));
+                            : Math.min(w * 0.42, h * 0.42, 220));
 
                     mainTargetY = centerShiftY;
                     mainBox.style.width = `${mainSize.toFixed(1)}px`;
@@ -993,7 +1008,7 @@
             function boostAllDetached(extraBoost) {
                 detachedNodes.forEach((n, idx) => {
                     const dir = n.baseSpeed >= 0 ? 1 : -1;
-                    const mult = 1 + (idx % 4) * 0.22;
+                    const mult = 1 + (idx % 4) * 0.35;
                     const nextAbs = Math.min(maxSpeed, Math.abs(n.velocity) + extraBoost * mult);
                     n.velocity = nextAbs * dir;
                 });
@@ -1066,10 +1081,10 @@
                     node.lastAngle = pointerAngle(pt.x, pt.y);
 
                     if (reunitedAtCenter) {
-                        boostAllDetached(14);
+                        boostAllDetached(26);
                     } else {
                         const sign = node.velocity >= 0 ? 1 : -1;
-                        node.velocity = Math.min(maxSpeed, Math.abs(node.velocity) + 10) * sign;
+                        node.velocity = Math.min(maxSpeed, Math.abs(node.velocity) + 12) * sign;
                     }
                 }
 
@@ -1091,9 +1106,9 @@
                         if (reunitedAtCenter) {
                             detachedNodes.forEach(item => {
                                 const dir = item.baseSpeed >= 0 ? 1 : -1;
-                                const signedDelta = delta * 1.6 * dir;
+                                const signedDelta = delta * 2.2 * dir;
                                 item.angle += signedDelta;
-                                item.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, item.velocity + signedDelta * 0.6));
+                                item.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, item.velocity + signedDelta * 0.9));
                             });
                         } else {
                             node.angle += delta * 1.6;
@@ -1156,9 +1171,9 @@
                 } else if (!reunitedAtCenter) {
                     reunitedAtCenter = true;
                     refreshLayout();
-                    boostAllDetached(16);
+                    boostAllDetached(32);
                 } else {
-                    boostAllDetached(18);
+                    boostAllDetached(36);
                 }
             });
 
@@ -1194,7 +1209,7 @@
                     if (!n.isDragging) {
                         const minSpd = Math.abs(n.baseSpeed);
                         if (Math.abs(n.velocity) > minSpd) {
-                            n.velocity *= 0.988;
+                            n.velocity *= reunitedAtCenter ? 0.992 : 0.988;
                             if (Math.abs(n.velocity) < minSpd) {
                                 n.velocity = minSpd * (n.velocity >= 0 ? 1 : -1);
                             }
