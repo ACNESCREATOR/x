@@ -236,7 +236,7 @@
         .dropdown-menu li a:hover::before { transform: scaleY(1); }
 
         /* =========================================
-           PORTADA HERO: HASTA 12 MANDALAS SEPARADOS
+           PORTADA HERO: ESCALADO RESPONSIVO SIN ENCIMARSE
            ========================================= */
         .badge-dot {
             display: inline-block; width: 7px; height: 7px; flex-shrink: 0;
@@ -249,7 +249,7 @@
             width: 100vw;
             height: 100vh;
             min-height: 100vh;
-            padding: 82px 18px 18px 18px;
+            padding: 80px 10px 10px 10px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -277,16 +277,16 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            width: 210px;
-            height: 210px;
+            width: 220px;
+            height: 220px;
             cursor: pointer;
             touch-action: none;
             outline: none;
             -webkit-tap-highlight-color: transparent;
             transform: translate(-50%, -50%) translate3d(0px, 0px, 0px);
             transition:
-                width 1.1s cubic-bezier(0.22, 1, 0.36, 1),
-                height 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+                width 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.9s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform, width, height;
         }
 
@@ -345,8 +345,8 @@
         .sacred-mandala-wrap {
             position: relative;
             z-index: 15;
-            width: 92%;
-            height: 92%;
+            width: 96%;
+            height: 96%;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -492,7 +492,7 @@
         }
 
         @media (max-width: 768px) {
-            .digital-hero { padding: 80px 10px 14px 10px; height: 100vh; min-height: 100vh; }
+            .digital-hero { padding: 78px 6px 8px 6px; height: 100vh; min-height: 100vh; }
             .digital-placeholder-section { padding: 50px 20px; }
 
             /* MENÚ MÓVIL DESPLEGABLE */
@@ -618,7 +618,7 @@
         </div>
     </nav>
 
-    <!-- PORTADA HERO: HASTA 12 MANDALAS BIEN REPARTIDOS Y SEPARADOS -->
+    <!-- PORTADA HERO: ESCALADO RESPONSIVO HASTA 12 MANDALAS -->
     <header class="digital-hero" id="inicio">
         <div class="mandala-stage" id="mandalaStage"></div>
     </header>
@@ -686,7 +686,7 @@
 
     <!-- SCRIPTS -->
     <script>
-        // MANDALAS: INICIA TRAS EL PRELOADER + CAPAS INDEPENDIENTES + DUPLICACIÓN EN 2s HASTA 12 CON MAYOR SEPARACIÓN
+        // MANDALAS: INICIA TRAS EL PRELOADER + CAPAS INDEPENDIENTES + DUPLICACIÓN EN 2s HASTA 12 CON ESCALADO RESPONSIVO SIN AMONTONARSE
         (function() {
             const stage = document.getElementById('mandalaStage');
             const preloader = document.getElementById('acnes-preloader');
@@ -762,6 +762,16 @@
             let soloExpanded = false;
             const mandalas = [];
 
+            function getGridDimensions(count, isMobile) {
+                if (count <= 1) return { cols: 1, rows: 1 };
+                if (count === 2) return isMobile ? { cols: 1, rows: 2 } : { cols: 2, rows: 1 };
+                if (count <= 4) return { cols: 2, rows: 2 };
+                if (count <= 6) return isMobile ? { cols: 2, rows: 3 } : { cols: 3, rows: 2 };
+                if (count <= 8) return isMobile ? { cols: 2, rows: 4 } : { cols: 4, rows: 2 };
+                if (count === 9) return { cols: 3, rows: 3 };
+                return isMobile ? { cols: 3, rows: 4 } : { cols: 4, rows: 3 };
+            }
+
             function computeLayout(count) {
                 const w = stage.clientWidth || window.innerWidth;
                 const h = stage.clientHeight || (window.innerHeight - 90);
@@ -769,49 +779,19 @@
 
                 if (count === 1) {
                     const size = soloExpanded
-                        ? Math.min(w * 0.94, h * 0.94)
-                        : Math.min(w * 0.42, h * 0.42, 220);
+                        ? Math.min(w * 0.96, h * 0.96)
+                        : Math.min(w * 0.44, h * 0.44, 230);
                     return {
                         size: size,
                         positions: [{ x: 0, y: 0 }]
                     };
                 }
 
-                if (count === 2) {
-                    const size = Math.min(w * (isMobile ? 0.42 : 0.43), h * (isMobile ? 0.46 : 0.72));
-                    const offsetX = Math.max(size * 0.62, w * (isMobile ? 0.24 : 0.255));
-                    return {
-                        size: size,
-                        positions: [
-                            { x: -offsetX, y: 0 },
-                            { x: offsetX, y: 0 }
-                        ]
-                    };
-                }
-
-                let cols = 3;
-                let rows = 1;
-                if (count === 3) {
-                    cols = isMobile ? 2 : 3;
-                    rows = Math.ceil(count / cols);
-                } else if (count === 4) {
-                    cols = 2;
-                    rows = 2;
-                } else if (count <= 6) {
-                    cols = isMobile ? 2 : 3;
-                    rows = Math.ceil(count / cols);
-                } else if (count <= 9) {
-                    cols = 3;
-                    rows = 3;
-                } else {
-                    cols = isMobile ? 3 : 4;
-                    rows = Math.ceil(count / cols);
-                }
-
+                const { cols, rows } = getGridDimensions(count, isMobile);
                 const cellW = w / cols;
                 const cellH = h / rows;
-                const gapFactor = 0.76;
-                const size = Math.min(cellW * gapFactor, cellH * gapFactor);
+                // Margen seguro entre mandalas para que crezcan amplios sin amontonarse
+                const size = Math.max(48, Math.min(cellW, cellH) * 0.84);
 
                 const positions = [];
                 for (let i = 0; i < count; i++) {
