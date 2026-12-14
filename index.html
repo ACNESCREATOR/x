@@ -49,13 +49,18 @@
     </script>
 
     <!-- Fuentes Google -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
     <!-- FontAwesome para iconos -->
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
     <style>
+        :root {
+            --bg-deep: #050505;
+            --accent-tech: #00fff7;
+        }
+
         /* =========================================
            ESTILOS GENERALES
            ========================================= */
@@ -225,7 +230,7 @@
         .dropdown-menu li a:hover::before { transform: scaleY(1); }
 
         /* =========================================
-           SECCIÓN BASE TEMPORAL (PARA IR CAMBIANDO)
+           PORTADA HERO: MANDALAS DE GEOMETRÍA SAGRADA
            ========================================= */
         .badge-dot {
             display: inline-block; width: 7px; height: 7px; flex-shrink: 0;
@@ -234,35 +239,200 @@
         }
 
         .digital-hero {
-            min-height: 85vh;
-            padding: 130px 40px 80px 40px;
+            position: relative;
+            min-height: 100vh;
+            padding: 86px 20px 36px 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            text-align: center;
-            background: radial-gradient(circle at top, rgba(0, 255, 247, 0.12) 0%, #000000 70%);
+            background-color: var(--bg-deep);
+            overflow: hidden;
+            -webkit-user-select: none;
+            user-select: none;
         }
 
-        .digital-hero-inner {
-            max-width: 900px;
+        .frosted-glass-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
         }
 
-        .digital-hero h1 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(2.1rem, 4vw, 3.8rem);
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 20px;
+        .glow-light {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.25;
+            animation: moveGlow 15s infinite alternate ease-in-out;
         }
 
-        .digital-hero p {
-            color: #cccccc;
-            font-size: 1.05rem;
-            line-height: 1.65;
-            max-width: 720px;
-            margin: 0 auto 30px auto;
+        .glow-1 { width: 500px; height: 500px; background: #00fff7; top: -10%; left: -10%; }
+        .glow-2 { width: 450px; height: 450px; background: #0761b5; bottom: -10%; right: -5%; animation-delay: -5s; }
+
+        @keyframes moveGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(80px, 50px) scale(1.1); }
         }
 
+        .frosted-texture {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            background: rgba(5, 5, 5, 0.6);
+            z-index: 2;
+        }
+
+        .triangle-stage {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 82vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* CADA NODO DEL TRIÁNGULO TIENE SU PROPIA ROTACIÓN INDEPENDIENTE */
+        .mandala-node-box {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 240px;
+            height: 240px;
+            cursor: pointer;
+            touch-action: none;
+            transform: translate(-50%, -50%) translate3d(0px, 0px, 0px) scale(1);
+            transition:
+                width 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+                height 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.65s ease;
+            will-change: transform, width, height, opacity;
+        }
+
+        .mandala-node-box--primary.hero-hub--expanded {
+            width: min(82vw, 76vh);
+            height: min(82vw, 76vh);
+        }
+
+        .mandala-node-box--secondary {
+            width: min(34vw, 31vh);
+            height: min(34vw, 31vh);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .mandala-node-box--secondary.is-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mandala-node-box--primary.is-triangled {
+            width: min(34vw, 31vh);
+            height: min(34vw, 31vh);
+        }
+
+        .mandala-node-box:active {
+            cursor: grabbing;
+        }
+
+        /* ANIMACIÓN DE CARGADOR (SE QUITA CUANDO CRECE A LOS 3 SEGUNDOS) */
+        .loader-rings {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            transition: opacity 0.65s ease, transform 0.85s ease;
+        }
+
+        .loader-rings.loader-rings--done {
+            opacity: 0;
+            transform: scale(1.25);
+        }
+
+        .loader-ring {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 255, 247, 0.05);
+            border-top: 3px solid var(--accent-tech);
+            border-right: 3px solid var(--accent-tech);
+            box-shadow: 0 0 25px rgba(0, 255, 247, 0.4), inset 0 0 15px rgba(0, 255, 247, 0.1);
+            animation: spinRing 1.5s linear infinite;
+            z-index: 10;
+        }
+
+        .loader-ring-inner {
+            position: absolute;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 2px solid #ffffff;
+            animation: spinRingReverse 2.5s linear infinite;
+            z-index: 9;
+            opacity: 0.5;
+        }
+
+        @keyframes spinRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes spinRingReverse {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* MANDALA DE GEOMETRÍA SAGRADA ROTATORIO */
+        .sacred-mandala-wrap {
+            position: relative;
+            z-index: 15;
+            width: 84%;
+            height: 84%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .sacred-mandala-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            filter: drop-shadow(0 0 14px rgba(0, 255, 247, 0.32));
+        }
+
+        .sacred-line-cyan {
+            stroke: #00fff7;
+            fill: none;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .sacred-line-blue {
+            stroke: #1c88e5;
+            fill: none;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .sacred-line-soft {
+            stroke: rgba(255, 255, 255, 0.45);
+            fill: none;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .sacred-node {
+            fill: #00fff7;
+        }
+
+        /* =========================================
+           SECCIONES BASE TEMPORALES (PARA IR CAMBIANDO)
+           ========================================= */
         .digital-placeholder-section {
             padding: 70px 40px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -357,7 +527,15 @@
         }
 
         @media (max-width: 768px) {
-            .digital-hero { padding: 110px 20px 60px 20px; min-height: auto; }
+            .digital-hero { padding: 84px 12px 28px 12px; min-height: 92vh; }
+            .triangle-stage { min-height: 76vh; }
+            .mandala-node-box { width: 190px; height: 190px; }
+            .mandala-node-box--primary.hero-hub--expanded { width: min(90vw, 62vh); height: min(90vw, 62vh); }
+            .mandala-node-box--secondary,
+            .mandala-node-box--primary.is-triangled {
+                width: min(40vw, 24vh);
+                height: min(40vw, 24vh);
+            }
             .digital-placeholder-section { padding: 50px 20px; }
 
             /* MENÚ MÓVIL DESPLEGABLE */
@@ -444,7 +622,7 @@
     <!-- BARRA DE NAVEGACIÓN -->
     <nav class="navbar">
         <a href="#" class="nav-logo">
-            <img src="./ACNES (1).png" alt="Logo ACNES Digital">
+            <img src="https://acnesdigital.com/imagenes/ACDIGI.png" alt="Logo ACNES Digital">
         </a>
 
         <ul class="nav-menu">
@@ -483,17 +661,38 @@
         </div>
     </nav>
 
-    <!-- CONTENIDO BASE DE ACNES DIGITAL (LISTO PARA IR CAMBIANDO) -->
+    <!-- PORTADA HERO: MANDALAS DE GEOMETRÍA SAGRADA -->
     <header class="digital-hero" id="inicio">
-        <div class="digital-hero-inner">
-            <h1>ACNES Digital</h1>
-            <p>Base de inicio con la tipografía, barra de navegación y pie de página listos para ir construyendo las secciones de tu sitio en servidor privado.</p>
-            <a href="https://wa.me/5521913826?text=Hola%20ACNES%20Digital%2C%20me%20gustaria%20cotizar%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="btn-cotizar">
-                Cotizar vía <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i>
-            </a>
+        <!-- FONDO TECNOLÓGICO DE VIDRIO ESMERILADO -->
+        <div class="frosted-glass-bg">
+            <div class="glow-light glow-1"></div>
+            <div class="glow-light glow-2"></div>
+            <div class="frosted-texture"></div>
+        </div>
+
+        <div class="triangle-stage" id="triangleStage">
+            <!-- MANDALA 1 (ORIGINAL / SUPERIOR DEL TRIÁNGULO) -->
+            <div class="mandala-node-box mandala-node-box--primary" id="mandalaPrimary">
+                <div class="loader-rings" id="loaderRings">
+                    <div class="loader-ring"></div>
+                    <div class="loader-ring-inner"></div>
+                </div>
+                <div class="sacred-mandala-wrap" id="mandalaWrapPrimary"></div>
+            </div>
+
+            <!-- MANDALA 2 (INFERIOR IZQUIERDA DEL TRIÁNGULO) -->
+            <div class="mandala-node-box mandala-node-box--secondary" id="mandalaLeft">
+                <div class="sacred-mandala-wrap" id="mandalaWrapLeft"></div>
+            </div>
+
+            <!-- MANDALA 3 (INFERIOR DERECHA DEL TRIÁNGULO) -->
+            <div class="mandala-node-box mandala-node-box--secondary" id="mandalaRight">
+                <div class="sacred-mandala-wrap" id="mandalaWrapRight"></div>
+            </div>
         </div>
     </header>
 
+    <!-- SECCIONES BASE TEMPORALES (PARA IR CAMBIANDO) -->
     <section class="digital-placeholder-section" id="servicios">
         <div class="digital-placeholder-container">
             <h2>Servicios Digitales</h2>
@@ -520,7 +719,7 @@
         <div class="footer-container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <img src="./ACNES (1).png" alt="Logo ACNES Digital" class="footer-logo">
+                    <img src="https://acnesdigital.com/imagenes/ACDIGI.png" alt="Logo ACNES Digital" class="footer-logo">
                     <p class="footer-desc">Soluciones digitales, desarrollo web, posicionamiento y comunicación visual para impulsar tu marca en internet.</p>
                     <span class="footer-tagline">Descubre tu brillo / Discover your brilliance.<span class="badge-dot"></span></span>
                 </div>
@@ -565,6 +764,284 @@
                 }
             }, 800);
         });
+
+        // MANDALAS DE GEOMETRÍA SAGRADA: IMPULSO SIN FRENAR, DESPLIEGUE EN TRIÁNGULO TRAS 3s RÁPIDOS Y ROTACIÓN INDEPENDIENTE
+        (function() {
+            const stage = document.getElementById('triangleStage');
+            const primaryBox = document.getElementById('mandalaPrimary');
+            const leftBox = document.getElementById('mandalaLeft');
+            const rightBox = document.getElementById('mandalaRight');
+            const loaderRings = document.getElementById('loaderRings');
+            if (!stage || !primaryBox || !leftBox || !rightBox) return;
+
+            const mandalaSvgMarkup = `
+                <svg class="sacred-mandala-svg" viewBox="-220 -220 440 440" xmlns="http://www.w3.org/2000/svg" aria-label="Mandala de geometría sagrada">
+                    <circle class="sacred-line-cyan" cx="0" cy="0" r="196" stroke-width="1.3" />
+                    <circle class="sacred-line-soft" cx="0" cy="0" r="182" stroke-width="0.9" stroke-dasharray="4 6" />
+                    <circle class="sacred-line-blue" cx="0" cy="0" r="150" stroke-width="1.2" />
+                    <circle class="sacred-line-cyan" cx="0" cy="0" r="112" stroke-width="1.2" />
+                    <circle class="sacred-line-blue" cx="0" cy="0" r="74" stroke-width="1.2" />
+                    <circle class="sacred-line-cyan" cx="0" cy="0" r="36" stroke-width="1.4" />
+
+                    <polygon class="sacred-line-cyan" points="0,-150 129.9,-75 129.9,75 0,150 -129.9,75 -129.9,-75" stroke-width="1.2" />
+                    <polygon class="sacred-line-blue" points="0,150 129.9,75 129.9,-75 0,-150 -129.9,-75 -129.9,75" transform="rotate(30)" stroke-width="1.1" />
+                    <polygon class="sacred-line-soft" points="0,-112 97,-56 97,56 0,112 -97,56 -97,-56" stroke-width="1" />
+
+                    <circle class="sacred-line-cyan" cx="0" cy="-74" r="74" stroke-width="1.1" />
+                    <circle class="sacred-line-cyan" cx="64.08" cy="-37" r="74" stroke-width="1.1" />
+                    <circle class="sacred-line-cyan" cx="64.08" cy="37" r="74" stroke-width="1.1" />
+                    <circle class="sacred-line-cyan" cx="0" cy="74" r="74" stroke-width="1.1" />
+                    <circle class="sacred-line-cyan" cx="-64.08" cy="37" r="74" stroke-width="1.1" />
+                    <circle class="sacred-line-cyan" cx="-64.08" cy="-37" r="74" stroke-width="1.1" />
+
+                    <g class="sacred-line-soft" stroke-width="0.8">
+                        <line x1="0" y1="-196" x2="0" y2="196" />
+                        <line x1="-196" y1="0" x2="196" y2="0" />
+                        <line x1="-138.6" y1="-138.6" x2="138.6" y2="138.6" />
+                        <line x1="138.6" y1="-138.6" x2="-138.6" y2="138.6" />
+                        <line x1="-98" y1="-169.7" x2="98" y2="169.7" />
+                        <line x1="98" y1="-169.7" x2="-98" y2="169.7" />
+                        <line x1="-169.7" y1="-98" x2="169.7" y2="98" />
+                        <line x1="169.7" y1="-98" x2="-169.7" y2="98" />
+                    </g>
+
+                    <g class="sacred-node">
+                        <circle cx="0" cy="0" r="4" />
+                        <circle cx="0" cy="-196" r="3.5" />
+                        <circle cx="0" cy="196" r="3.5" />
+                        <circle cx="-196" cy="0" r="3.5" />
+                        <circle cx="196" cy="0" r="3.5" />
+                        <circle cx="0" cy="-150" r="3" />
+                        <circle cx="129.9" cy="-75" r="3" />
+                        <circle cx="129.9" cy="75" r="3" />
+                        <circle cx="0" cy="150" r="3" />
+                        <circle cx="-129.9" cy="75" r="3" />
+                        <circle cx="-129.9" cy="-75" r="3" />
+                    </g>
+                </svg>
+            `;
+
+            const wrapPrimary = document.getElementById('mandalaWrapPrimary');
+            const wrapLeft = document.getElementById('mandalaWrapLeft');
+            const wrapRight = document.getElementById('mandalaWrapRight');
+            wrapPrimary.innerHTML = mandalaSvgMarkup;
+            wrapLeft.innerHTML = mandalaSvgMarkup;
+            wrapRight.innerHTML = mandalaSvgMarkup;
+
+            // Hacer grande la mandala principal a los 3 segundos y quitar cargador
+            setTimeout(function() {
+                primaryBox.classList.add('hero-hub--expanded');
+                if (loaderRings) {
+                    loaderRings.classList.add('loader-rings--done');
+                }
+            }, 3000);
+
+            const baseSpeed = 0.25;
+            const fastThreshold = 4.5;
+            const maxSpeed = 38;
+            const requiredFastMs = 3000;
+
+            let triangleFormed = false;
+            let fastAccumulatedMs = 0;
+            let lastFrameTime = performance.now();
+
+            // Coordenadas actuales de posición (x, y) en el escenario para animar caída y acomodo en triángulo
+            const posState = {
+                pX: 0, pY: 0,
+                lX: 0, lY: -120,
+                rX: 0, rY: -120
+            };
+
+            function getTriangleTargets() {
+                const rect = stage.getBoundingClientRect();
+                const isMobile = window.innerWidth <= 768;
+                const spreadX = Math.min(rect.width * (isMobile ? 0.24 : 0.23), isMobile ? 150 : 270);
+                const topY = -Math.min(rect.height * (isMobile ? 0.21 : 0.22), isMobile ? 145 : 195);
+                const bottomY = Math.min(rect.height * (isMobile ? 0.21 : 0.22), isMobile ? 145 : 195);
+
+                return {
+                    top: { x: 0, y: topY },
+                    left: { x: -spreadX, y: bottomY },
+                    right: { x: spreadX, y: bottomY }
+                };
+            }
+
+            function triggerTriangleFormation() {
+                if (triangleFormed) return;
+                triangleFormed = true;
+
+                primaryBox.classList.add('is-triangled');
+                leftBox.classList.add('is-visible');
+                rightBox.classList.add('is-visible');
+
+                // Impulso extra al soltar los dos mandalas
+                nodes[0].velocity = Math.max(nodes[0].velocity + 6, 12);
+                nodes[1].velocity = 14;
+                nodes[2].velocity = -14;
+            }
+
+            function createMandalaController(boxEl, wrapEl, initialAngle, initialVel) {
+                const state = {
+                    boxEl: boxEl,
+                    wrapEl: wrapEl,
+                    angle: initialAngle,
+                    velocity: initialVel,
+                    isDragging: false,
+                    movedDistance: 0,
+                    startX: 0,
+                    startY: 0,
+                    lastAngle: 0
+                };
+
+                function pointerAngle(clientX, clientY) {
+                    const rect = boxEl.getBoundingClientRect();
+                    const cx = rect.left + rect.width / 2;
+                    const cy = rect.top + rect.height / 2;
+                    return (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
+                }
+
+                function getPoint(e) {
+                    if (e.touches && e.touches.length > 0) {
+                        return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                    }
+                    if (e.changedTouches && e.changedTouches.length > 0) {
+                        return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+                    }
+                    return { x: e.clientX, y: e.clientY };
+                }
+
+                function impulseSpin(extra = 7.5) {
+                    const dir = state.velocity >= 0 ? 1 : -1;
+                    const nextSpeed = Math.min(maxSpeed, Math.abs(state.velocity) + extra);
+                    state.velocity = nextSpeed * dir;
+                }
+
+                function onStart(e) {
+                    e.stopPropagation();
+                    const pt = getPoint(e);
+                    state.isDragging = true;
+                    state.movedDistance = 0;
+                    state.startX = pt.x;
+                    state.startY = pt.y;
+                    state.lastAngle = pointerAngle(pt.x, pt.y);
+                    // Impulsa desde el primer toque sin detener
+                    impulseSpin(5.5);
+                }
+
+                function onMove(e) {
+                    if (!state.isDragging) return;
+                    const pt = getPoint(e);
+                    const dx = pt.x - state.startX;
+                    const dy = pt.y - state.startY;
+                    state.movedDistance += Math.hypot(dx, dy);
+                    state.startX = pt.x;
+                    state.startY = pt.y;
+
+                    if (state.movedDistance > 3) {
+                        const currentAngle = pointerAngle(pt.x, pt.y);
+                        let delta = currentAngle - state.lastAngle;
+
+                        if (delta > 180) delta -= 360;
+                        if (delta < -180) delta += 360;
+
+                        // Suma el arrastre al giro actual para que nunca se frene ni retroceda de golpe
+                        const boostDelta = delta * 1.45;
+                        state.angle += boostDelta;
+                        const combinedVel = state.velocity + boostDelta * 0.45;
+                        state.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, combinedVel));
+                        state.lastAngle = currentAngle;
+                    }
+                }
+
+                function onEnd() {
+                    if (!state.isDragging) return;
+                    const wasTap = state.movedDistance <= 6;
+                    state.isDragging = false;
+                    if (wasTap) {
+                        impulseSpin(6.5);
+                    }
+                }
+
+                boxEl.addEventListener('pointerdown', onStart);
+                window.addEventListener('pointermove', onMove);
+                window.addEventListener('pointerup', onEnd);
+                window.addEventListener('pointercancel', onEnd);
+
+                boxEl.addEventListener('touchstart', onStart, { passive: true });
+                window.addEventListener('touchmove', onMove, { passive: true });
+                window.addEventListener('touchend', onEnd);
+
+                return state;
+            }
+
+            const nodes = [
+                createMandalaController(primaryBox, wrapPrimary, 0, 0.35),
+                createMandalaController(leftBox, wrapLeft, 45, 0.3),
+                createMandalaController(rightBox, wrapRight, -45, -0.3)
+            ];
+
+            function tick(now) {
+                const dt = Math.min(100, now - lastFrameTime);
+                lastFrameTime = now;
+
+                // Revisar velocidad rápida acumulada (> 3 segundos) para soltar los 2 mandalas hacia abajo en triángulo
+                const anyFast = nodes.some(n => Math.abs(n.velocity) >= fastThreshold);
+                if (!triangleFormed) {
+                    if (anyFast) {
+                        fastAccumulatedMs += dt;
+                        if (fastAccumulatedMs >= requiredFastMs) {
+                            triggerTriangleFormation();
+                        }
+                    } else {
+                        fastAccumulatedMs = Math.max(0, fastAccumulatedMs - dt * 0.5);
+                    }
+                }
+
+                // Actualizar rotación de cada mandala por separado
+                nodes.forEach(n => {
+                    n.angle += n.velocity;
+                    if (!n.isDragging) {
+                        if (Math.abs(n.velocity) > baseSpeed) {
+                            n.velocity *= 0.985;
+                            const dir = n.velocity >= 0 ? 1 : -1;
+                            if (Math.abs(n.velocity) < baseSpeed) {
+                                n.velocity = baseSpeed * dir;
+                            }
+                        } else {
+                            const dir = n.velocity >= 0 ? 1 : -1;
+                            n.velocity = n.velocity * 0.97 + (baseSpeed * dir) * 0.03;
+                        }
+                    }
+                    n.wrapEl.style.transform = `rotate(${n.angle.toFixed(2)}deg)`;
+                });
+
+                // Actualizar posiciones del triángulo
+                const targets = getTriangleTargets();
+                if (triangleFormed) {
+                    posState.pX += (targets.top.x - posState.pX) * 0.09;
+                    posState.pY += (targets.top.y - posState.pY) * 0.09;
+
+                    posState.lX += (targets.left.x - posState.lX) * 0.09;
+                    posState.lY += (targets.left.y - posState.lY) * 0.09;
+
+                    posState.rX += (targets.right.x - posState.rX) * 0.09;
+                    posState.rY += (targets.right.y - posState.rY) * 0.09;
+                } else {
+                    posState.pX += (0 - posState.pX) * 0.12;
+                    posState.pY += (0 - posState.pY) * 0.12;
+                    posState.lY = posState.pY - 90;
+                    posState.rY = posState.pY - 90;
+                }
+
+                primaryBox.style.transform = `translate(-50%, -50%) translate3d(${posState.pX.toFixed(1)}px, ${posState.pY.toFixed(1)}px, 0px)`;
+                leftBox.style.transform = `translate(-50%, -50%) translate3d(${posState.lX.toFixed(1)}px, ${posState.lY.toFixed(1)}px, 0px)`;
+                rightBox.style.transform = `translate(-50%, -50%) translate3d(${posState.rX.toFixed(1)}px, ${posState.rY.toFixed(1)}px, 0px)`;
+
+                requestAnimationFrame(tick);
+            }
+
+            requestAnimationFrame(tick);
+        })();
 
         // CONTROL DEL MENÚ MÓVIL Y SUBMENÚ
         const hamburger = document.querySelector(".hamburger");
