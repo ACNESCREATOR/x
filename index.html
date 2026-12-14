@@ -236,7 +236,7 @@
         .dropdown-menu li a:hover::before { transform: scaleY(1); }
 
         /* =========================================
-           PORTADA HERO: FONDO NEGRO + CAPAS INDEPENDIENTES
+           PORTADA HERO: PANTALLA COMPLETA + CAPAS
            ========================================= */
         .badge-dot {
             display: inline-block; width: 7px; height: 7px; flex-shrink: 0;
@@ -246,8 +246,9 @@
 
         .digital-hero {
             position: relative;
+            width: 100vw;
             min-height: 100vh;
-            padding: 86px 20px 36px 20px;
+            padding: 76px 12px 16px 12px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -262,8 +263,8 @@
             position: relative;
             z-index: 10;
             width: 100%;
-            max-width: 1240px;
-            min-height: 82vh;
+            height: calc(100vh - 92px);
+            min-height: 520px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -276,35 +277,44 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            width: 240px;
-            height: 240px;
+            width: 210px;
+            height: 210px;
             cursor: pointer;
             touch-action: none;
             outline: none;
             -webkit-tap-highlight-color: transparent;
             transform: translate(-50%, -50%) translate3d(0px, 0px, 0px);
             transition:
-                width 1.1s cubic-bezier(0.22, 1, 0.36, 1),
-                height 1.1s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.55s ease;
-            will-change: transform, width, height, opacity;
+                width 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+                height 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, width, height;
         }
 
-        .mandala-node-box--solo {
-            width: min(82vw, 76vh);
-            height: min(82vw, 76vh);
+        .mandala-node-box--solo-loader {
+            width: 210px;
+            height: 210px;
+        }
+
+        .mandala-node-box--solo-expanded {
+            width: min(92vw, 84vh);
+            height: min(92vw, 84vh);
+        }
+
+        .mandala-node-box--duo {
+            width: min(46vw, 56vh);
+            height: min(46vw, 56vh);
         }
 
         .mandala-node-box--multi {
-            width: min(26vw, 24vh);
-            height: min(26vw, 24vh);
+            width: min(31vw, 31vh);
+            height: min(31vw, 31vh);
         }
 
         .mandala-node-box:active {
             cursor: grabbing;
         }
 
-        /* ANIMACIÓN DE CARGADOR (SE QUITA CUANDO CRECE A LOS 3 SEGUNDOS) */
+        /* CARGADOR INICIAL */
         .loader-rings {
             position: absolute;
             inset: 0;
@@ -351,7 +361,7 @@
             100% { transform: rotate(0deg); }
         }
 
-        /* MANDALA DE GEOMETRÍA SAGRADA CON FIGURAS ROTANDO POR SEPARADO */
+        /* MANDALA DE GEOMETRÍA SAGRADA */
         .sacred-mandala-wrap {
             position: relative;
             z-index: 15;
@@ -372,6 +382,15 @@
 
         .mandala-layer {
             will-change: transform;
+        }
+
+        .mandala-figure {
+            opacity: 1;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .mandala-figure--hidden {
+            opacity: 0;
         }
 
         .sacred-line-cyan {
@@ -493,11 +512,13 @@
         }
 
         @media (max-width: 768px) {
-            .digital-hero { padding: 84px 12px 28px 12px; min-height: 92vh; }
-            .mandala-stage { min-height: 76vh; }
-            .mandala-node-box { width: 190px; height: 190px; }
-            .mandala-node-box--solo { width: min(90vw, 62vh); height: min(90vw, 62vh); }
-            .mandala-node-box--multi { width: min(30vw, 21vh); height: min(30vw, 21vh); }
+            .digital-hero { padding: 78px 8px 14px 8px; min-height: 100vh; }
+            .mandala-stage { height: calc(100vh - 92px); min-height: 460px; }
+            .mandala-node-box { width: 175px; height: 175px; }
+            .mandala-node-box--solo-loader { width: 175px; height: 175px; }
+            .mandala-node-box--solo-expanded { width: min(94vw, 68vh); height: min(94vw, 68vh); }
+            .mandala-node-box--duo { width: min(46vw, 38vh); height: min(46vw, 38vh); }
+            .mandala-node-box--multi { width: min(31vw, 23vh); height: min(31vw, 23vh); }
             .digital-placeholder-section { padding: 50px 20px; }
 
             /* MENÚ MÓVIL DESPLEGABLE */
@@ -623,7 +644,7 @@
         </div>
     </nav>
 
-    <!-- PORTADA HERO: FONDO NEGRO + MANDALAS CON CAPAS GIRANDO A DISTINTA VELOCIDAD -->
+    <!-- PORTADA HERO: PANTALLA COMPLETA + MANDALAS -->
     <header class="digital-hero" id="inicio">
         <div class="mandala-stage" id="mandalaStage"></div>
     </header>
@@ -701,94 +722,101 @@
             }, 800);
         });
 
-        // MANDALAS CON CAPAS INDEPENDIENTES A DISTINTA VELOCIDAD + DUPLICACIÓN HASTA 9
+        // MANDALAS: APARICIÓN PROGRESIVA EN CARGADOR + CRECIMIENTO + CAPAS INDEPENDIENTES + DUPLICACIÓN EN 2s HASTA 9
         (function() {
             const stage = document.getElementById('mandalaStage');
             if (!stage) return;
 
             const maxMandalas = 9;
-            const fastThreshold = 4.2;
-            const maxSpeed = 68;
-            const requiredFastMs = 3000;
+            const fastThreshold = 4.0;
+            const maxSpeed = 72;
+            const requiredFastMs = 2000;
+            const figureStepMs = 380;
 
             const layerSpecs = [
-                { selector: '[data-layer="outer"]', baseSpeed: 0.45, mult: 0.85 },
-                { selector: '[data-layer="polygons"]', baseSpeed: -0.95, mult: 1.15 },
-                { selector: '[data-layer="seed"]', baseSpeed: 1.45, mult: 1.35 },
-                { selector: '[data-layer="radials"]', baseSpeed: -1.85, mult: 1.55 }
+                { selector: '[data-layer="blueRing"]', baseSpeed: 0.55, mult: 0.9 },
+                { selector: '[data-layer="polygons"]', baseSpeed: -1.05, mult: 1.2 },
+                { selector: '[data-layer="seed"]', baseSpeed: 1.5, mult: 1.4 },
+                { selector: '[data-layer="radials"]', baseSpeed: -1.9, mult: 1.6 }
             ];
 
+            // Sin círculo cian exterior ni línea punteada
             const mandalaSvgMarkup = `
                 <svg class="sacred-mandala-svg" viewBox="-220 -220 440 440" xmlns="http://www.w3.org/2000/svg" aria-label="Mandala de geometría sagrada">
-                    <!-- Círculo base fijo -->
-                    <circle class="sacred-line-cyan" cx="0" cy="0" r="196" stroke-width="1.3" />
-
-                    <!-- Capa 1: Anillo exterior punteado -->
-                    <g class="mandala-layer" data-layer="outer">
-                        <circle class="sacred-line-soft" cx="0" cy="0" r="182" stroke-width="0.9" stroke-dasharray="4 6" />
-                        <circle class="sacred-line-blue" cx="0" cy="0" r="150" stroke-width="1.2" />
-                        <circle class="sacred-node" cx="0" cy="-196" r="3.5" />
-                        <circle class="sacred-node" cx="0" cy="196" r="3.5" />
-                        <circle class="sacred-node" cx="-196" cy="0" r="3.5" />
-                        <circle class="sacred-node" cx="196" cy="0" r="3.5" />
+                    <!-- Capa 1: Círculo azul y nodos cardinales -->
+                    <g class="mandala-layer" data-layer="blueRing">
+                        <circle class="sacred-line-blue mandala-figure" data-fig="0" cx="0" cy="0" r="158" stroke-width="1.3" />
+                        <circle class="sacred-node mandala-figure" data-fig="0" cx="0" cy="-158" r="3.5" />
+                        <circle class="sacred-node mandala-figure" data-fig="0" cx="0" cy="158" r="3.5" />
+                        <circle class="sacred-node mandala-figure" data-fig="0" cx="-158" cy="0" r="3.5" />
+                        <circle class="sacred-node mandala-figure" data-fig="0" cx="158" cy="0" r="3.5" />
                     </g>
 
                     <!-- Capa 2: Polígonos y estrella doble -->
                     <g class="mandala-layer" data-layer="polygons">
-                        <polygon class="sacred-line-cyan" points="0,-150 129.9,-75 129.9,75 0,150 -129.9,75 -129.9,-75" stroke-width="1.2" />
-                        <polygon class="sacred-line-blue" points="0,150 129.9,75 129.9,-75 0,-150 -129.9,-75 -129.9,75" transform="rotate(30)" stroke-width="1.1" />
-                        <polygon class="sacred-line-soft" points="0,-112 97,-56 97,56 0,112 -97,56 -97,-56" stroke-width="1" />
-                        <circle class="sacred-node" cx="0" cy="-150" r="3" />
-                        <circle class="sacred-node" cx="129.9" cy="-75" r="3" />
-                        <circle class="sacred-node" cx="129.9" cy="75" r="3" />
-                        <circle class="sacred-node" cx="0" cy="150" r="3" />
-                        <circle class="sacred-node" cx="-129.9" cy="75" r="3" />
-                        <circle class="sacred-node" cx="-129.9" cy="-75" r="3" />
+                        <polygon class="sacred-line-cyan mandala-figure" data-fig="1" points="0,-150 129.9,-75 129.9,75 0,150 -129.9,75 -129.9,-75" stroke-width="1.2" />
+                        <polygon class="sacred-line-blue mandala-figure" data-fig="2" points="0,150 129.9,75 129.9,-75 0,-150 -129.9,-75 -129.9,75" transform="rotate(30)" stroke-width="1.15" />
+                        <polygon class="sacred-line-soft mandala-figure" data-fig="3" points="0,-112 97,-56 97,56 0,112 -97,56 -97,-56" stroke-width="1" />
+                        <circle class="sacred-node mandala-figure" data-fig="1" cx="0" cy="-150" r="3" />
+                        <circle class="sacred-node mandala-figure" data-fig="1" cx="129.9" cy="-75" r="3" />
+                        <circle class="sacred-node mandala-figure" data-fig="1" cx="129.9" cy="75" r="3" />
+                        <circle class="sacred-node mandala-figure" data-fig="1" cx="0" cy="150" r="3" />
+                        <circle class="sacred-node mandala-figure" data-fig="1" cx="-129.9" cy="75" r="3" />
+                        <circle class="sacred-node mandala-figure" data-fig="1" cx="-129.9" cy="-75" r="3" />
                     </g>
 
                     <!-- Capa 3: Semilla / Flor de la vida -->
                     <g class="mandala-layer" data-layer="seed">
-                        <circle class="sacred-line-cyan" cx="0" cy="0" r="112" stroke-width="1.2" />
-                        <circle class="sacred-line-blue" cx="0" cy="0" r="74" stroke-width="1.2" />
-                        <circle class="sacred-line-cyan" cx="0" cy="-74" r="74" stroke-width="1.1" />
-                        <circle class="sacred-line-cyan" cx="64.08" cy="-37" r="74" stroke-width="1.1" />
-                        <circle class="sacred-line-cyan" cx="64.08" cy="37" r="74" stroke-width="1.1" />
-                        <circle class="sacred-line-cyan" cx="0" cy="74" r="74" stroke-width="1.1" />
-                        <circle class="sacred-line-cyan" cx="-64.08" cy="37" r="74" stroke-width="1.1" />
-                        <circle class="sacred-line-cyan" cx="-64.08" cy="-37" r="74" stroke-width="1.1" />
+                        <circle class="sacred-line-cyan mandala-figure" data-fig="4" cx="0" cy="0" r="112" stroke-width="1.2" />
+                        <circle class="sacred-line-blue mandala-figure" data-fig="5" cx="0" cy="0" r="74" stroke-width="1.2" />
+                        <circle class="sacred-line-cyan mandala-figure" data-fig="5" cx="0" cy="-74" r="74" stroke-width="1.1" />
+                        <circle class="sacred-line-cyan mandala-figure" data-fig="5" cx="64.08" cy="-37" r="74" stroke-width="1.1" />
+                        <circle class="sacred-line-cyan mandala-figure" data-fig="5" cx="64.08" cy="37" r="74" stroke-width="1.1" />
+                        <circle class="sacred-line-cyan mandala-figure" data-fig="5" cx="0" cy="74" r="74" stroke-width="1.1" />
+                        <circle class="sacred-line-cyan mandala-figure" data-fig="5" cx="-64.08" cy="37" r="74" stroke-width="1.1" />
+                        <circle class="sacred-line-cyan mandala-figure" data-fig="5" cx="-64.08" cy="-37" r="74" stroke-width="1.1" />
                     </g>
 
                     <!-- Capa 4: Líneas radiales y núcleo -->
                     <g class="mandala-layer" data-layer="radials">
-                        <circle class="sacred-line-cyan" cx="0" cy="0" r="36" stroke-width="1.4" />
-                        <g class="sacred-line-soft" stroke-width="0.8">
-                            <line x1="0" y1="-196" x2="0" y2="196" />
-                            <line x1="-196" y1="0" x2="196" y2="0" />
-                            <line x1="-138.6" y1="-138.6" x2="138.6" y2="138.6" />
-                            <line x1="138.6" y1="-138.6" x2="-138.6" y2="138.6" />
-                            <line x1="-98" y1="-169.7" x2="98" y2="169.7" />
-                            <line x1="98" y1="-169.7" x2="-98" y2="169.7" />
-                            <line x1="-169.7" y1="-98" x2="169.7" y2="98" />
-                            <line x1="169.7" y1="-98" x2="-169.7" y2="98" />
+                        <g class="sacred-line-soft mandala-figure" data-fig="6" stroke-width="0.85">
+                            <line x1="0" y1="-158" x2="0" y2="158" />
+                            <line x1="-158" y1="0" x2="158" y2="0" />
+                            <line x1="-111.7" y1="-111.7" x2="111.7" y2="111.7" />
+                            <line x1="111.7" y1="-111.7" x2="-111.7" y2="111.7" />
+                            <line x1="-79" y1="-136.8" x2="79" y2="136.8" />
+                            <line x1="79" y1="-136.8" x2="-79" y2="136.8" />
+                            <line x1="-136.8" y1="-79" x2="136.8" y2="79" />
+                            <line x1="136.8" y1="-79" x2="-136.8" y2="79" />
                         </g>
-                        <circle class="sacred-node" cx="0" cy="0" r="4.2" />
+                        <circle class="sacred-line-cyan mandala-figure" data-fig="7" cx="0" cy="0" r="36" stroke-width="1.4" />
+                        <circle class="sacred-node mandala-figure" data-fig="7" cx="0" cy="0" r="4.2" />
                     </g>
                 </svg>
             `;
 
-            let expandedSolo = false;
+            let soloExpanded = false;
             const mandalas = [];
 
             function computeSlotPositions(count) {
-                if (count <= 1) {
-                    return [{ x: 0, y: 0 }];
-                }
                 const rect = stage.getBoundingClientRect();
                 const isMobile = window.innerWidth <= 768;
+
+                if (count === 1) {
+                    return [{ x: 0, y: 0 }];
+                }
+                if (count === 2) {
+                    const offsetX = Math.min(rect.width * (isMobile ? 0.24 : 0.25), isMobile ? 160 : 340);
+                    return [
+                        { x: -offsetX, y: 0 },
+                        { x: offsetX, y: 0 }
+                    ];
+                }
+
                 const cols = count <= 4 ? 2 : 3;
                 const rows = Math.ceil(count / cols);
-                const spanX = Math.min(rect.width * (isMobile ? 0.28 : 0.25), isMobile ? 130 : 320);
-                const spanY = Math.min(rect.height * (isMobile ? 0.22 : 0.24), isMobile ? 145 : 210);
+                const spanX = Math.min(rect.width * (isMobile ? 0.30 : 0.29), isMobile ? 125 : 370);
+                const spanY = Math.min(rect.height * (isMobile ? 0.26 : 0.28), isMobile ? 155 : 230);
 
                 const slots = [];
                 for (let i = 0; i < count; i++) {
@@ -813,12 +841,17 @@
                     m.targetX = slots[idx].x;
                     m.targetY = slots[idx].y;
 
-                    m.boxEl.classList.remove('mandala-node-box--solo', 'mandala-node-box--multi', 'hero-hub--expanded');
+                    m.boxEl.classList.remove(
+                        'mandala-node-box--solo-loader',
+                        'mandala-node-box--solo-expanded',
+                        'mandala-node-box--duo',
+                        'mandala-node-box--multi'
+                    );
+
                     if (count === 1) {
-                        m.boxEl.classList.add('mandala-node-box--solo');
-                        if (expandedSolo) {
-                            m.boxEl.classList.add('hero-hub--expanded');
-                        }
+                        m.boxEl.classList.add(soloExpanded ? 'mandala-node-box--solo-expanded' : 'mandala-node-box--solo-loader');
+                    } else if (count === 2) {
+                        m.boxEl.classList.add('mandala-node-box--duo');
                     } else {
                         m.boxEl.classList.add('mandala-node-box--multi');
                     }
@@ -840,11 +873,35 @@
                 });
             }
 
+            function animateFiguresSequentially(wrapEl, onComplete) {
+                const figs = Array.from(wrapEl.querySelectorAll('.mandala-figure'));
+                const groups = new Map();
+
+                figs.forEach(el => {
+                    const key = Number(el.getAttribute('data-fig') || 0);
+                    if (!groups.has(key)) groups.set(key, []);
+                    groups.get(key).push(el);
+                    el.classList.add('mandala-figure--hidden');
+                });
+
+                const orderedKeys = Array.from(groups.keys()).sort((a, b) => a - b);
+                orderedKeys.forEach((key, stepIndex) => {
+                    setTimeout(function() {
+                        groups.get(key).forEach(el => {
+                            el.classList.remove('mandala-figure--hidden');
+                        });
+                        if (stepIndex === orderedKeys.length - 1 && typeof onComplete === 'function') {
+                            setTimeout(onComplete, 320);
+                        }
+                    }, stepIndex * figureStepMs);
+                });
+            }
+
             function spawnMandala(fromNode, isInitial = false) {
                 if (!isInitial && mandalas.length >= maxMandalas) return;
 
                 const boxEl = document.createElement('div');
-                boxEl.className = isInitial ? 'mandala-node-box mandala-node-box--solo' : 'mandala-node-box mandala-node-box--multi';
+                boxEl.className = isInitial ? 'mandala-node-box mandala-node-box--solo-loader' : 'mandala-node-box mandala-node-box--multi';
 
                 let loaderRings = null;
                 if (isInitial) {
@@ -913,7 +970,7 @@
                     item.startX = pt.x;
                     item.startY = pt.y;
                     item.lastAngle = pointerAngle(pt.x, pt.y);
-                    impulseLayers(11);
+                    impulseLayers(12);
                 }
 
                 function onMove(e) {
@@ -933,9 +990,9 @@
                         if (delta < -180) delta += 360;
 
                         item.layers.forEach(layer => {
-                            const signedDelta = delta * 1.9 * layer.dir;
+                            const signedDelta = delta * 2.0 * layer.dir;
                             layer.angle += signedDelta;
-                            const nextVel = layer.velocity + signedDelta * 0.7;
+                            const nextVel = layer.velocity + signedDelta * 0.75;
                             layer.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, nextVel));
                         });
 
@@ -948,7 +1005,7 @@
                     const wasTap = item.movedDistance <= 6;
                     item.isDragging = false;
                     if (wasTap) {
-                        impulseLayers(13);
+                        impulseLayers(14);
                     }
                 }
 
@@ -963,18 +1020,20 @@
 
                 mandalas.push(item);
                 refreshSizesAndTargets();
+
+                if (isInitial) {
+                    animateFiguresSequentially(wrapEl, function() {
+                        soloExpanded = true;
+                        if (loaderRings) {
+                            loaderRings.classList.add('loader-rings--done');
+                        }
+                        refreshSizesAndTargets();
+                    });
+                }
             }
 
-            // Crear mandala inicial
+            // Crear primer mandala dentro del cargador
             spawnMandala(null, true);
-
-            setTimeout(function() {
-                expandedSolo = true;
-                if (mandalas[0] && mandalas[0].loaderRings) {
-                    mandalas[0].loaderRings.classList.add('loader-rings--done');
-                }
-                refreshSizesAndTargets();
-            }, 3000);
 
             window.addEventListener('resize', refreshSizesAndTargets);
 
@@ -1016,7 +1075,7 @@
                         }
                     }
 
-                    // Si alguna capa gira rápido por más de 3 segundos, duplica este mandala (hasta 9 en total)
+                    // Duplicar tras 2 segundos de giro rápido en cada mandala (hasta 9 en total)
                     if (mandalas.length < maxMandalas) {
                         if (peakLayerSpeed >= fastThreshold) {
                             m.fastMs += dt;
