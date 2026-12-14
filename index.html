@@ -57,14 +57,19 @@
 
     <style>
         :root {
-            --bg-deep: #050505;
+            --bg-deep: #000000;
             --accent-tech: #00fff7;
         }
 
         /* =========================================
            ESTILOS GENERALES
            ========================================= */
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
 
         html, body {
             scroll-behavior: smooth;
@@ -75,6 +80,7 @@
             max-width: 100vw;
             overflow-x: hidden;
             position: relative;
+            -webkit-tap-highlight-color: transparent;
         }
 
         section[id] { scroll-margin-top: 80px; }
@@ -230,7 +236,7 @@
         .dropdown-menu li a:hover::before { transform: scaleY(1); }
 
         /* =========================================
-           PORTADA HERO: MANDALAS DE GEOMETRÍA SAGRADA
+           PORTADA HERO: FONDO NEGRO + MANDALAS (MÁX. 9)
            ========================================= */
         .badge-dot {
             display: inline-block; width: 7px; height: 7px; flex-shrink: 0;
@@ -245,57 +251,24 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: var(--bg-deep);
+            background-color: #000000;
             overflow: hidden;
             -webkit-user-select: none;
             user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .frosted-glass-bg {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .glow-light {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(100px);
-            opacity: 0.25;
-            animation: moveGlow 15s infinite alternate ease-in-out;
-        }
-
-        .glow-1 { width: 500px; height: 500px; background: #00fff7; top: -10%; left: -10%; }
-        .glow-2 { width: 450px; height: 450px; background: #0761b5; bottom: -10%; right: -5%; animation-delay: -5s; }
-
-        @keyframes moveGlow {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(80px, 50px) scale(1.1); }
-        }
-
-        .frosted-texture {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            backdrop-filter: blur(40px);
-            -webkit-backdrop-filter: blur(40px);
-            background: rgba(5, 5, 5, 0.6);
-            z-index: 2;
-        }
-
-        .triangle-stage {
+        .mandala-stage {
             position: relative;
             z-index: 10;
             width: 100%;
-            max-width: 1200px;
+            max-width: 1240px;
             min-height: 82vh;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        /* CADA NODO DEL TRIÁNGULO TIENE SU PROPIA ROTACIÓN INDEPENDIENTE */
         .mandala-node-box {
             position: absolute;
             left: 50%;
@@ -307,34 +280,24 @@
             height: 240px;
             cursor: pointer;
             touch-action: none;
-            transform: translate(-50%, -50%) translate3d(0px, 0px, 0px) scale(1);
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            transform: translate(-50%, -50%) translate3d(0px, 0px, 0px);
             transition:
-                width 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-                height 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.65s ease;
+                width 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+                height 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.55s ease;
             will-change: transform, width, height, opacity;
         }
 
-        .mandala-node-box--primary.hero-hub--expanded {
+        .mandala-node-box--solo {
             width: min(82vw, 76vh);
             height: min(82vw, 76vh);
         }
 
-        .mandala-node-box--secondary {
-            width: min(34vw, 31vh);
-            height: min(34vw, 31vh);
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .mandala-node-box--secondary.is-visible {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .mandala-node-box--primary.is-triangled {
-            width: min(34vw, 31vh);
-            height: min(34vw, 31vh);
+        .mandala-node-box--multi {
+            width: min(26vw, 24vh);
+            height: min(26vw, 24vh);
         }
 
         .mandala-node-box:active {
@@ -528,14 +491,10 @@
 
         @media (max-width: 768px) {
             .digital-hero { padding: 84px 12px 28px 12px; min-height: 92vh; }
-            .triangle-stage { min-height: 76vh; }
+            .mandala-stage { min-height: 76vh; }
             .mandala-node-box { width: 190px; height: 190px; }
-            .mandala-node-box--primary.hero-hub--expanded { width: min(90vw, 62vh); height: min(90vw, 62vh); }
-            .mandala-node-box--secondary,
-            .mandala-node-box--primary.is-triangled {
-                width: min(40vw, 24vh);
-                height: min(40vw, 24vh);
-            }
+            .mandala-node-box--solo { width: min(90vw, 62vh); height: min(90vw, 62vh); }
+            .mandala-node-box--multi { width: min(30vw, 21vh); height: min(30vw, 21vh); }
             .digital-placeholder-section { padding: 50px 20px; }
 
             /* MENÚ MÓVIL DESPLEGABLE */
@@ -661,35 +620,9 @@
         </div>
     </nav>
 
-    <!-- PORTADA HERO: MANDALAS DE GEOMETRÍA SAGRADA -->
+    <!-- PORTADA HERO: FONDO NEGRO + MANDALA QUE SE DUPLICA HASTA 9 -->
     <header class="digital-hero" id="inicio">
-        <!-- FONDO TECNOLÓGICO DE VIDRIO ESMERILADO -->
-        <div class="frosted-glass-bg">
-            <div class="glow-light glow-1"></div>
-            <div class="glow-light glow-2"></div>
-            <div class="frosted-texture"></div>
-        </div>
-
-        <div class="triangle-stage" id="triangleStage">
-            <!-- MANDALA 1 (ORIGINAL / SUPERIOR DEL TRIÁNGULO) -->
-            <div class="mandala-node-box mandala-node-box--primary" id="mandalaPrimary">
-                <div class="loader-rings" id="loaderRings">
-                    <div class="loader-ring"></div>
-                    <div class="loader-ring-inner"></div>
-                </div>
-                <div class="sacred-mandala-wrap" id="mandalaWrapPrimary"></div>
-            </div>
-
-            <!-- MANDALA 2 (INFERIOR IZQUIERDA DEL TRIÁNGULO) -->
-            <div class="mandala-node-box mandala-node-box--secondary" id="mandalaLeft">
-                <div class="sacred-mandala-wrap" id="mandalaWrapLeft"></div>
-            </div>
-
-            <!-- MANDALA 3 (INFERIOR DERECHA DEL TRIÁNGULO) -->
-            <div class="mandala-node-box mandala-node-box--secondary" id="mandalaRight">
-                <div class="sacred-mandala-wrap" id="mandalaWrapRight"></div>
-            </div>
-        </div>
+        <div class="mandala-stage" id="mandalaStage"></div>
     </header>
 
     <!-- SECCIONES BASE TEMPORALES (PARA IR CAMBIANDO) -->
@@ -765,14 +698,16 @@
             }, 800);
         });
 
-        // MANDALAS DE GEOMETRÍA SAGRADA: IMPULSO SIN FRENAR, DESPLIEGUE EN TRIÁNGULO TRAS 3s RÁPIDOS Y ROTACIÓN INDEPENDIENTE
+        // MANDALA INICIAL QUE CRECE A LOS 3s, SE DUPLICA AL GIRAR RÁPIDO >3s HASTA 9 MANDALAS, CON ROTACIÓN INDEPENDIENTE
         (function() {
-            const stage = document.getElementById('triangleStage');
-            const primaryBox = document.getElementById('mandalaPrimary');
-            const leftBox = document.getElementById('mandalaLeft');
-            const rightBox = document.getElementById('mandalaRight');
-            const loaderRings = document.getElementById('loaderRings');
-            if (!stage || !primaryBox || !leftBox || !rightBox) return;
+            const stage = document.getElementById('mandalaStage');
+            if (!stage) return;
+
+            const maxMandalas = 9;
+            const baseSpeed = 0.35;
+            const fastThreshold = 4.2;
+            const maxSpeed = 68;
+            const requiredFastMs = 3000;
 
             const mandalaSvgMarkup = `
                 <svg class="sacred-mandala-svg" viewBox="-220 -220 440 440" xmlns="http://www.w3.org/2000/svg" aria-label="Mandala de geometría sagrada">
@@ -821,71 +756,83 @@
                 </svg>
             `;
 
-            const wrapPrimary = document.getElementById('mandalaWrapPrimary');
-            const wrapLeft = document.getElementById('mandalaWrapLeft');
-            const wrapRight = document.getElementById('mandalaWrapRight');
-            wrapPrimary.innerHTML = mandalaSvgMarkup;
-            wrapLeft.innerHTML = mandalaSvgMarkup;
-            wrapRight.innerHTML = mandalaSvgMarkup;
+            let expandedSolo = false;
+            const mandalas = [];
 
-            // Hacer grande la mandala principal a los 3 segundos y quitar cargador
-            setTimeout(function() {
-                primaryBox.classList.add('hero-hub--expanded');
-                if (loaderRings) {
-                    loaderRings.classList.add('loader-rings--done');
+            function computeSlotPositions(count) {
+                if (count <= 1) {
+                    return [{ x: 0, y: 0 }];
                 }
-            }, 3000);
-
-            const baseSpeed = 0.25;
-            const fastThreshold = 4.5;
-            const maxSpeed = 38;
-            const requiredFastMs = 3000;
-
-            let triangleFormed = false;
-            let fastAccumulatedMs = 0;
-            let lastFrameTime = performance.now();
-
-            // Coordenadas actuales de posición (x, y) en el escenario para animar caída y acomodo en triángulo
-            const posState = {
-                pX: 0, pY: 0,
-                lX: 0, lY: -120,
-                rX: 0, rY: -120
-            };
-
-            function getTriangleTargets() {
                 const rect = stage.getBoundingClientRect();
                 const isMobile = window.innerWidth <= 768;
-                const spreadX = Math.min(rect.width * (isMobile ? 0.24 : 0.23), isMobile ? 150 : 270);
-                const topY = -Math.min(rect.height * (isMobile ? 0.21 : 0.22), isMobile ? 145 : 195);
-                const bottomY = Math.min(rect.height * (isMobile ? 0.21 : 0.22), isMobile ? 145 : 195);
+                const cols = count <= 4 ? 2 : 3;
+                const rows = Math.ceil(count / cols);
+                const spanX = Math.min(rect.width * (isMobile ? 0.28 : 0.25), isMobile ? 130 : 320);
+                const spanY = Math.min(rect.height * (isMobile ? 0.22 : 0.24), isMobile ? 145 : 210);
 
-                return {
-                    top: { x: 0, y: topY },
-                    left: { x: -spreadX, y: bottomY },
-                    right: { x: spreadX, y: bottomY }
-                };
+                const slots = [];
+                for (let i = 0; i < count; i++) {
+                    const col = i % cols;
+                    const row = Math.floor(i / cols);
+                    const itemsInRow = row === rows - 1 ? count - row * cols : cols;
+                    const offsetCol = col - (itemsInRow - 1) / 2;
+                    const offsetRow = row - (rows - 1) / 2;
+                    slots.push({
+                        x: offsetCol * spanX,
+                        y: offsetRow * spanY
+                    });
+                }
+                return slots;
             }
 
-            function triggerTriangleFormation() {
-                if (triangleFormed) return;
-                triangleFormed = true;
+            function refreshSizesAndTargets() {
+                const count = mandalas.length;
+                const slots = computeSlotPositions(count);
 
-                primaryBox.classList.add('is-triangled');
-                leftBox.classList.add('is-visible');
-                rightBox.classList.add('is-visible');
+                mandalas.forEach((m, idx) => {
+                    m.targetX = slots[idx].x;
+                    m.targetY = slots[idx].y;
 
-                // Impulso extra al soltar los dos mandalas
-                nodes[0].velocity = Math.max(nodes[0].velocity + 6, 12);
-                nodes[1].velocity = 14;
-                nodes[2].velocity = -14;
+                    m.boxEl.classList.remove('mandala-node-box--solo', 'mandala-node-box--multi', 'hero-hub--expanded');
+                    if (count === 1) {
+                        m.boxEl.classList.add('mandala-node-box--solo');
+                        if (expandedSolo) {
+                            m.boxEl.classList.add('hero-hub--expanded');
+                        }
+                    } else {
+                        m.boxEl.classList.add('mandala-node-box--multi');
+                    }
+                });
             }
 
-            function createMandalaController(boxEl, wrapEl, initialAngle, initialVel) {
-                const state = {
+            function spawnMandala(fromNode) {
+                if (mandalas.length >= maxMandalas) return;
+
+                const boxEl = document.createElement('div');
+                boxEl.className = 'mandala-node-box mandala-node-box--multi';
+
+                const wrapEl = document.createElement('div');
+                wrapEl.className = 'sacred-mandala-wrap';
+                wrapEl.innerHTML = mandalaSvgMarkup;
+
+                boxEl.appendChild(wrapEl);
+                stage.appendChild(boxEl);
+
+                const dir = fromNode && fromNode.velocity < 0 ? -1 : 1;
+                const startX = fromNode ? fromNode.x : 0;
+                const startY = fromNode ? fromNode.y : 0;
+                const startAngle = fromNode ? fromNode.angle + 30 : mandalas.length * 24;
+
+                const item = {
                     boxEl: boxEl,
                     wrapEl: wrapEl,
-                    angle: initialAngle,
-                    velocity: initialVel,
+                    x: startX,
+                    y: startY,
+                    targetX: 0,
+                    targetY: 0,
+                    angle: startAngle,
+                    velocity: 18 * dir,
+                    fastMs: 0,
                     isDragging: false,
                     movedDistance: 0,
                     startX: 0,
@@ -910,55 +857,53 @@
                     return { x: e.clientX, y: e.clientY };
                 }
 
-                function impulseSpin(extra = 7.5) {
-                    const dir = state.velocity >= 0 ? 1 : -1;
-                    const nextSpeed = Math.min(maxSpeed, Math.abs(state.velocity) + extra);
-                    state.velocity = nextSpeed * dir;
+                function impulseSpin(extra = 12) {
+                    const currentDir = item.velocity >= 0 ? 1 : -1;
+                    const nextSpeed = Math.min(maxSpeed, Math.abs(item.velocity) + extra);
+                    item.velocity = nextSpeed * currentDir;
                 }
 
                 function onStart(e) {
                     e.stopPropagation();
                     const pt = getPoint(e);
-                    state.isDragging = true;
-                    state.movedDistance = 0;
-                    state.startX = pt.x;
-                    state.startY = pt.y;
-                    state.lastAngle = pointerAngle(pt.x, pt.y);
-                    // Impulsa desde el primer toque sin detener
-                    impulseSpin(5.5);
+                    item.isDragging = true;
+                    item.movedDistance = 0;
+                    item.startX = pt.x;
+                    item.startY = pt.y;
+                    item.lastAngle = pointerAngle(pt.x, pt.y);
+                    impulseSpin(11);
                 }
 
                 function onMove(e) {
-                    if (!state.isDragging) return;
+                    if (!item.isDragging) return;
                     const pt = getPoint(e);
-                    const dx = pt.x - state.startX;
-                    const dy = pt.y - state.startY;
-                    state.movedDistance += Math.hypot(dx, dy);
-                    state.startX = pt.x;
-                    state.startY = pt.y;
+                    const dx = pt.x - item.startX;
+                    const dy = pt.y - item.startY;
+                    item.movedDistance += Math.hypot(dx, dy);
+                    item.startX = pt.x;
+                    item.startY = pt.y;
 
-                    if (state.movedDistance > 3) {
+                    if (item.movedDistance > 2) {
                         const currentAngle = pointerAngle(pt.x, pt.y);
-                        let delta = currentAngle - state.lastAngle;
+                        let delta = currentAngle - item.lastAngle;
 
                         if (delta > 180) delta -= 360;
                         if (delta < -180) delta += 360;
 
-                        // Suma el arrastre al giro actual para que nunca se frene ni retroceda de golpe
-                        const boostDelta = delta * 1.45;
-                        state.angle += boostDelta;
-                        const combinedVel = state.velocity + boostDelta * 0.45;
-                        state.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, combinedVel));
-                        state.lastAngle = currentAngle;
+                        const boostDelta = delta * 2.1;
+                        item.angle += boostDelta;
+                        const combinedVel = item.velocity + boostDelta * 0.75;
+                        item.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, combinedVel));
+                        item.lastAngle = currentAngle;
                     }
                 }
 
                 function onEnd() {
-                    if (!state.isDragging) return;
-                    const wasTap = state.movedDistance <= 6;
-                    state.isDragging = false;
+                    if (!item.isDragging) return;
+                    const wasTap = item.movedDistance <= 6;
+                    item.isDragging = false;
                     if (wasTap) {
-                        impulseSpin(6.5);
+                        impulseSpin(13);
                     }
                 }
 
@@ -971,71 +916,176 @@
                 window.addEventListener('touchmove', onMove, { passive: true });
                 window.addEventListener('touchend', onEnd);
 
-                return state;
+                mandalas.push(item);
+                refreshSizesAndTargets();
             }
 
-            const nodes = [
-                createMandalaController(primaryBox, wrapPrimary, 0, 0.35),
-                createMandalaController(leftBox, wrapLeft, 45, 0.3),
-                createMandalaController(rightBox, wrapRight, -45, -0.3)
-            ];
+            // Crear el mandala inicial (con cargador que desaparece a los 3 segundos al crecer)
+            const firstBox = document.createElement('div');
+            firstBox.className = 'mandala-node-box mandala-node-box--solo';
+
+            const loaderRings = document.createElement('div');
+            loaderRings.className = 'loader-rings';
+            loaderRings.innerHTML = '<div class="loader-ring"></div><div class="loader-ring-inner"></div>';
+
+            const firstWrap = document.createElement('div');
+            firstWrap.className = 'sacred-mandala-wrap';
+            firstWrap.innerHTML = mandalaSvgMarkup;
+
+            firstBox.appendChild(loaderRings);
+            firstBox.appendChild(firstWrap);
+            stage.appendChild(firstBox);
+
+            // Reutilizar el creador registrando primero el original
+            (function registerFirstMandala() {
+                const item = {
+                    boxEl: firstBox,
+                    wrapEl: firstWrap,
+                    x: 0,
+                    y: 0,
+                    targetX: 0,
+                    targetY: 0,
+                    angle: 0,
+                    velocity: 0.45,
+                    fastMs: 0,
+                    isDragging: false,
+                    movedDistance: 0,
+                    startX: 0,
+                    startY: 0,
+                    lastAngle: 0
+                };
+
+                function pointerAngle(clientX, clientY) {
+                    const rect = firstBox.getBoundingClientRect();
+                    const cx = rect.left + rect.width / 2;
+                    const cy = rect.top + rect.height / 2;
+                    return (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
+                }
+
+                function getPoint(e) {
+                    if (e.touches && e.touches.length > 0) {
+                        return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                    }
+                    if (e.changedTouches && e.changedTouches.length > 0) {
+                        return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+                    }
+                    return { x: e.clientX, y: e.clientY };
+                }
+
+                function impulseSpin(extra = 12) {
+                    const currentDir = item.velocity >= 0 ? 1 : -1;
+                    const nextSpeed = Math.min(maxSpeed, Math.abs(item.velocity) + extra);
+                    item.velocity = nextSpeed * currentDir;
+                }
+
+                function onStart(e) {
+                    e.stopPropagation();
+                    const pt = getPoint(e);
+                    item.isDragging = true;
+                    item.movedDistance = 0;
+                    item.startX = pt.x;
+                    item.startY = pt.y;
+                    item.lastAngle = pointerAngle(pt.x, pt.y);
+                    impulseSpin(11);
+                }
+
+                function onMove(e) {
+                    if (!item.isDragging) return;
+                    const pt = getPoint(e);
+                    const dx = pt.x - item.startX;
+                    const dy = pt.y - item.startY;
+                    item.movedDistance += Math.hypot(dx, dy);
+                    item.startX = pt.x;
+                    item.startY = pt.y;
+
+                    if (item.movedDistance > 2) {
+                        const currentAngle = pointerAngle(pt.x, pt.y);
+                        let delta = currentAngle - item.lastAngle;
+
+                        if (delta > 180) delta -= 360;
+                        if (delta < -180) delta += 360;
+
+                        const boostDelta = delta * 2.1;
+                        item.angle += boostDelta;
+                        const combinedVel = item.velocity + boostDelta * 0.75;
+                        item.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, combinedVel));
+                        item.lastAngle = currentAngle;
+                    }
+                }
+
+                function onEnd() {
+                    if (!item.isDragging) return;
+                    const wasTap = item.movedDistance <= 6;
+                    item.isDragging = false;
+                    if (wasTap) {
+                        impulseSpin(13);
+                    }
+                }
+
+                firstBox.addEventListener('pointerdown', onStart);
+                window.addEventListener('pointermove', onMove);
+                window.addEventListener('pointerup', onEnd);
+                window.addEventListener('pointercancel', onEnd);
+
+                firstBox.addEventListener('touchstart', onStart, { passive: true });
+                window.addEventListener('touchmove', onMove, { passive: true });
+                window.addEventListener('touchend', onEnd);
+
+                mandalas.push(item);
+            })();
+
+            setTimeout(function() {
+                expandedSolo = true;
+                loaderRings.classList.add('loader-rings--done');
+                refreshSizesAndTargets();
+            }, 3000);
+
+            window.addEventListener('resize', refreshSizesAndTargets);
+
+            let lastFrameTime = performance.now();
 
             function tick(now) {
                 const dt = Math.min(100, now - lastFrameTime);
                 lastFrameTime = now;
 
-                // Revisar velocidad rápida acumulada (> 3 segundos) para soltar los 2 mandalas hacia abajo en triángulo
-                const anyFast = nodes.some(n => Math.abs(n.velocity) >= fastThreshold);
-                if (!triangleFormed) {
-                    if (anyFast) {
-                        fastAccumulatedMs += dt;
-                        if (fastAccumulatedMs >= requiredFastMs) {
-                            triggerTriangleFormation();
-                        }
-                    } else {
-                        fastAccumulatedMs = Math.max(0, fastAccumulatedMs - dt * 0.5);
-                    }
-                }
+                for (let i = 0; i < mandalas.length; i++) {
+                    const m = mandalas[i];
 
-                // Actualizar rotación de cada mandala por separado
-                nodes.forEach(n => {
-                    n.angle += n.velocity;
-                    if (!n.isDragging) {
-                        if (Math.abs(n.velocity) > baseSpeed) {
-                            n.velocity *= 0.985;
-                            const dir = n.velocity >= 0 ? 1 : -1;
-                            if (Math.abs(n.velocity) < baseSpeed) {
-                                n.velocity = baseSpeed * dir;
+                    // Conteo de giro rápido por más de 3 segundos en cada mandala (hasta 9 en total)
+                    if (mandalas.length < maxMandalas) {
+                        if (Math.abs(m.velocity) >= fastThreshold) {
+                            m.fastMs += dt;
+                            if (m.fastMs >= requiredFastMs) {
+                                m.fastMs = 0;
+                                m.velocity *= 0.65;
+                                spawnMandala(m);
                             }
                         } else {
-                            const dir = n.velocity >= 0 ? 1 : -1;
-                            n.velocity = n.velocity * 0.97 + (baseSpeed * dir) * 0.03;
+                            m.fastMs = Math.max(0, m.fastMs - dt * 0.5);
                         }
                     }
-                    n.wrapEl.style.transform = `rotate(${n.angle.toFixed(2)}deg)`;
-                });
 
-                // Actualizar posiciones del triángulo
-                const targets = getTriangleTargets();
-                if (triangleFormed) {
-                    posState.pX += (targets.top.x - posState.pX) * 0.09;
-                    posState.pY += (targets.top.y - posState.pY) * 0.09;
+                    // Rotación continua e inercia rápida
+                    m.angle += m.velocity;
+                    if (!m.isDragging) {
+                        if (Math.abs(m.velocity) > baseSpeed) {
+                            m.velocity *= 0.988;
+                            const dir = m.velocity >= 0 ? 1 : -1;
+                            if (Math.abs(m.velocity) < baseSpeed) {
+                                m.velocity = baseSpeed * dir;
+                            }
+                        } else {
+                            const dir = m.velocity >= 0 ? 1 : -1;
+                            m.velocity = m.velocity * 0.97 + (baseSpeed * dir) * 0.03;
+                        }
+                    }
 
-                    posState.lX += (targets.left.x - posState.lX) * 0.09;
-                    posState.lY += (targets.left.y - posState.lY) * 0.09;
+                    m.x += (m.targetX - m.x) * 0.1;
+                    m.y += (m.targetY - m.y) * 0.1;
 
-                    posState.rX += (targets.right.x - posState.rX) * 0.09;
-                    posState.rY += (targets.right.y - posState.rY) * 0.09;
-                } else {
-                    posState.pX += (0 - posState.pX) * 0.12;
-                    posState.pY += (0 - posState.pY) * 0.12;
-                    posState.lY = posState.pY - 90;
-                    posState.rY = posState.pY - 90;
+                    m.wrapEl.style.transform = `rotate(${m.angle.toFixed(2)}deg)`;
+                    m.boxEl.style.transform = `translate(-50%, -50%) translate3d(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px, 0px)`;
                 }
-
-                primaryBox.style.transform = `translate(-50%, -50%) translate3d(${posState.pX.toFixed(1)}px, ${posState.pY.toFixed(1)}px, 0px)`;
-                leftBox.style.transform = `translate(-50%, -50%) translate3d(${posState.lX.toFixed(1)}px, ${posState.lY.toFixed(1)}px, 0px)`;
-                rightBox.style.transform = `translate(-50%, -50%) translate3d(${posState.rX.toFixed(1)}px, ${posState.rY.toFixed(1)}px, 0px)`;
 
                 requestAnimationFrame(tick);
             }
