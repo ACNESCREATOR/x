@@ -711,7 +711,7 @@
             if (!hero || !stage) return;
 
             const figureStepMs = 360;
-            const maxSpeed = 180;
+            const maxSpeed = 360;
 
             const nineFigures = [
                 {
@@ -918,9 +918,9 @@
                 const cols = 3;
                 const rows = 3;
                 const cellW = w / cols;
-                const rowStep = isMobile ? (h / rows) * 0.84 : (h / rows);
+                const rowStep = isMobile ? (h / rows) * 0.78 : (h / rows);
                 const scaleFactor = isMobile ? 0.92 : 0.86;
-                const shiftY = isMobile ? -Math.min(h * 0.055, 34) : 0;
+                const shiftY = isMobile ? -Math.min(h * 0.11, 68) : 0;
                 const size = Math.max(60, Math.min(cellW, h / rows) * scaleFactor);
 
                 const positions = [];
@@ -945,7 +945,7 @@
                 const isMobile = window.innerWidth <= 768;
                 const allDetached = detachedCount >= nineFigures.length;
                 const centerSize = Math.min(w * 0.92, h * 0.92);
-                const centerShiftY = isMobile ? -Math.min(h * 0.055, 34) : 0;
+                const centerShiftY = isMobile ? -Math.min(h * 0.10, 62) : 0;
 
                 if (mainBox) {
                     const mainSize = allDetached
@@ -1005,12 +1005,10 @@
                 });
             }
 
-            function boostAllDetached(extraBoost) {
-                detachedNodes.forEach((n, idx) => {
+            function boostAllDetachedToMax() {
+                detachedNodes.forEach(n => {
                     const dir = n.baseSpeed >= 0 ? 1 : -1;
-                    const mult = 1 + (idx % 4) * 0.4;
-                    const nextAbs = Math.min(maxSpeed, Math.abs(n.velocity) + extraBoost * mult);
-                    n.velocity = nextAbs * dir;
+                    n.velocity = maxSpeed * dir;
                 });
             }
 
@@ -1081,7 +1079,7 @@
                     node.lastAngle = pointerAngle(pt.x, pt.y);
 
                     if (reunitedAtCenter) {
-                        boostAllDetached(38);
+                        boostAllDetachedToMax();
                     } else {
                         const sign = node.velocity >= 0 ? 1 : -1;
                         node.velocity = Math.min(maxSpeed, Math.abs(node.velocity) + 12) * sign;
@@ -1106,9 +1104,9 @@
                         if (reunitedAtCenter) {
                             detachedNodes.forEach(item => {
                                 const dir = item.baseSpeed >= 0 ? 1 : -1;
-                                const signedDelta = delta * 2.4 * dir;
+                                const signedDelta = delta * 3 * dir;
                                 item.angle += signedDelta;
-                                item.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, item.velocity + signedDelta * 1.0));
+                                item.velocity = maxSpeed * dir;
                             });
                         } else {
                             node.angle += delta * 1.6;
@@ -1171,9 +1169,9 @@
                 } else if (!reunitedAtCenter) {
                     reunitedAtCenter = true;
                     refreshLayout();
-                    boostAllDetached(48);
+                    boostAllDetachedToMax();
                 } else {
-                    boostAllDetached(55);
+                    boostAllDetachedToMax();
                 }
             });
 
@@ -1209,7 +1207,7 @@
                     if (!n.isDragging) {
                         const minSpd = Math.abs(n.baseSpeed);
                         if (Math.abs(n.velocity) > minSpd) {
-                            n.velocity *= reunitedAtCenter ? 0.992 : 0.988;
+                            n.velocity *= reunitedAtCenter ? 0.994 : 0.988;
                             if (Math.abs(n.velocity) < minSpd) {
                                 n.velocity = minSpd * (n.velocity >= 0 ? 1 : -1);
                             }
