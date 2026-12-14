@@ -236,7 +236,7 @@
         .dropdown-menu li a:hover::before { transform: scaleY(1); }
 
         /* =========================================
-           PORTADA HERO: FONDO NEGRO + MANDALAS (MÁX. 9)
+           PORTADA HERO: FONDO NEGRO + CAPAS INDEPENDIENTES
            ========================================= */
         .badge-dot {
             display: inline-block; width: 7px; height: 7px; flex-shrink: 0;
@@ -351,7 +351,7 @@
             100% { transform: rotate(0deg); }
         }
 
-        /* MANDALA DE GEOMETRÍA SAGRADA ROTATORIO */
+        /* MANDALA DE GEOMETRÍA SAGRADA CON FIGURAS ROTANDO POR SEPARADO */
         .sacred-mandala-wrap {
             position: relative;
             z-index: 15;
@@ -361,7 +361,6 @@
             align-items: center;
             justify-content: center;
             pointer-events: none;
-            will-change: transform;
         }
 
         .sacred-mandala-svg {
@@ -369,6 +368,10 @@
             height: 100%;
             overflow: visible;
             filter: drop-shadow(0 0 14px rgba(0, 255, 247, 0.32));
+        }
+
+        .mandala-layer {
+            will-change: transform;
         }
 
         .sacred-line-cyan {
@@ -620,7 +623,7 @@
         </div>
     </nav>
 
-    <!-- PORTADA HERO: FONDO NEGRO + MANDALA QUE SE DUPLICA HASTA 9 -->
+    <!-- PORTADA HERO: FONDO NEGRO + MANDALAS CON CAPAS GIRANDO A DISTINTA VELOCIDAD -->
     <header class="digital-hero" id="inicio">
         <div class="mandala-stage" id="mandalaStage"></div>
     </header>
@@ -698,60 +701,77 @@
             }, 800);
         });
 
-        // MANDALA INICIAL QUE CRECE A LOS 3s, SE DUPLICA AL GIRAR RÁPIDO >3s HASTA 9 MANDALAS, CON ROTACIÓN INDEPENDIENTE
+        // MANDALAS CON CAPAS INDEPENDIENTES A DISTINTA VELOCIDAD + DUPLICACIÓN HASTA 9
         (function() {
             const stage = document.getElementById('mandalaStage');
             if (!stage) return;
 
             const maxMandalas = 9;
-            const baseSpeed = 0.35;
             const fastThreshold = 4.2;
             const maxSpeed = 68;
             const requiredFastMs = 3000;
 
+            const layerSpecs = [
+                { selector: '[data-layer="outer"]', baseSpeed: 0.45, mult: 0.85 },
+                { selector: '[data-layer="polygons"]', baseSpeed: -0.95, mult: 1.15 },
+                { selector: '[data-layer="seed"]', baseSpeed: 1.45, mult: 1.35 },
+                { selector: '[data-layer="radials"]', baseSpeed: -1.85, mult: 1.55 }
+            ];
+
             const mandalaSvgMarkup = `
                 <svg class="sacred-mandala-svg" viewBox="-220 -220 440 440" xmlns="http://www.w3.org/2000/svg" aria-label="Mandala de geometría sagrada">
+                    <!-- Círculo base fijo -->
                     <circle class="sacred-line-cyan" cx="0" cy="0" r="196" stroke-width="1.3" />
-                    <circle class="sacred-line-soft" cx="0" cy="0" r="182" stroke-width="0.9" stroke-dasharray="4 6" />
-                    <circle class="sacred-line-blue" cx="0" cy="0" r="150" stroke-width="1.2" />
-                    <circle class="sacred-line-cyan" cx="0" cy="0" r="112" stroke-width="1.2" />
-                    <circle class="sacred-line-blue" cx="0" cy="0" r="74" stroke-width="1.2" />
-                    <circle class="sacred-line-cyan" cx="0" cy="0" r="36" stroke-width="1.4" />
 
-                    <polygon class="sacred-line-cyan" points="0,-150 129.9,-75 129.9,75 0,150 -129.9,75 -129.9,-75" stroke-width="1.2" />
-                    <polygon class="sacred-line-blue" points="0,150 129.9,75 129.9,-75 0,-150 -129.9,-75 -129.9,75" transform="rotate(30)" stroke-width="1.1" />
-                    <polygon class="sacred-line-soft" points="0,-112 97,-56 97,56 0,112 -97,56 -97,-56" stroke-width="1" />
-
-                    <circle class="sacred-line-cyan" cx="0" cy="-74" r="74" stroke-width="1.1" />
-                    <circle class="sacred-line-cyan" cx="64.08" cy="-37" r="74" stroke-width="1.1" />
-                    <circle class="sacred-line-cyan" cx="64.08" cy="37" r="74" stroke-width="1.1" />
-                    <circle class="sacred-line-cyan" cx="0" cy="74" r="74" stroke-width="1.1" />
-                    <circle class="sacred-line-cyan" cx="-64.08" cy="37" r="74" stroke-width="1.1" />
-                    <circle class="sacred-line-cyan" cx="-64.08" cy="-37" r="74" stroke-width="1.1" />
-
-                    <g class="sacred-line-soft" stroke-width="0.8">
-                        <line x1="0" y1="-196" x2="0" y2="196" />
-                        <line x1="-196" y1="0" x2="196" y2="0" />
-                        <line x1="-138.6" y1="-138.6" x2="138.6" y2="138.6" />
-                        <line x1="138.6" y1="-138.6" x2="-138.6" y2="138.6" />
-                        <line x1="-98" y1="-169.7" x2="98" y2="169.7" />
-                        <line x1="98" y1="-169.7" x2="-98" y2="169.7" />
-                        <line x1="-169.7" y1="-98" x2="169.7" y2="98" />
-                        <line x1="169.7" y1="-98" x2="-169.7" y2="98" />
+                    <!-- Capa 1: Anillo exterior punteado -->
+                    <g class="mandala-layer" data-layer="outer">
+                        <circle class="sacred-line-soft" cx="0" cy="0" r="182" stroke-width="0.9" stroke-dasharray="4 6" />
+                        <circle class="sacred-line-blue" cx="0" cy="0" r="150" stroke-width="1.2" />
+                        <circle class="sacred-node" cx="0" cy="-196" r="3.5" />
+                        <circle class="sacred-node" cx="0" cy="196" r="3.5" />
+                        <circle class="sacred-node" cx="-196" cy="0" r="3.5" />
+                        <circle class="sacred-node" cx="196" cy="0" r="3.5" />
                     </g>
 
-                    <g class="sacred-node">
-                        <circle cx="0" cy="0" r="4" />
-                        <circle cx="0" cy="-196" r="3.5" />
-                        <circle cx="0" cy="196" r="3.5" />
-                        <circle cx="-196" cy="0" r="3.5" />
-                        <circle cx="196" cy="0" r="3.5" />
-                        <circle cx="0" cy="-150" r="3" />
-                        <circle cx="129.9" cy="-75" r="3" />
-                        <circle cx="129.9" cy="75" r="3" />
-                        <circle cx="0" cy="150" r="3" />
-                        <circle cx="-129.9" cy="75" r="3" />
-                        <circle cx="-129.9" cy="-75" r="3" />
+                    <!-- Capa 2: Polígonos y estrella doble -->
+                    <g class="mandala-layer" data-layer="polygons">
+                        <polygon class="sacred-line-cyan" points="0,-150 129.9,-75 129.9,75 0,150 -129.9,75 -129.9,-75" stroke-width="1.2" />
+                        <polygon class="sacred-line-blue" points="0,150 129.9,75 129.9,-75 0,-150 -129.9,-75 -129.9,75" transform="rotate(30)" stroke-width="1.1" />
+                        <polygon class="sacred-line-soft" points="0,-112 97,-56 97,56 0,112 -97,56 -97,-56" stroke-width="1" />
+                        <circle class="sacred-node" cx="0" cy="-150" r="3" />
+                        <circle class="sacred-node" cx="129.9" cy="-75" r="3" />
+                        <circle class="sacred-node" cx="129.9" cy="75" r="3" />
+                        <circle class="sacred-node" cx="0" cy="150" r="3" />
+                        <circle class="sacred-node" cx="-129.9" cy="75" r="3" />
+                        <circle class="sacred-node" cx="-129.9" cy="-75" r="3" />
+                    </g>
+
+                    <!-- Capa 3: Semilla / Flor de la vida -->
+                    <g class="mandala-layer" data-layer="seed">
+                        <circle class="sacred-line-cyan" cx="0" cy="0" r="112" stroke-width="1.2" />
+                        <circle class="sacred-line-blue" cx="0" cy="0" r="74" stroke-width="1.2" />
+                        <circle class="sacred-line-cyan" cx="0" cy="-74" r="74" stroke-width="1.1" />
+                        <circle class="sacred-line-cyan" cx="64.08" cy="-37" r="74" stroke-width="1.1" />
+                        <circle class="sacred-line-cyan" cx="64.08" cy="37" r="74" stroke-width="1.1" />
+                        <circle class="sacred-line-cyan" cx="0" cy="74" r="74" stroke-width="1.1" />
+                        <circle class="sacred-line-cyan" cx="-64.08" cy="37" r="74" stroke-width="1.1" />
+                        <circle class="sacred-line-cyan" cx="-64.08" cy="-37" r="74" stroke-width="1.1" />
+                    </g>
+
+                    <!-- Capa 4: Líneas radiales y núcleo -->
+                    <g class="mandala-layer" data-layer="radials">
+                        <circle class="sacred-line-cyan" cx="0" cy="0" r="36" stroke-width="1.4" />
+                        <g class="sacred-line-soft" stroke-width="0.8">
+                            <line x1="0" y1="-196" x2="0" y2="196" />
+                            <line x1="-196" y1="0" x2="196" y2="0" />
+                            <line x1="-138.6" y1="-138.6" x2="138.6" y2="138.6" />
+                            <line x1="138.6" y1="-138.6" x2="-138.6" y2="138.6" />
+                            <line x1="-98" y1="-169.7" x2="98" y2="169.7" />
+                            <line x1="98" y1="-169.7" x2="-98" y2="169.7" />
+                            <line x1="-169.7" y1="-98" x2="169.7" y2="98" />
+                            <line x1="169.7" y1="-98" x2="-169.7" y2="98" />
+                        </g>
+                        <circle class="sacred-node" cx="0" cy="0" r="4.2" />
                     </g>
                 </svg>
             `;
@@ -805,33 +825,53 @@
                 });
             }
 
-            function spawnMandala(fromNode) {
-                if (mandalas.length >= maxMandalas) return;
+            function buildLayers(wrapEl, seedOffset) {
+                return layerSpecs.map((spec, idx) => {
+                    const el = wrapEl.querySelector(spec.selector);
+                    const dir = spec.baseSpeed >= 0 ? 1 : -1;
+                    return {
+                        el: el,
+                        baseSpeed: spec.baseSpeed,
+                        mult: spec.mult,
+                        angle: seedOffset + idx * 25,
+                        velocity: spec.baseSpeed * 1.4,
+                        dir: dir
+                    };
+                });
+            }
+
+            function spawnMandala(fromNode, isInitial = false) {
+                if (!isInitial && mandalas.length >= maxMandalas) return;
 
                 const boxEl = document.createElement('div');
-                boxEl.className = 'mandala-node-box mandala-node-box--multi';
+                boxEl.className = isInitial ? 'mandala-node-box mandala-node-box--solo' : 'mandala-node-box mandala-node-box--multi';
+
+                let loaderRings = null;
+                if (isInitial) {
+                    loaderRings = document.createElement('div');
+                    loaderRings.className = 'loader-rings';
+                    loaderRings.innerHTML = '<div class="loader-ring"></div><div class="loader-ring-inner"></div>';
+                    boxEl.appendChild(loaderRings);
+                }
 
                 const wrapEl = document.createElement('div');
                 wrapEl.className = 'sacred-mandala-wrap';
                 wrapEl.innerHTML = mandalaSvgMarkup;
-
                 boxEl.appendChild(wrapEl);
                 stage.appendChild(boxEl);
 
-                const dir = fromNode && fromNode.velocity < 0 ? -1 : 1;
                 const startX = fromNode ? fromNode.x : 0;
                 const startY = fromNode ? fromNode.y : 0;
-                const startAngle = fromNode ? fromNode.angle + 30 : mandalas.length * 24;
+                const layers = buildLayers(wrapEl, mandalas.length * 18);
 
                 const item = {
                     boxEl: boxEl,
-                    wrapEl: wrapEl,
+                    loaderRings: loaderRings,
+                    layers: layers,
                     x: startX,
                     y: startY,
                     targetX: 0,
                     targetY: 0,
-                    angle: startAngle,
-                    velocity: 18 * dir,
                     fastMs: 0,
                     isDragging: false,
                     movedDistance: 0,
@@ -857,10 +897,12 @@
                     return { x: e.clientX, y: e.clientY };
                 }
 
-                function impulseSpin(extra = 12) {
-                    const currentDir = item.velocity >= 0 ? 1 : -1;
-                    const nextSpeed = Math.min(maxSpeed, Math.abs(item.velocity) + extra);
-                    item.velocity = nextSpeed * currentDir;
+                function impulseLayers(extra) {
+                    item.layers.forEach(layer => {
+                        const sign = layer.velocity >= 0 ? 1 : -1;
+                        const nextAbs = Math.min(maxSpeed, Math.abs(layer.velocity) + extra * layer.mult);
+                        layer.velocity = nextAbs * sign;
+                    });
                 }
 
                 function onStart(e) {
@@ -871,7 +913,7 @@
                     item.startX = pt.x;
                     item.startY = pt.y;
                     item.lastAngle = pointerAngle(pt.x, pt.y);
-                    impulseSpin(11);
+                    impulseLayers(11);
                 }
 
                 function onMove(e) {
@@ -890,10 +932,13 @@
                         if (delta > 180) delta -= 360;
                         if (delta < -180) delta += 360;
 
-                        const boostDelta = delta * 2.1;
-                        item.angle += boostDelta;
-                        const combinedVel = item.velocity + boostDelta * 0.75;
-                        item.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, combinedVel));
+                        item.layers.forEach(layer => {
+                            const signedDelta = delta * 1.9 * layer.dir;
+                            layer.angle += signedDelta;
+                            const nextVel = layer.velocity + signedDelta * 0.7;
+                            layer.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, nextVel));
+                        });
+
                         item.lastAngle = currentAngle;
                     }
                 }
@@ -903,7 +948,7 @@
                     const wasTap = item.movedDistance <= 6;
                     item.isDragging = false;
                     if (wasTap) {
-                        impulseSpin(13);
+                        impulseLayers(13);
                     }
                 }
 
@@ -920,123 +965,14 @@
                 refreshSizesAndTargets();
             }
 
-            // Crear el mandala inicial (con cargador que desaparece a los 3 segundos al crecer)
-            const firstBox = document.createElement('div');
-            firstBox.className = 'mandala-node-box mandala-node-box--solo';
-
-            const loaderRings = document.createElement('div');
-            loaderRings.className = 'loader-rings';
-            loaderRings.innerHTML = '<div class="loader-ring"></div><div class="loader-ring-inner"></div>';
-
-            const firstWrap = document.createElement('div');
-            firstWrap.className = 'sacred-mandala-wrap';
-            firstWrap.innerHTML = mandalaSvgMarkup;
-
-            firstBox.appendChild(loaderRings);
-            firstBox.appendChild(firstWrap);
-            stage.appendChild(firstBox);
-
-            // Reutilizar el creador registrando primero el original
-            (function registerFirstMandala() {
-                const item = {
-                    boxEl: firstBox,
-                    wrapEl: firstWrap,
-                    x: 0,
-                    y: 0,
-                    targetX: 0,
-                    targetY: 0,
-                    angle: 0,
-                    velocity: 0.45,
-                    fastMs: 0,
-                    isDragging: false,
-                    movedDistance: 0,
-                    startX: 0,
-                    startY: 0,
-                    lastAngle: 0
-                };
-
-                function pointerAngle(clientX, clientY) {
-                    const rect = firstBox.getBoundingClientRect();
-                    const cx = rect.left + rect.width / 2;
-                    const cy = rect.top + rect.height / 2;
-                    return (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
-                }
-
-                function getPoint(e) {
-                    if (e.touches && e.touches.length > 0) {
-                        return { x: e.touches[0].clientX, y: e.touches[0].clientY };
-                    }
-                    if (e.changedTouches && e.changedTouches.length > 0) {
-                        return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
-                    }
-                    return { x: e.clientX, y: e.clientY };
-                }
-
-                function impulseSpin(extra = 12) {
-                    const currentDir = item.velocity >= 0 ? 1 : -1;
-                    const nextSpeed = Math.min(maxSpeed, Math.abs(item.velocity) + extra);
-                    item.velocity = nextSpeed * currentDir;
-                }
-
-                function onStart(e) {
-                    e.stopPropagation();
-                    const pt = getPoint(e);
-                    item.isDragging = true;
-                    item.movedDistance = 0;
-                    item.startX = pt.x;
-                    item.startY = pt.y;
-                    item.lastAngle = pointerAngle(pt.x, pt.y);
-                    impulseSpin(11);
-                }
-
-                function onMove(e) {
-                    if (!item.isDragging) return;
-                    const pt = getPoint(e);
-                    const dx = pt.x - item.startX;
-                    const dy = pt.y - item.startY;
-                    item.movedDistance += Math.hypot(dx, dy);
-                    item.startX = pt.x;
-                    item.startY = pt.y;
-
-                    if (item.movedDistance > 2) {
-                        const currentAngle = pointerAngle(pt.x, pt.y);
-                        let delta = currentAngle - item.lastAngle;
-
-                        if (delta > 180) delta -= 360;
-                        if (delta < -180) delta += 360;
-
-                        const boostDelta = delta * 2.1;
-                        item.angle += boostDelta;
-                        const combinedVel = item.velocity + boostDelta * 0.75;
-                        item.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, combinedVel));
-                        item.lastAngle = currentAngle;
-                    }
-                }
-
-                function onEnd() {
-                    if (!item.isDragging) return;
-                    const wasTap = item.movedDistance <= 6;
-                    item.isDragging = false;
-                    if (wasTap) {
-                        impulseSpin(13);
-                    }
-                }
-
-                firstBox.addEventListener('pointerdown', onStart);
-                window.addEventListener('pointermove', onMove);
-                window.addEventListener('pointerup', onEnd);
-                window.addEventListener('pointercancel', onEnd);
-
-                firstBox.addEventListener('touchstart', onStart, { passive: true });
-                window.addEventListener('touchmove', onMove, { passive: true });
-                window.addEventListener('touchend', onEnd);
-
-                mandalas.push(item);
-            })();
+            // Crear mandala inicial
+            spawnMandala(null, true);
 
             setTimeout(function() {
                 expandedSolo = true;
-                loaderRings.classList.add('loader-rings--done');
+                if (mandalas[0] && mandalas[0].loaderRings) {
+                    mandalas[0].loaderRings.classList.add('loader-rings--done');
+                }
                 refreshSizesAndTargets();
             }, 3000);
 
@@ -1050,40 +986,54 @@
 
                 for (let i = 0; i < mandalas.length; i++) {
                     const m = mandalas[i];
+                    let peakLayerSpeed = 0;
 
-                    // Conteo de giro rápido por más de 3 segundos en cada mandala (hasta 9 en total)
+                    for (let j = 0; j < m.layers.length; j++) {
+                        const layer = m.layers[j];
+                        layer.angle += layer.velocity;
+
+                        const absVel = Math.abs(layer.velocity);
+                        if (absVel > peakLayerSpeed) {
+                            peakLayerSpeed = absVel;
+                        }
+
+                        if (!m.isDragging) {
+                            const minSpeed = Math.abs(layer.baseSpeed);
+                            if (absVel > minSpeed) {
+                                layer.velocity *= 0.988;
+                                const sign = layer.velocity >= 0 ? 1 : -1;
+                                if (Math.abs(layer.velocity) < minSpeed) {
+                                    layer.velocity = minSpeed * sign;
+                                }
+                            } else {
+                                const sign = layer.velocity >= 0 ? 1 : -1;
+                                layer.velocity = layer.velocity * 0.97 + (minSpeed * sign) * 0.03;
+                            }
+                        }
+
+                        if (layer.el) {
+                            layer.el.style.transform = `rotate(${layer.angle.toFixed(2)}deg)`;
+                        }
+                    }
+
+                    // Si alguna capa gira rápido por más de 3 segundos, duplica este mandala (hasta 9 en total)
                     if (mandalas.length < maxMandalas) {
-                        if (Math.abs(m.velocity) >= fastThreshold) {
+                        if (peakLayerSpeed >= fastThreshold) {
                             m.fastMs += dt;
                             if (m.fastMs >= requiredFastMs) {
                                 m.fastMs = 0;
-                                m.velocity *= 0.65;
-                                spawnMandala(m);
+                                m.layers.forEach(l => {
+                                    l.velocity *= 0.65;
+                                });
+                                spawnMandala(m, false);
                             }
                         } else {
                             m.fastMs = Math.max(0, m.fastMs - dt * 0.5);
                         }
                     }
 
-                    // Rotación continua e inercia rápida
-                    m.angle += m.velocity;
-                    if (!m.isDragging) {
-                        if (Math.abs(m.velocity) > baseSpeed) {
-                            m.velocity *= 0.988;
-                            const dir = m.velocity >= 0 ? 1 : -1;
-                            if (Math.abs(m.velocity) < baseSpeed) {
-                                m.velocity = baseSpeed * dir;
-                            }
-                        } else {
-                            const dir = m.velocity >= 0 ? 1 : -1;
-                            m.velocity = m.velocity * 0.97 + (baseSpeed * dir) * 0.03;
-                        }
-                    }
-
                     m.x += (m.targetX - m.x) * 0.1;
                     m.y += (m.targetY - m.y) * 0.1;
-
-                    m.wrapEl.style.transform = `rotate(${m.angle.toFixed(2)}deg)`;
                     m.boxEl.style.transform = `translate(-50%, -50%) translate3d(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px, 0px)`;
                 }
 
