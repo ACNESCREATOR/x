@@ -236,7 +236,7 @@
         .dropdown-menu li a:hover::before { transform: scaleY(1); }
 
         /* =========================================
-           PORTADA HERO: ESCALADO RESPONSIVO SIN ENCIMARSE
+           PORTADA HERO: ESCALADO RESPONSIVO HASTA 12
            ========================================= */
         .badge-dot {
             display: inline-block; width: 7px; height: 7px; flex-shrink: 0;
@@ -249,7 +249,7 @@
             width: 100vw;
             height: 100vh;
             min-height: 100vh;
-            padding: 80px 10px 10px 10px;
+            padding: 78px 8px 8px 8px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -285,8 +285,8 @@
             -webkit-tap-highlight-color: transparent;
             transform: translate(-50%, -50%) translate3d(0px, 0px, 0px);
             transition:
-                width 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                height 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+                width 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.85s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform, width, height;
         }
 
@@ -492,7 +492,7 @@
         }
 
         @media (max-width: 768px) {
-            .digital-hero { padding: 78px 6px 8px 6px; height: 100vh; min-height: 100vh; }
+            .digital-hero { padding: 78px 4px 6px 4px; height: 100vh; min-height: 100vh; }
             .digital-placeholder-section { padding: 50px 20px; }
 
             /* MENÚ MÓVIL DESPLEGABLE */
@@ -618,7 +618,7 @@
         </div>
     </nav>
 
-    <!-- PORTADA HERO: ESCALADO RESPONSIVO HASTA 12 MANDALAS -->
+    <!-- PORTADA HERO: ESCALADO AMPLIO HASTA 12 MANDALAS -->
     <header class="digital-hero" id="inicio">
         <div class="mandala-stage" id="mandalaStage"></div>
     </header>
@@ -686,7 +686,7 @@
 
     <!-- SCRIPTS -->
     <script>
-        // MANDALAS: INICIA TRAS EL PRELOADER + CAPAS INDEPENDIENTES + DUPLICACIÓN EN 2s HASTA 12 CON ESCALADO RESPONSIVO SIN AMONTONARSE
+        // MANDALAS: INICIA TRAS EL PRELOADER + CAPAS INDEPENDIENTES + DUPLICACIÓN EN 2s HASTA 12 CON TAMAÑO AMPLIO EN 10-12
         (function() {
             const stage = document.getElementById('mandalaStage');
             const preloader = document.getElementById('acnes-preloader');
@@ -790,8 +790,13 @@
                 const { cols, rows } = getGridDimensions(count, isMobile);
                 const cellW = w / cols;
                 const cellH = h / rows;
-                // Margen seguro entre mandalas para que crezcan amplios sin amontonarse
-                const size = Math.max(48, Math.min(cellW, cellH) * 0.84);
+
+                // En 10 a 12 mandalas se amplía un poco más el diámetro para evitar que se vean chicos
+                const baseDim = Math.min(cellW, cellH);
+                const avgDim = (cellW + cellH) * 0.5;
+                const size = count >= 10
+                    ? Math.max(64, Math.min(baseDim * 1.18, avgDim * 0.96))
+                    : Math.max(54, baseDim * 0.88);
 
                 const positions = [];
                 for (let i = 0; i < count; i++) {
