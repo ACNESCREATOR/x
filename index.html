@@ -236,7 +236,7 @@
         .dropdown-menu li a:hover::before { transform: scaleY(1); }
 
         /* =========================================
-           PORTADA HERO: ESCALADO RESPONSIVO HASTA 12
+           PORTADA HERO: DESARMADO EN 9 FIGURAS
            ========================================= */
         .badge-dot {
             display: inline-block; width: 7px; height: 7px; flex-shrink: 0;
@@ -249,12 +249,13 @@
             width: 100vw;
             height: 100vh;
             min-height: 100vh;
-            padding: 78px 8px 8px 8px;
+            padding: 80px 10px 10px 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             background-color: #000000;
             overflow: hidden;
+            cursor: pointer;
             -webkit-user-select: none;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
@@ -285,8 +286,8 @@
             -webkit-tap-highlight-color: transparent;
             transform: translate(-50%, -50%) translate3d(0px, 0px, 0px);
             transition:
-                width 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                height 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+                width 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.9s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform, width, height;
         }
 
@@ -341,7 +342,7 @@
             100% { transform: rotate(0deg); }
         }
 
-        /* MANDALA DE GEOMETRÍA SAGRADA */
+        /* MANDALA PRINCIPAL Y FIGURAS SEPARADAS */
         .sacred-mandala-wrap {
             position: relative;
             z-index: 15;
@@ -351,6 +352,7 @@
             align-items: center;
             justify-content: center;
             pointer-events: none;
+            will-change: transform;
         }
 
         .sacred-mandala-svg {
@@ -360,17 +362,18 @@
             filter: drop-shadow(0 0 14px rgba(0, 255, 247, 0.32));
         }
 
-        .mandala-layer {
-            will-change: transform;
-        }
-
         .mandala-figure {
             opacity: 1;
-            transition: opacity 0.45s ease, transform 0.45s ease;
+            transition: opacity 0.4s ease;
         }
 
         .mandala-figure--hidden {
             opacity: 0;
+        }
+
+        .mandala-figure--detached {
+            opacity: 0;
+            pointer-events: none;
         }
 
         .sacred-line-cyan {
@@ -386,7 +389,7 @@
         }
 
         .sacred-line-soft {
-            stroke: rgba(255, 255, 255, 0.45);
+            stroke: rgba(255, 255, 255, 0.55);
             fill: none;
             vector-effect: non-scaling-stroke;
         }
@@ -492,7 +495,7 @@
         }
 
         @media (max-width: 768px) {
-            .digital-hero { padding: 78px 4px 6px 4px; height: 100vh; min-height: 100vh; }
+            .digital-hero { padding: 78px 6px 8px 6px; height: 100vh; min-height: 100vh; }
             .digital-placeholder-section { padding: 50px 20px; }
 
             /* MENÚ MÓVIL DESPLEGABLE */
@@ -618,7 +621,7 @@
         </div>
     </nav>
 
-    <!-- PORTADA HERO: ESCALADO AMPLIO HASTA 12 MANDALAS -->
+    <!-- PORTADA HERO: MANDALA ORIGINAL QUE SE DESARMA EN 9 FIGURAS AL DAR CLIC -->
     <header class="digital-hero" id="inicio">
         <div class="mandala-stage" id="mandalaStage"></div>
     </header>
@@ -686,124 +689,232 @@
 
     <!-- SCRIPTS -->
     <script>
-        // MANDALAS: INICIA TRAS EL PRELOADER + CAPAS INDEPENDIENTES + DUPLICACIÓN EN 2s HASTA 12 CON TAMAÑO AMPLIO EN 10-12
+        // MANDALA ORIGINAL: APARECE TRAS EL PRELOADER Y SE DESARMA EN 9 FIGURAS AL DAR CLIC
         (function() {
+            const hero = document.getElementById('inicio');
             const stage = document.getElementById('mandalaStage');
             const preloader = document.getElementById('acnes-preloader');
-            if (!stage) return;
+            if (!hero || !stage) return;
 
-            const maxMandalas = 12;
-            const fastThreshold = 4.0;
-            const maxSpeed = 72;
-            const requiredFastMs = 2000;
-            const figureStepMs = 380;
+            const figureStepMs = 360;
+            const maxSpeed = 65;
 
-            const layerSpecs = [
-                { selector: '[data-layer="blueRing"]', baseSpeed: 0.55, mult: 0.9 },
-                { selector: '[data-layer="polygons"]', baseSpeed: -1.05, mult: 1.2 },
-                { selector: '[data-layer="seed"]', baseSpeed: 1.5, mult: 1.4 },
-                { selector: '[data-layer="radials"]', baseSpeed: -1.9, mult: 1.6 }
+            const nineFigures = [
+                {
+                    id: 'circulo',
+                    name: 'Círculo',
+                    baseSpeed: 0.55,
+                    svg: `
+                        <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
+                            <circle class="sacred-line-cyan" cx="0" cy="0" r="126" stroke-width="1.6" />
+                            <circle class="sacred-line-blue" cx="0" cy="0" r="92" stroke-width="1.2" />
+                            <circle class="sacred-node" cx="0" cy="-126" r="4" />
+                            <circle class="sacred-node" cx="126" cy="0" r="4" />
+                            <circle class="sacred-node" cx="0" cy="126" r="4" />
+                            <circle class="sacred-node" cx="-126" cy="0" r="4" />
+                        </svg>
+                    `
+                },
+                {
+                    id: 'cuadrado',
+                    name: 'Cuadrado',
+                    baseSpeed: -0.75,
+                    svg: `
+                        <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
+                            <rect class="sacred-line-cyan" x="-96" y="-96" width="192" height="192" stroke-width="1.5" />
+                            <rect class="sacred-line-blue" x="-64" y="-64" width="128" height="128" transform="rotate(45)" stroke-width="1.3" />
+                            <circle class="sacred-node" cx="-96" cy="-96" r="3.8" />
+                            <circle class="sacred-node" cx="96" cy="-96" r="3.8" />
+                            <circle class="sacred-node" cx="96" cy="96" r="3.8" />
+                            <circle class="sacred-node" cx="-96" cy="96" r="3.8" />
+                        </svg>
+                    `
+                },
+                {
+                    id: 'triangulo',
+                    name: 'Triángulo',
+                    baseSpeed: 0.95,
+                    svg: `
+                        <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
+                            <polygon class="sacred-line-cyan" points="0,-118 102.2,59 -102.2,59" stroke-width="1.6" />
+                            <polygon class="sacred-line-blue" points="0,78 67.5,-39 -67.5,-39" stroke-width="1.2" />
+                            <circle class="sacred-node" cx="0" cy="-118" r="4" />
+                            <circle class="sacred-node" cx="102.2" cy="59" r="4" />
+                            <circle class="sacred-node" cx="-102.2" cy="59" r="4" />
+                        </svg>
+                    `
+                },
+                {
+                    id: 'loto',
+                    name: 'Flor de Loto',
+                    baseSpeed: -1.1,
+                    svg: `
+                        <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
+                            <g class="sacred-line-cyan" stroke-width="1.3">
+                                <ellipse cx="0" cy="-64" rx="26" ry="56" />
+                                <ellipse cx="0" cy="-64" rx="26" ry="56" transform="rotate(45)" />
+                                <ellipse cx="0" cy="-64" rx="26" ry="56" transform="rotate(90)" />
+                                <ellipse cx="0" cy="-64" rx="26" ry="56" transform="rotate(135)" />
+                                <ellipse cx="0" cy="-64" rx="26" ry="56" transform="rotate(180)" />
+                                <ellipse cx="0" cy="-64" rx="26" ry="56" transform="rotate(225)" />
+                                <ellipse cx="0" cy="-64" rx="26" ry="56" transform="rotate(270)" />
+                                <ellipse cx="0" cy="-64" rx="26" ry="56" transform="rotate(315)" />
+                            </g>
+                            <circle class="sacred-line-blue" cx="0" cy="0" r="26" stroke-width="1.4" />
+                        </svg>
+                    `
+                },
+                {
+                    id: 'espiral',
+                    name: 'Espiral',
+                    baseSpeed: 1.3,
+                    svg: `
+                        <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
+                            <path class="sacred-line-cyan" stroke-width="1.5" d="M 0,0
+                                C 10,0 14,-10 8,-18
+                                C 0,-28 -22,-24 -30,-10
+                                C -40,8 -30,36 -10,46
+                                C 16,58 50,42 62,14
+                                C 76,-18 56,-60 22,-74
+                                C -20,-92 -72,-68 -88,-24
+                                C -106,24 -80,82 -32,102
+                                C 24,124 92,96 114,40" />
+                            <circle class="sacred-node" cx="0" cy="0" r="3.8" />
+                        </svg>
+                    `
+                },
+                {
+                    id: 'estrella',
+                    name: 'Estrella',
+                    baseSpeed: -1.45,
+                    svg: `
+                        <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
+                            <polygon class="sacred-line-cyan" points="0,-112 97,56 -97,56" stroke-width="1.5" />
+                            <polygon class="sacred-line-blue" points="0,112 97,-56 -97,-56" stroke-width="1.5" />
+                            <circle class="sacred-node" cx="0" cy="0" r="3.5" />
+                        </svg>
+                    `
+                },
+                {
+                    id: 'cruz',
+                    name: 'Cruz',
+                    baseSpeed: 1.6,
+                    svg: `
+                        <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
+                            <line class="sacred-line-cyan" x1="0" y1="-116" x2="0" y2="116" stroke-width="1.8" />
+                            <line class="sacred-line-cyan" x1="-116" y1="0" x2="116" y2="0" stroke-width="1.8" />
+                            <circle class="sacred-line-blue" cx="0" cy="0" r="24" stroke-width="1.3" />
+                            <circle class="sacred-node" cx="0" cy="0" r="4" />
+                        </svg>
+                    `
+                },
+                {
+                    id: 'laberinto',
+                    name: 'Laberinto',
+                    baseSpeed: -1.75,
+                    svg: `
+                        <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
+                            <path class="sacred-line-cyan" stroke-width="1.4" d="M 0,-112 A 112,112 0 1,1 -112,0" />
+                            <path class="sacred-line-blue" stroke-width="1.4" d="M -84,0 A 84,84 0 1,1 0,84" />
+                            <path class="sacred-line-cyan" stroke-width="1.4" d="M 0,56 A 56,56 0 1,1 56,0" />
+                            <path class="sacred-line-soft" stroke-width="1.3" d="M 28,0 A 28,28 0 1,1 0,-28" />
+                            <circle class="sacred-node" cx="0" cy="0" r="3.5" />
+                        </svg>
+                    `
+                },
+                {
+                    id: 'corazon',
+                    name: 'Corazón',
+                    baseSpeed: 1.9,
+                    svg: `
+                        <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
+                            <path class="sacred-line-cyan" stroke-width="1.6" d="M 0,86
+                                C -18,68 -96,18 -96,-42
+                                C -96,-78 -66,-102 -36,-102
+                                C -14,-102 -4,-88 0,-74
+                                C 4,-88 14,-102 36,-102
+                                C 66,-102 96,-78 96,-42
+                                C 96,18 18,68 0,86 Z" />
+                            <circle class="sacred-line-blue" cx="0" cy="-16" r="22" stroke-width="1.2" />
+                        </svg>
+                    `
+                }
             ];
 
-            const mandalaSvgMarkup = `
+            const originalMandalaSvg = `
                 <svg class="sacred-mandala-svg" viewBox="-220 -220 440 440" xmlns="http://www.w3.org/2000/svg" aria-label="Mandala de geometría sagrada">
-                    <!-- Capa 1: Círculo azul y nodos cardinales -->
-                    <g class="mandala-layer" data-layer="blueRing">
-                        <circle class="sacred-line-blue mandala-figure mandala-figure--hidden" data-fig="0" cx="0" cy="0" r="158" stroke-width="1.3" />
-                        <circle class="sacred-node mandala-figure mandala-figure--hidden" data-fig="0" cx="0" cy="-158" r="3.5" />
-                        <circle class="sacred-node mandala-figure mandala-figure--hidden" data-fig="0" cx="0" cy="158" r="3.5" />
-                        <circle class="sacred-node mandala-figure mandala-figure--hidden" data-fig="0" cx="-158" cy="0" r="3.5" />
-                        <circle class="sacred-node mandala-figure mandala-figure--hidden" data-fig="0" cx="158" cy="0" r="3.5" />
+                    <circle class="sacred-line-cyan mandala-figure mandala-figure--hidden" data-part="0" cx="0" cy="0" r="196" stroke-width="1.3" />
+                    <circle class="sacred-line-soft mandala-figure mandala-figure--hidden" data-part="1" cx="0" cy="0" r="182" stroke-width="0.9" stroke-dasharray="4 6" />
+                    <circle class="sacred-line-blue mandala-figure mandala-figure--hidden" data-part="2" cx="0" cy="0" r="150" stroke-width="1.2" />
+                    <circle class="sacred-line-cyan mandala-figure mandala-figure--hidden" data-part="3" cx="0" cy="0" r="112" stroke-width="1.2" />
+                    <circle class="sacred-line-blue mandala-figure mandala-figure--hidden" data-part="4" cx="0" cy="0" r="74" stroke-width="1.2" />
+                    <circle class="sacred-line-cyan mandala-figure mandala-figure--hidden" data-part="5" cx="0" cy="0" r="36" stroke-width="1.4" />
+
+                    <polygon class="sacred-line-cyan mandala-figure mandala-figure--hidden" data-part="2" points="0,-150 129.9,-75 129.9,75 0,150 -129.9,75 -129.9,-75" stroke-width="1.2" />
+                    <polygon class="sacred-line-blue mandala-figure mandala-figure--hidden" data-part="3" points="0,150 129.9,75 129.9,-75 0,-150 -129.9,-75 -129.9,75" transform="rotate(30)" stroke-width="1.1" />
+                    <polygon class="sacred-line-soft mandala-figure mandala-figure--hidden" data-part="4" points="0,-112 97,-56 97,56 0,112 -97,56 -97,-56" stroke-width="1" />
+
+                    <g class="mandala-figure mandala-figure--hidden" data-part="6">
+                        <circle class="sacred-line-cyan" cx="0" cy="-74" r="74" stroke-width="1.1" />
+                        <circle class="sacred-line-cyan" cx="64.08" cy="-37" r="74" stroke-width="1.1" />
+                        <circle class="sacred-line-cyan" cx="64.08" cy="37" r="74" stroke-width="1.1" />
+                        <circle class="sacred-line-cyan" cx="0" cy="74" r="74" stroke-width="1.1" />
+                        <circle class="sacred-line-cyan" cx="-64.08" cy="37" r="74" stroke-width="1.1" />
+                        <circle class="sacred-line-cyan" cx="-64.08" cy="-37" r="74" stroke-width="1.1" />
                     </g>
 
-                    <!-- Capa 2: Polígonos y estrella doble -->
-                    <g class="mandala-layer" data-layer="polygons">
-                        <polygon class="sacred-line-cyan mandala-figure mandala-figure--hidden" data-fig="1" points="0,-150 129.9,-75 129.9,75 0,150 -129.9,75 -129.9,-75" stroke-width="1.2" />
-                        <polygon class="sacred-line-blue mandala-figure mandala-figure--hidden" data-fig="2" points="0,150 129.9,75 129.9,-75 0,-150 -129.9,-75 -129.9,75" transform="rotate(30)" stroke-width="1.15" />
-                        <polygon class="sacred-line-soft mandala-figure mandala-figure--hidden" data-fig="3" points="0,-112 97,-56 97,56 0,112 -97,56 -97,-56" stroke-width="1" />
-                        <circle class="sacred-node mandala-figure mandala-figure--hidden" data-fig="1" cx="0" cy="-150" r="3" />
-                        <circle class="sacred-node mandala-figure mandala-figure--hidden" data-fig="1" cx="129.9" cy="-75" r="3" />
-                        <circle class="sacred-node mandala-figure mandala-figure--hidden" data-fig="1" cx="129.9" cy="75" r="3" />
-                        <circle class="sacred-node mandala-figure mandala-figure--hidden" data-fig="1" cx="0" cy="150" r="3" />
-                        <circle class="sacred-node mandala-figure mandala-figure--hidden" data-fig="1" cx="-129.9" cy="75" r="3" />
-                        <circle class="sacred-node mandala-figure mandala-figure--hidden" data-fig="1" cx="-129.9" cy="-75" r="3" />
+                    <g class="sacred-line-soft mandala-figure mandala-figure--hidden" data-part="7" stroke-width="0.8">
+                        <line x1="0" y1="-196" x2="0" y2="196" />
+                        <line x1="-196" y1="0" x2="196" y2="0" />
+                        <line x1="-138.6" y1="-138.6" x2="138.6" y2="138.6" />
+                        <line x1="138.6" y1="-138.6" x2="-138.6" y2="138.6" />
+                        <line x1="-98" y1="-169.7" x2="98" y2="169.7" />
+                        <line x1="98" y1="-169.7" x2="-98" y2="169.7" />
+                        <line x1="-169.7" y1="-98" x2="169.7" y2="98" />
+                        <line x1="169.7" y1="-98" x2="-169.7" y2="98" />
                     </g>
 
-                    <!-- Capa 3: Semilla / Flor de la vida -->
-                    <g class="mandala-layer" data-layer="seed">
-                        <circle class="sacred-line-cyan mandala-figure mandala-figure--hidden" data-fig="4" cx="0" cy="0" r="112" stroke-width="1.2" />
-                        <circle class="sacred-line-blue mandala-figure mandala-figure--hidden" data-fig="5" cx="0" cy="0" r="74" stroke-width="1.2" />
-                        <circle class="sacred-line-cyan mandala-figure mandala-figure--hidden" data-fig="5" cx="0" cy="-74" r="74" stroke-width="1.1" />
-                        <circle class="sacred-line-cyan mandala-figure mandala-figure--hidden" data-fig="5" cx="64.08" cy="-37" r="74" stroke-width="1.1" />
-                        <circle class="sacred-line-cyan mandala-figure mandala-figure--hidden" data-fig="5" cx="64.08" cy="37" r="74" stroke-width="1.1" />
-                        <circle class="sacred-line-cyan mandala-figure mandala-figure--hidden" data-fig="5" cx="0" cy="74" r="74" stroke-width="1.1" />
-                        <circle class="sacred-line-cyan mandala-figure mandala-figure--hidden" data-fig="5" cx="-64.08" cy="37" r="74" stroke-width="1.1" />
-                        <circle class="sacred-line-cyan mandala-figure mandala-figure--hidden" data-fig="5" cx="-64.08" cy="-37" r="74" stroke-width="1.1" />
-                    </g>
-
-                    <!-- Capa 4: Líneas radiales y núcleo -->
-                    <g class="mandala-layer" data-layer="radials">
-                        <g class="sacred-line-soft mandala-figure mandala-figure--hidden" data-fig="6" stroke-width="0.85">
-                            <line x1="0" y1="-158" x2="0" y2="158" />
-                            <line x1="-158" y1="0" x2="158" y2="0" />
-                            <line x1="-111.7" y1="-111.7" x2="111.7" y2="111.7" />
-                            <line x1="111.7" y1="-111.7" x2="-111.7" y2="111.7" />
-                            <line x1="-79" y1="-136.8" x2="79" y2="136.8" />
-                            <line x1="79" y1="-136.8" x2="-79" y2="136.8" />
-                            <line x1="-136.8" y1="-79" x2="136.8" y2="79" />
-                            <line x1="136.8" y1="-79" x2="-136.8" y2="79" />
-                        </g>
-                        <circle class="sacred-line-cyan mandala-figure mandala-figure--hidden" data-fig="7" cx="0" cy="0" r="36" stroke-width="1.4" />
-                        <circle class="sacred-node mandala-figure mandala-figure--hidden" data-fig="7" cx="0" cy="0" r="4.2" />
+                    <g class="sacred-node mandala-figure mandala-figure--hidden" data-part="8">
+                        <circle cx="0" cy="0" r="4" />
+                        <circle cx="0" cy="-196" r="3.5" />
+                        <circle cx="0" cy="196" r="3.5" />
+                        <circle cx="-196" cy="0" r="3.5" />
+                        <circle cx="196" cy="0" r="3.5" />
+                        <circle cx="0" cy="-150" r="3" />
+                        <circle cx="129.9" cy="-75" r="3" />
+                        <circle cx="129.9" cy="75" r="3" />
+                        <circle cx="0" cy="150" r="3" />
+                        <circle cx="-129.9" cy="75" r="3" />
+                        <circle cx="-129.9" cy="-75" r="3" />
                     </g>
                 </svg>
             `;
 
-            let soloExpanded = false;
-            const mandalas = [];
+            let mainBox = null;
+            let mainLoader = null;
+            let mainWrap = null;
+            let mainExpanded = false;
+            let mainAngle = 0;
+            let mainVelocity = 0.5;
+            let detachedCount = 0;
+            const detachedNodes = [];
 
-            function getGridDimensions(count, isMobile) {
-                if (count <= 1) return { cols: 1, rows: 1 };
-                if (count === 2) return isMobile ? { cols: 1, rows: 2 } : { cols: 2, rows: 1 };
-                if (count <= 4) return { cols: 2, rows: 2 };
-                if (count <= 6) return isMobile ? { cols: 2, rows: 3 } : { cols: 3, rows: 2 };
-                if (count <= 8) return isMobile ? { cols: 2, rows: 4 } : { cols: 4, rows: 2 };
-                if (count === 9) return { cols: 3, rows: 3 };
-                return isMobile ? { cols: 3, rows: 4 } : { cols: 4, rows: 3 };
-            }
-
-            function computeLayout(count) {
+            function computeDetachedLayout(count) {
                 const w = stage.clientWidth || window.innerWidth;
                 const h = stage.clientHeight || (window.innerHeight - 90);
                 const isMobile = window.innerWidth <= 768;
 
-                if (count === 1) {
-                    const size = soloExpanded
-                        ? Math.min(w * 0.96, h * 0.96)
-                        : Math.min(w * 0.44, h * 0.44, 230);
-                    return {
-                        size: size,
-                        positions: [{ x: 0, y: 0 }]
-                    };
-                }
-
-                const { cols, rows } = getGridDimensions(count, isMobile);
+                const cols = isMobile ? 3 : 3;
+                const rows = isMobile ? 3 : 3;
                 const cellW = w / cols;
                 const cellH = h / rows;
-
-                // En 10 a 12 mandalas se amplía un poco más el diámetro para evitar que se vean chicos
-                const baseDim = Math.min(cellW, cellH);
-                const avgDim = (cellW + cellH) * 0.5;
-                const size = count >= 10
-                    ? Math.max(64, Math.min(baseDim * 1.18, avgDim * 0.96))
-                    : Math.max(54, baseDim * 0.88);
+                const size = Math.max(58, Math.min(cellW, cellH) * 0.86);
 
                 const positions = [];
                 for (let i = 0; i < count; i++) {
                     const col = i % cols;
                     const row = Math.floor(i / cols);
-                    const itemsInRow = row === rows - 1 ? count - row * cols : cols;
-                    const centerColOffset = col - (itemsInRow - 1) / 2;
+                    const centerColOffset = col - (cols - 1) / 2;
                     const centerRowOffset = row - (rows - 1) / 2;
 
                     positions.push({
@@ -815,96 +926,92 @@
                 return { size: size, positions: positions };
             }
 
-            function refreshSizesAndTargets() {
-                const count = mandalas.length;
-                const layout = computeLayout(count);
+            function refreshLayout() {
+                const w = stage.clientWidth || window.innerWidth;
+                const h = stage.clientHeight || (window.innerHeight - 90);
 
-                mandalas.forEach((m, idx) => {
-                    m.targetX = layout.positions[idx].x;
-                    m.targetY = layout.positions[idx].y;
-                    m.boxEl.style.width = `${layout.size.toFixed(1)}px`;
-                    m.boxEl.style.height = `${layout.size.toFixed(1)}px`;
-                });
+                if (mainBox) {
+                    const mainSize = detachedCount >= nineFigures.length
+                        ? 0
+                        : (mainExpanded
+                            ? Math.min(w * 0.92, h * 0.92)
+                            : Math.min(w * 0.42, h * 0.42, 220));
+
+                    mainBox.style.width = `${mainSize.toFixed(1)}px`;
+                    mainBox.style.height = `${mainSize.toFixed(1)}px`;
+                    mainBox.style.opacity = detachedCount >= nineFigures.length ? '0' : '1';
+                    mainBox.style.pointerEvents = detachedCount >= nineFigures.length ? 'none' : 'auto';
+                }
+
+                if (detachedNodes.length > 0) {
+                    const layout = computeDetachedLayout(nineFigures.length);
+                    detachedNodes.forEach((node, idx) => {
+                        node.targetX = layout.positions[idx].x;
+                        node.targetY = layout.positions[idx].y;
+                        node.boxEl.style.width = `${layout.size.toFixed(1)}px`;
+                        node.boxEl.style.height = `${layout.size.toFixed(1)}px`;
+                    });
+                }
             }
 
-            function buildLayers(wrapEl, seedOffset) {
-                return layerSpecs.map((spec, idx) => {
-                    const el = wrapEl.querySelector(spec.selector);
-                    const dir = spec.baseSpeed >= 0 ? 1 : -1;
-                    return {
-                        el: el,
-                        baseSpeed: spec.baseSpeed,
-                        mult: spec.mult,
-                        angle: seedOffset + idx * 25,
-                        velocity: spec.baseSpeed * 1.4,
-                        dir: dir
-                    };
-                });
-            }
-
-            function animateFiguresSequentially(wrapEl, onComplete) {
-                const figs = Array.from(wrapEl.querySelectorAll('.mandala-figure'));
+            function animateOriginalParts(wrapEl, onComplete) {
+                const parts = Array.from(wrapEl.querySelectorAll('.mandala-figure'));
                 const groups = new Map();
 
-                figs.forEach(el => {
-                    const key = Number(el.getAttribute('data-fig') || 0);
+                parts.forEach(el => {
+                    const key = Number(el.getAttribute('data-part') || 0);
                     if (!groups.has(key)) groups.set(key, []);
                     groups.get(key).push(el);
                     el.classList.add('mandala-figure--hidden');
                 });
 
-                const orderedKeys = Array.from(groups.keys()).sort((a, b) => a - b);
-                orderedKeys.forEach((key, stepIndex) => {
+                const keys = Array.from(groups.keys()).sort((a, b) => a - b);
+                keys.forEach((key, idx) => {
                     setTimeout(function() {
                         groups.get(key).forEach(el => {
                             el.classList.remove('mandala-figure--hidden');
                         });
-                        if (stepIndex === orderedKeys.length - 1 && typeof onComplete === 'function') {
-                            setTimeout(onComplete, 340);
+                        if (idx === keys.length - 1 && typeof onComplete === 'function') {
+                            setTimeout(onComplete, 320);
                         }
-                    }, stepIndex * figureStepMs);
+                    }, idx * figureStepMs);
                 });
             }
 
-            function revealAllFigures(wrapEl) {
-                wrapEl.querySelectorAll('.mandala-figure').forEach(el => {
-                    el.classList.remove('mandala-figure--hidden');
-                });
-            }
+            function peelNextFigure() {
+                if (!mainExpanded || detachedCount >= nineFigures.length) return;
 
-            function spawnMandala(fromNode, isInitial = false) {
-                if (!isInitial && mandalas.length >= maxMandalas) return;
+                const spec = nineFigures[detachedCount];
+                const partIndex = detachedCount;
+                detachedCount += 1;
+
+                // Ocultar la capa correspondiente del mandala original al desprenderse
+                if (mainWrap) {
+                    mainWrap.querySelectorAll(`[data-part="${partIndex}"]`).forEach(el => {
+                        el.classList.add('mandala-figure--detached');
+                    });
+                }
 
                 const boxEl = document.createElement('div');
                 boxEl.className = 'mandala-node-box';
-
-                let loaderRings = null;
-                if (isInitial) {
-                    loaderRings = document.createElement('div');
-                    loaderRings.className = 'loader-rings';
-                    loaderRings.innerHTML = '<div class="loader-ring"></div><div class="loader-ring-inner"></div>';
-                    boxEl.appendChild(loaderRings);
-                }
+                boxEl.title = spec.name;
 
                 const wrapEl = document.createElement('div');
                 wrapEl.className = 'sacred-mandala-wrap';
-                wrapEl.innerHTML = mandalaSvgMarkup;
+                wrapEl.innerHTML = spec.svg;
                 boxEl.appendChild(wrapEl);
                 stage.appendChild(boxEl);
 
-                const startX = fromNode ? fromNode.x : 0;
-                const startY = fromNode ? fromNode.y : 0;
-                const layers = buildLayers(wrapEl, mandalas.length * 18);
-
-                const item = {
+                const node = {
                     boxEl: boxEl,
-                    loaderRings: loaderRings,
-                    layers: layers,
-                    x: startX,
-                    y: startY,
+                    wrapEl: wrapEl,
+                    x: 0,
+                    y: 0,
                     targetX: 0,
                     targetY: 0,
-                    fastMs: 0,
+                    angle: mainAngle + partIndex * 22,
+                    velocity: spec.baseSpeed * 4.5,
+                    baseSpeed: spec.baseSpeed,
                     isDragging: false,
                     movedDistance: 0,
                     startX: 0,
@@ -929,59 +1036,41 @@
                     return { x: e.clientX, y: e.clientY };
                 }
 
-                function impulseLayers(extra) {
-                    item.layers.forEach(layer => {
-                        const sign = layer.velocity >= 0 ? 1 : -1;
-                        const nextAbs = Math.min(maxSpeed, Math.abs(layer.velocity) + extra * layer.mult);
-                        layer.velocity = nextAbs * sign;
-                    });
-                }
-
                 function onStart(e) {
                     e.stopPropagation();
                     const pt = getPoint(e);
-                    item.isDragging = true;
-                    item.movedDistance = 0;
-                    item.startX = pt.x;
-                    item.startY = pt.y;
-                    item.lastAngle = pointerAngle(pt.x, pt.y);
-                    impulseLayers(12);
+                    node.isDragging = true;
+                    node.movedDistance = 0;
+                    node.startX = pt.x;
+                    node.startY = pt.y;
+                    node.lastAngle = pointerAngle(pt.x, pt.y);
+                    const sign = node.velocity >= 0 ? 1 : -1;
+                    node.velocity = Math.min(maxSpeed, Math.abs(node.velocity) + 10) * sign;
                 }
 
                 function onMove(e) {
-                    if (!item.isDragging) return;
+                    if (!node.isDragging) return;
                     const pt = getPoint(e);
-                    const dx = pt.x - item.startX;
-                    const dy = pt.y - item.startY;
-                    item.movedDistance += Math.hypot(dx, dy);
-                    item.startX = pt.x;
-                    item.startY = pt.y;
+                    const dx = pt.x - node.startX;
+                    const dy = pt.y - node.startY;
+                    node.movedDistance += Math.hypot(dx, dy);
+                    node.startX = pt.x;
+                    node.startY = pt.y;
 
-                    if (item.movedDistance > 2) {
+                    if (node.movedDistance > 2) {
                         const currentAngle = pointerAngle(pt.x, pt.y);
-                        let delta = currentAngle - item.lastAngle;
-
+                        let delta = currentAngle - node.lastAngle;
                         if (delta > 180) delta -= 360;
                         if (delta < -180) delta += 360;
 
-                        item.layers.forEach(layer => {
-                            const signedDelta = delta * 2.0 * layer.dir;
-                            layer.angle += signedDelta;
-                            const nextVel = layer.velocity + signedDelta * 0.75;
-                            layer.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, nextVel));
-                        });
-
-                        item.lastAngle = currentAngle;
+                        node.angle += delta * 1.6;
+                        node.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, node.velocity + delta * 0.6));
+                        node.lastAngle = currentAngle;
                     }
                 }
 
                 function onEnd() {
-                    if (!item.isDragging) return;
-                    const wasTap = item.movedDistance <= 6;
-                    item.isDragging = false;
-                    if (wasTap) {
-                        impulseLayers(14);
-                    }
+                    node.isDragging = false;
                 }
 
                 boxEl.addEventListener('pointerdown', onStart);
@@ -993,97 +1082,96 @@
                 window.addEventListener('touchmove', onMove, { passive: true });
                 window.addEventListener('touchend', onEnd);
 
-                mandalas.push(item);
-                refreshSizesAndTargets();
+                detachedNodes.push(node);
+                refreshLayout();
+            }
 
-                if (isInitial) {
-                    animateFiguresSequentially(wrapEl, function() {
-                        soloExpanded = true;
-                        if (loaderRings) {
-                            loaderRings.classList.add('loader-rings--done');
-                        }
-                        refreshSizesAndTargets();
+            function initMainMandala() {
+                mainBox = document.createElement('div');
+                mainBox.className = 'mandala-node-box';
+
+                mainLoader = document.createElement('div');
+                mainLoader.className = 'loader-rings';
+                mainLoader.innerHTML = '<div class="loader-ring"></div><div class="loader-ring-inner"></div>';
+
+                mainWrap = document.createElement('div');
+                mainWrap.className = 'sacred-mandala-wrap';
+                mainWrap.innerHTML = originalMandalaSvg;
+
+                mainBox.appendChild(mainLoader);
+                mainBox.appendChild(mainWrap);
+                stage.appendChild(mainBox);
+
+                refreshLayout();
+
+                animateOriginalParts(mainWrap, function() {
+                    mainExpanded = true;
+                    mainVelocity = 1.4;
+                    if (mainLoader) {
+                        mainLoader.classList.add('loader-rings--done');
+                    }
+                    refreshLayout();
+                });
+            }
+
+            hero.addEventListener('click', function() {
+                if (!mainExpanded) return;
+                if (detachedCount < nineFigures.length) {
+                    peelNextFigure();
+                } else if (detachedNodes.length > 0) {
+                    detachedNodes.forEach(n => {
+                        const sign = n.velocity >= 0 ? 1 : -1;
+                        n.velocity = Math.min(maxSpeed, Math.abs(n.velocity) + 8) * sign;
                     });
-                } else {
-                    revealAllFigures(wrapEl);
                 }
-            }
-
-            let heroStarted = false;
-            function startHeroSequenceOnce() {
-                if (heroStarted) return;
-                heroStarted = true;
-                spawnMandala(null, true);
-            }
+            });
 
             window.addEventListener('load', function() {
                 setTimeout(function() {
                     if (preloader) {
                         preloader.classList.add('preloader-oculto');
                     }
-                    setTimeout(startHeroSequenceOnce, 600);
+                    setTimeout(initMainMandala, 550);
                 }, 800);
             });
 
-            window.addEventListener('resize', refreshSizesAndTargets);
+            window.addEventListener('resize', refreshLayout);
 
-            let lastFrameTime = performance.now();
-
-            function tick(now) {
-                const dt = Math.min(100, now - lastFrameTime);
-                lastFrameTime = now;
-
-                for (let i = 0; i < mandalas.length; i++) {
-                    const m = mandalas[i];
-                    let peakLayerSpeed = 0;
-
-                    for (let j = 0; j < m.layers.length; j++) {
-                        const layer = m.layers[j];
-                        layer.angle += layer.velocity;
-
-                        const absVel = Math.abs(layer.velocity);
-                        if (absVel > peakLayerSpeed) {
-                            peakLayerSpeed = absVel;
-                        }
-
-                        if (!m.isDragging) {
-                            const minSpeed = Math.abs(layer.baseSpeed);
-                            if (absVel > minSpeed) {
-                                layer.velocity *= 0.988;
-                                const sign = layer.velocity >= 0 ? 1 : -1;
-                                if (Math.abs(layer.velocity) < minSpeed) {
-                                    layer.velocity = minSpeed * sign;
-                                }
-                            } else {
-                                const sign = layer.velocity >= 0 ? 1 : -1;
-                                layer.velocity = layer.velocity * 0.97 + (minSpeed * sign) * 0.03;
-                            }
-                        }
-
-                        if (layer.el) {
-                            layer.el.style.transform = `rotate(${layer.angle.toFixed(2)}deg)`;
+            function tick() {
+                if (mainBox && mainWrap && detachedCount < nineFigures.length) {
+                    mainAngle += mainVelocity;
+                    const minMain = 0.55;
+                    if (Math.abs(mainVelocity) > minMain) {
+                        mainVelocity *= 0.985;
+                        if (Math.abs(mainVelocity) < minMain) {
+                            mainVelocity = minMain * (mainVelocity >= 0 ? 1 : -1);
                         }
                     }
+                    mainWrap.style.transform = `rotate(${mainAngle.toFixed(2)}deg)`;
+                    mainBox.style.transform = `translate(-50%, -50%) translate3d(0px, 0px, 0px)`;
+                }
 
-                    // Duplicar tras 2 segundos de giro rápido en cada mandala (hasta 12 en total)
-                    if (mandalas.length < maxMandalas) {
-                        if (peakLayerSpeed >= fastThreshold) {
-                            m.fastMs += dt;
-                            if (m.fastMs >= requiredFastMs) {
-                                m.fastMs = 0;
-                                m.layers.forEach(l => {
-                                    l.velocity *= 0.65;
-                                });
-                                spawnMandala(m, false);
+                for (let i = 0; i < detachedNodes.length; i++) {
+                    const n = detachedNodes[i];
+                    n.angle += n.velocity;
+
+                    if (!n.isDragging) {
+                        const minSpd = Math.abs(n.baseSpeed);
+                        if (Math.abs(n.velocity) > minSpd) {
+                            n.velocity *= 0.988;
+                            if (Math.abs(n.velocity) < minSpd) {
+                                n.velocity = minSpd * (n.velocity >= 0 ? 1 : -1);
                             }
                         } else {
-                            m.fastMs = Math.max(0, m.fastMs - dt * 0.5);
+                            const sign = n.velocity >= 0 ? 1 : -1;
+                            n.velocity = n.velocity * 0.97 + (minSpd * sign) * 0.03;
                         }
                     }
 
-                    m.x += (m.targetX - m.x) * 0.1;
-                    m.y += (m.targetY - m.y) * 0.1;
-                    m.boxEl.style.transform = `translate(-50%, -50%) translate3d(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px, 0px)`;
+                    n.x += (n.targetX - n.x) * 0.1;
+                    n.y += (n.targetY - n.y) * 0.1;
+                    n.wrapEl.style.transform = `rotate(${n.angle.toFixed(2)}deg)`;
+                    n.boxEl.style.transform = `translate(-50%, -50%) translate3d(${n.x.toFixed(1)}px, ${n.y.toFixed(1)}px, 0px)`;
                 }
 
                 requestAnimationFrame(tick);
