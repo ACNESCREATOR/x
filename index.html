@@ -236,7 +236,7 @@
         .dropdown-menu li a:hover::before { transform: scaleY(1); }
 
         /* =========================================
-           PORTADA HERO: DESARMADO LIMPIO EN 9 FIGURAS
+           PORTADA HERO: DESARMADO EN 9 FIGURAS Y REUNIÓN AL CENTRO
            ========================================= */
         .badge-dot {
             display: inline-block; width: 7px; height: 7px; flex-shrink: 0;
@@ -621,7 +621,7 @@
         </div>
     </nav>
 
-    <!-- PORTADA HERO: MANDALA ORIGINAL QUE SE DESARMA EN 9 FIGURAS LIMPIAS -->
+    <!-- PORTADA HERO: DESARMADO EN 9 FIGURAS Y REUNIÓN AL CENTRO CON GIRO RÁPIDO -->
     <header class="digital-hero" id="inicio">
         <div class="mandala-stage" id="mandalaStage"></div>
     </header>
@@ -689,7 +689,7 @@
 
     <!-- SCRIPTS -->
     <script>
-        // MANDALA ORIGINAL: APARECE TRAS EL PRELOADER Y SE DESARMA EN 9 FIGURAS LIMPIAS AL DAR CLIC
+        // MANDALA ORIGINAL: SE DESARMA EN 9 FIGURAS Y AL SIGUIENTE CLIC SE REÚNEN AL CENTRO GIRANDO POR SEPARADO
         (function() {
             const hero = document.getElementById('inicio');
             const stage = document.getElementById('mandalaStage');
@@ -697,7 +697,7 @@
             if (!hero || !stage) return;
 
             const figureStepMs = 360;
-            const maxSpeed = 65;
+            const maxSpeed = 68;
 
             const nineFigures = [
                 {
@@ -706,60 +706,60 @@
                     baseSpeed: 0.55,
                     svg: `
                         <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
-                            <circle class="sacred-line-cyan" cx="0" cy="0" r="118" stroke-width="1.6" />
-                            <circle class="sacred-line-blue" cx="0" cy="0" r="84" stroke-width="1.2" />
+                            <circle class="sacred-line-cyan" cx="0" cy="0" r="144" stroke-width="1.5" />
+                            <circle class="sacred-line-blue" cx="0" cy="0" r="128" stroke-width="1.15" />
                         </svg>
                     `
                 },
                 {
                     id: 'cuadrado',
                     name: 'Cuadrado',
-                    baseSpeed: -0.75,
+                    baseSpeed: -0.8,
                     svg: `
                         <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
-                            <rect class="sacred-line-cyan" x="-92" y="-92" width="184" height="184" stroke-width="1.5" />
-                            <rect class="sacred-line-blue" x="-60" y="-60" width="120" height="120" transform="rotate(45)" stroke-width="1.3" />
+                            <rect class="sacred-line-cyan" x="-98" y="-98" width="196" height="196" stroke-width="1.4" />
+                            <rect class="sacred-line-blue" x="-70" y="-70" width="140" height="140" transform="rotate(45)" stroke-width="1.2" />
                         </svg>
                     `
                 },
                 {
                     id: 'triangulo',
                     name: 'Triángulo',
-                    baseSpeed: 0.95,
+                    baseSpeed: 1.05,
                     svg: `
                         <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
-                            <polygon class="sacred-line-cyan" points="0,-112 97,56 -97,56" stroke-width="1.6" />
-                            <polygon class="sacred-line-blue" points="0,72 62.4,-36 -62.4,-36" stroke-width="1.2" />
+                            <polygon class="sacred-line-cyan" points="0,-116 100.5,58 -100.5,58" stroke-width="1.5" />
+                            <polygon class="sacred-line-blue" points="0,78 67.5,-39 -67.5,-39" stroke-width="1.2" />
                         </svg>
                     `
                 },
                 {
                     id: 'loto',
                     name: 'Flor de Loto',
-                    baseSpeed: -1.1,
+                    baseSpeed: -1.25,
                     svg: `
                         <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
-                            <g class="sacred-line-cyan" stroke-width="1.3">
-                                <ellipse cx="0" cy="-60" rx="24" ry="52" />
-                                <ellipse cx="0" cy="-60" rx="24" ry="52" transform="rotate(45)" />
-                                <ellipse cx="0" cy="-60" rx="24" ry="52" transform="rotate(90)" />
-                                <ellipse cx="0" cy="-60" rx="24" ry="52" transform="rotate(135)" />
-                                <ellipse cx="0" cy="-60" rx="24" ry="52" transform="rotate(180)" />
-                                <ellipse cx="0" cy="-60" rx="24" ry="52" transform="rotate(225)" />
-                                <ellipse cx="0" cy="-60" rx="24" ry="52" transform="rotate(270)" />
-                                <ellipse cx="0" cy="-60" rx="24" ry="52" transform="rotate(315)" />
+                            <g class="sacred-line-cyan" stroke-width="1.25">
+                                <ellipse cx="0" cy="-62" rx="24" ry="54" />
+                                <ellipse cx="0" cy="-62" rx="24" ry="54" transform="rotate(45)" />
+                                <ellipse cx="0" cy="-62" rx="24" ry="54" transform="rotate(90)" />
+                                <ellipse cx="0" cy="-62" rx="24" ry="54" transform="rotate(135)" />
+                                <ellipse cx="0" cy="-62" rx="24" ry="54" transform="rotate(180)" />
+                                <ellipse cx="0" cy="-62" rx="24" ry="54" transform="rotate(225)" />
+                                <ellipse cx="0" cy="-62" rx="24" ry="54" transform="rotate(270)" />
+                                <ellipse cx="0" cy="-62" rx="24" ry="54" transform="rotate(315)" />
                             </g>
-                            <circle class="sacred-line-blue" cx="0" cy="0" r="24" stroke-width="1.4" />
+                            <circle class="sacred-line-blue" cx="0" cy="0" r="24" stroke-width="1.3" />
                         </svg>
                     `
                 },
                 {
                     id: 'espiral',
                     name: 'Espiral',
-                    baseSpeed: 1.3,
+                    baseSpeed: 1.45,
                     svg: `
                         <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
-                            <path class="sacred-line-cyan" stroke-width="1.5" d="M 0,0
+                            <path class="sacred-line-cyan" stroke-width="1.4" d="M 0,0
                                 C 10,0 14,-10 8,-18
                                 C 0,-28 -22,-24 -30,-10
                                 C -40,8 -30,36 -10,46
@@ -774,64 +774,63 @@
                 {
                     id: 'estrella',
                     name: 'Estrella',
-                    baseSpeed: -1.45,
+                    baseSpeed: -1.65,
                     svg: `
                         <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
-                            <polygon class="sacred-line-cyan" points="0,-108 93.5,54 -93.5,54" stroke-width="1.5" />
-                            <polygon class="sacred-line-blue" points="0,108 93.5,-54 -93.5,-54" stroke-width="1.5" />
+                            <polygon class="sacred-line-cyan" points="0,-110 95.3,55 -95.3,55" stroke-width="1.4" />
+                            <polygon class="sacred-line-blue" points="0,110 95.3,-55 -95.3,-55" stroke-width="1.4" />
                         </svg>
                     `
                 },
                 {
                     id: 'cruz',
                     name: 'Cruz',
-                    baseSpeed: 1.6,
+                    baseSpeed: 1.85,
                     svg: `
                         <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
-                            <line class="sacred-line-cyan" x1="0" y1="-112" x2="0" y2="112" stroke-width="1.8" />
-                            <line class="sacred-line-cyan" x1="-112" y1="0" x2="112" y2="0" stroke-width="1.8" />
-                            <circle class="sacred-line-blue" cx="0" cy="0" r="22" stroke-width="1.3" />
+                            <line class="sacred-line-cyan" x1="0" y1="-124" x2="0" y2="124" stroke-width="1.6" />
+                            <line class="sacred-line-cyan" x1="-124" y1="0" x2="124" y2="0" stroke-width="1.6" />
+                            <circle class="sacred-line-blue" cx="0" cy="0" r="22" stroke-width="1.2" />
                         </svg>
                     `
                 },
                 {
                     id: 'laberinto',
                     name: 'Laberinto',
-                    baseSpeed: -1.75,
+                    baseSpeed: -2.05,
                     svg: `
                         <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
-                            <path class="sacred-line-cyan" stroke-width="1.4" d="M 0,-108 A 108,108 0 1,1 -108,0" />
-                            <path class="sacred-line-blue" stroke-width="1.4" d="M -80,0 A 80,80 0 1,1 0,80" />
-                            <path class="sacred-line-cyan" stroke-width="1.4" d="M 0,52 A 52,52 0 1,1 52,0" />
-                            <path class="sacred-line-soft" stroke-width="1.3" d="M 26,0 A 26,26 0 1,1 0,-26" />
+                            <path class="sacred-line-cyan" stroke-width="1.35" d="M 0,-104 A 104,104 0 1,1 -104,0" />
+                            <path class="sacred-line-blue" stroke-width="1.35" d="M -78,0 A 78,78 0 1,1 0,78" />
+                            <path class="sacred-line-cyan" stroke-width="1.35" d="M 0,52 A 52,52 0 1,1 52,0" />
+                            <path class="sacred-line-soft" stroke-width="1.2" d="M 26,0 A 26,26 0 1,1 0,-26" />
                         </svg>
                     `
                 },
                 {
                     id: 'corazon',
                     name: 'Corazón',
-                    baseSpeed: 1.9,
+                    baseSpeed: 2.25,
                     svg: `
                         <svg class="sacred-mandala-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
-                            <path class="sacred-line-cyan" stroke-width="1.6" d="M 0,84
-                                C -18,66 -94,18 -94,-40
-                                C -94,-76 -64,-100 -34,-100
-                                C -14,-100 -4,-86 0,-72
-                                C 4,-86 14,-100 34,-100
-                                C 64,-100 94,-76 94,-40
-                                C 94,18 18,66 0,84 Z" />
+                            <path class="sacred-line-cyan" stroke-width="1.5" d="M 0,62
+                                C -14,48 -72,12 -72,-32
+                                C -72,-60 -48,-78 -26,-78
+                                C -10,-78 -3,-66 0,-55
+                                C 3,-66 10,-78 26,-78
+                                C 48,-78 72,-60 72,-32
+                                C 72,12 14,48 0,62 Z" />
                         </svg>
                     `
                 }
             ];
 
-            // Cada capa del mandala original corresponde a una de las 9 figuras al ir desarmándose
             const originalMandalaSvg = `
                 <svg class="sacred-mandala-svg" viewBox="-220 -220 440 440" xmlns="http://www.w3.org/2000/svg" aria-label="Mandala de geometría sagrada">
                     <!-- 0: Círculo exterior -->
                     <circle class="sacred-line-cyan mandala-figure mandala-figure--hidden" data-part="0" cx="0" cy="0" r="192" stroke-width="1.3" />
 
-                    <!-- 1: Cuadrado / marco geométrico -->
+                    <!-- 1: Cuadrado -->
                     <rect class="sacred-line-blue mandala-figure mandala-figure--hidden" data-part="1" x="-118" y="-118" width="236" height="236" stroke-width="1.15" />
 
                     <!-- 2: Triángulo -->
@@ -893,6 +892,7 @@
             let mainAngle = 0;
             let mainVelocity = 0.55;
             let detachedCount = 0;
+            let reunitedAtCenter = false;
             const detachedNodes = [];
 
             function computeDetachedLayout(count) {
@@ -925,12 +925,13 @@
                 const w = stage.clientWidth || window.innerWidth;
                 const h = stage.clientHeight || (window.innerHeight - 90);
                 const allDetached = detachedCount >= nineFigures.length;
+                const centerSize = Math.min(w * 0.92, h * 0.92);
 
                 if (mainBox) {
                     const mainSize = allDetached
                         ? 0
                         : (mainExpanded
-                            ? Math.min(w * 0.92, h * 0.92)
+                            ? centerSize
                             : Math.min(w * 0.42, h * 0.42, 220));
 
                     mainBox.style.width = `${mainSize.toFixed(1)}px`;
@@ -940,13 +941,22 @@
                 }
 
                 if (detachedNodes.length > 0) {
-                    const layout = computeDetachedLayout(nineFigures.length);
-                    detachedNodes.forEach((node, idx) => {
-                        node.targetX = layout.positions[idx].x;
-                        node.targetY = layout.positions[idx].y;
-                        node.boxEl.style.width = `${layout.size.toFixed(1)}px`;
-                        node.boxEl.style.height = `${layout.size.toFixed(1)}px`;
-                    });
+                    if (reunitedAtCenter) {
+                        detachedNodes.forEach(node => {
+                            node.targetX = 0;
+                            node.targetY = 0;
+                            node.boxEl.style.width = `${centerSize.toFixed(1)}px`;
+                            node.boxEl.style.height = `${centerSize.toFixed(1)}px`;
+                        });
+                    } else {
+                        const layout = computeDetachedLayout(nineFigures.length);
+                        detachedNodes.forEach((node, idx) => {
+                            node.targetX = layout.positions[idx].x;
+                            node.targetY = layout.positions[idx].y;
+                            node.boxEl.style.width = `${layout.size.toFixed(1)}px`;
+                            node.boxEl.style.height = `${layout.size.toFixed(1)}px`;
+                        });
+                    }
                 }
             }
 
@@ -974,6 +984,15 @@
                 });
             }
 
+            function boostAllDetached(extraBoost) {
+                detachedNodes.forEach((n, idx) => {
+                    const dir = n.baseSpeed >= 0 ? 1 : -1;
+                    const mult = 1 + (idx % 4) * 0.22;
+                    const nextAbs = Math.min(maxSpeed, Math.abs(n.velocity) + extraBoost * mult);
+                    n.velocity = nextAbs * dir;
+                });
+            }
+
             function peelNextFigure() {
                 if (!mainExpanded || detachedCount >= nineFigures.length) return;
 
@@ -981,7 +1000,6 @@
                 const spec = nineFigures[partIndex];
                 detachedCount += 1;
 
-                // Quitar del mandala central exactamente la figura correspondiente al clic actual
                 if (mainWrap) {
                     mainWrap.querySelectorAll(`[data-part="${partIndex}"]`).forEach(el => {
                         el.classList.add('mandala-figure--detached');
@@ -1040,8 +1058,13 @@
                     node.startX = pt.x;
                     node.startY = pt.y;
                     node.lastAngle = pointerAngle(pt.x, pt.y);
-                    const sign = node.velocity >= 0 ? 1 : -1;
-                    node.velocity = Math.min(maxSpeed, Math.abs(node.velocity) + 10) * sign;
+
+                    if (reunitedAtCenter) {
+                        boostAllDetached(14);
+                    } else {
+                        const sign = node.velocity >= 0 ? 1 : -1;
+                        node.velocity = Math.min(maxSpeed, Math.abs(node.velocity) + 10) * sign;
+                    }
                 }
 
                 function onMove(e) {
@@ -1059,8 +1082,17 @@
                         if (delta > 180) delta -= 360;
                         if (delta < -180) delta += 360;
 
-                        node.angle += delta * 1.6;
-                        node.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, node.velocity + delta * 0.6));
+                        if (reunitedAtCenter) {
+                            detachedNodes.forEach(item => {
+                                const dir = item.baseSpeed >= 0 ? 1 : -1;
+                                const signedDelta = delta * 1.6 * dir;
+                                item.angle += signedDelta;
+                                item.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, item.velocity + signedDelta * 0.6));
+                            });
+                        } else {
+                            node.angle += delta * 1.6;
+                            node.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, node.velocity + delta * 0.6));
+                        }
                         node.lastAngle = currentAngle;
                     }
                 }
@@ -1112,13 +1144,17 @@
 
             hero.addEventListener('click', function() {
                 if (!mainExpanded) return;
+
                 if (detachedCount < nineFigures.length) {
                     peelNextFigure();
-                } else if (detachedNodes.length > 0) {
-                    detachedNodes.forEach(n => {
-                        const sign = n.velocity >= 0 ? 1 : -1;
-                        n.velocity = Math.min(maxSpeed, Math.abs(n.velocity) + 8) * sign;
-                    });
+                } else if (!reunitedAtCenter) {
+                    // Al siguiente clic después de separarse las 9, se reúnen al centro girando cada una por separado
+                    reunitedAtCenter = true;
+                    refreshLayout();
+                    boostAllDetached(16);
+                } else {
+                    // Ya reunidas al centro: cada clic las hace girar rápido por separado
+                    boostAllDetached(18);
                 }
             });
 
