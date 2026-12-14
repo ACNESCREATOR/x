@@ -1,940 +1,653 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#000000" />
-  <meta name="msapplication-TileColor" content="#000000" />
-
-  <title>ACNES Digital | Diseño Web, SEO, Automatización y Marketing Digital</title>
-  <meta name="description" content="ACNES Digital: agencia especializada en diseño de sitios web, posicionamiento SEO, cotizadores interactivos, bots de WhatsApp y estrategias digitales para negocios." />
-  <meta name="keywords" content="ACNES Digital, diseño web, páginas web para negocios, posicionamiento SEO, bots WhatsApp, cotizadores web, marketing digital" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://www.acnesdigital.com/" />
-
-  <!-- Open Graph / Redes Sociales -->
-  <meta property="og:site_name" content="ACNES Digital" />
-  <meta property="og:title" content="ACNES Digital | Soluciones Web y Estrategia Digital" />
-  <meta property="og:description" content="Impulsamos marcas con sitios web responsivos, automatización en WhatsApp, SEO y contenido digital enfocado en resultados." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.acnesdigital.com/" />
-  <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiXsKVWqvAnMYls3sXdfq1786-DzN-B3pUMLafcgx7T1fyZv146W6JfW8QkrxcJK8ftfYwy-DZTsuOdwvkM_OMJ5AfpmyLxq7lJ1r-fLCJk9-Cf1abyyQOc1rGADjXxOg3l5HFZhWGmaanGR-qcmHysJpXWuN84rq44yFpkNbFu8vBzXi5fSaQNufABwNk6/s1600/brujula4.png" />
-
-  <!-- Fuentes e Iconos -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css" />
-
-  <!-- Datos Estructurados SEO (Schema.org) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "ACNES Digital",
-    "url": "https://www.acnesdigital.com/",
-    "telephone": "+52-55-2191-3826",
-    "email": "acnespublicidad@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Lago Cupatitzio #83, Col. Ciudad Lago",
-      "addressLocality": "Ciudad Nezahualcóyotl",
-      "addressRegion": "Estado de México",
-      "postalCode": "57180",
-      "addressCountry": "MX"
-    },
-    "sameAs": [
-      "https://www.facebook.com/ACNESDigital/",
-      "https://www.instagram.com/acnes_publicidad/",
-      "https://www.youtube.com/channel/UCcqUQ6zlMHadF1ctve59YDA"
-    ]
-  }
-  </script>
-
-  <style>
-    :root {
-      --bg-black: #000000;
-      --bg-dark: #07090c;
-      --bg-card: #0e1217;
-      --cyan: #00fff7;
-      --cyan-soft: rgba(0, 255, 247, 0.16);
-      --blue: #0761b5;
-      --text-main: #ffffff;
-      --text-muted: #b4c0cc;
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --border-cyan: rgba(0, 255, 247, 0.25);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-    }
-
-    body {
-      background-color: var(--bg-black);
-      color: var(--text-main);
-      font-family: 'Rubik', sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, h4 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.2;
-    }
-
-    a {
-      color: var(--cyan);
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header / Barra de Navegación */
-    .site-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 1000;
-      padding: 14px 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(0, 255, 247, 0.14);
-      transition: all 0.3s ease;
-    }
-
-    .site-header.scrolled {
-      background: rgba(0, 0, 0, 0.96);
-      padding: 10px 0;
-      border-bottom-color: rgba(0, 255, 247, 0.42);
-    }
-
-    .nav-wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand-link img {
-      max-height: 56px;
-      width: auto;
-    }
-
-    .nav-menu ul {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .nav-menu ul li a {
-      color: var(--text-main);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-    }
-
-    .nav-menu ul li a:hover {
-      color: var(--cyan);
-    }
-
-    .btn-nav-cta {
-      padding: 10px 18px;
-      border-radius: 50px;
-      background: linear-gradient(90deg, var(--blue), var(--cyan));
-      color: #000000 !important;
-      font-weight: 800 !important;
-    }
-
-    .menu-toggle {
-      display: none;
-      background: transparent;
-      border: 1px solid var(--cyan);
-      color: var(--cyan);
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 19px;
-      cursor: pointer;
-    }
-
-    /* Hero Principal */
-    .hero {
-      min-height: 90vh;
-      padding: 135px 0 85px;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.94) 100%),
-        url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiXsKVWqvAnMYls3sXdfq1786-DzN-B3pUMLafcgx7T1fyZv146W6JfW8QkrxcJK8ftfYwy-DZTsuOdwvkM_OMJ5AfpmyLxq7lJ1r-fLCJk9-Cf1abyyQOc1rGADjXxOg3l5HFZhWGmaanGR-qcmHysJpXWuN84rq44yFpkNbFu8vBzXi5fSaQNufABwNk6/s1600/brujula4.png') center / cover no-repeat;
-    }
-
-    .hero-content {
-      max-width: 820px;
-    }
-
-    .badge-pill {
-      display: inline-block;
-      padding: 6px 16px;
-      border-radius: 50px;
-      background: var(--cyan-soft);
-      border: 1px solid var(--border-cyan);
-      color: var(--cyan);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: 48px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(90deg, var(--cyan), #4cc9f0);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      font-size: 19px;
-      color: #dbe4ee;
-      max-width: 720px;
-      margin-bottom: 32px;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 28px;
-      border-radius: 50px;
-      background: linear-gradient(90deg, var(--blue), var(--cyan));
-      color: #000000;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(0, 255, 247, 0.35);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 28px;
-      border-radius: 50px;
-      border: 1px solid var(--cyan);
-      color: var(--text-main);
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-
-    .btn-secondary:hover {
-      background: var(--cyan-soft);
-    }
-
-    /* Secciones Generales */
-    section {
-      padding: 80px 0;
-    }
-
-    .section-alt {
-      background: var(--bg-dark);
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 760px;
-      margin: 0 auto 50px;
-    }
-
-    .section-header h2 {
-      font-size: 32px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .section-header h2 span {
-      color: var(--cyan);
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 17px;
-    }
-
-    /* Grid de Servicios */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .service-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-cyan);
-      border-radius: 14px;
-      padding: 30px 24px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-      border-color: var(--cyan);
-    }
-
-    .service-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      background: var(--cyan-soft);
-      color: var(--cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 23px;
-      margin-bottom: 18px;
-    }
-
-    .service-card h3 {
-      font-size: 19px;
-      margin-bottom: 10px;
-    }
-
-    .service-card p {
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-
-    /* Sección Soluciones y Automatización */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .media-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .media-pair img {
-      width: 100%;
-      height: 300px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--border-cyan);
-    }
-
-    .feature-list {
-      list-style: none;
-      margin: 20px 0 28px;
-    }
-
-    .feature-list li {
-      position: relative;
-      padding-left: 26px;
-      margin-bottom: 12px;
-      color: #dde6f0;
-    }
-
-    .feature-list li::before {
-      content: "\f00c";
-      font-family: "Font Awesome 6 Free";
-      font-weight: 900;
-      position: absolute;
-      left: 0;
-      color: var(--cyan);
-    }
-
-    .automation-box {
-      margin-top: 60px;
-      background: linear-gradient(135deg, #071b2e 0%, #05070a 100%);
-      border: 1px solid var(--border-cyan);
-      border-radius: 18px;
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    /* Métricas */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      text-align: center;
-    }
-
-    .stat-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 26px 16px;
-    }
-
-    .stat-box i {
-      font-size: 30px;
-      color: var(--cyan);
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .stat-number {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 34px;
-      font-weight: 800;
-    }
-
-    .stat-label {
-      color: var(--text-muted);
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-top: 6px;
-    }
-
-    /* Clientes */
-    .clients-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .client-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 24px 16px;
-      text-align: center;
-      transition: border-color 0.3s ease;
-    }
-
-    .client-item:hover {
-      border-color: var(--cyan);
-    }
-
-    .client-item img {
-      width: 94px;
-      height: 94px;
-      object-fit: contain;
-      background: #ffffff;
-      border-radius: 50%;
-      padding: 8px;
-      margin: 0 auto 14px;
-    }
-
-    .client-item span {
-      display: block;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--cyan);
-    }
-
-    /* Contacto */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .contact-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-cyan);
-      border-radius: 14px;
-      padding: 26px;
-      text-align: center;
-    }
-
-    .contact-box i {
-      font-size: 30px;
-      color: var(--cyan);
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .contact-box h3 {
-      font-size: 15px;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 6px;
-    }
-
-    .contact-box p {
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-
-    /* Botón Flotante WhatsApp */
-    .whatsapp-float {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 999;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: #25d366;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 30px;
-      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.42);
-    }
-
-    .whatsapp-float:hover {
-      transform: scale(1.07);
-    }
-
-    /* Footer */
-    .site-footer {
-      background: #050709;
-      border-top: 1px solid var(--border-cyan);
-      padding: 34px 0;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .footer-nav {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .footer-nav a {
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-
-    .footer-nav a:hover {
-      color: var(--cyan);
-    }
-
-    .social-links {
-      display: flex;
-      gap: 16px;
-    }
-
-    .social-links a {
-      color: var(--text-main);
-      font-size: 18px;
-    }
-
-    .social-links a:hover {
-      color: var(--cyan);
-    }
-
-    /* Responsive */
-    @media (max-width: 992px) {
-      .services-grid, .clients-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .two-col, .automation-box {
-        grid-template-columns: 1fr;
-      }
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11473524340"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'AW-11473524340');
+    </script>
+    <meta content='#000000' name='msapplication-TileColor'/>
+    <meta content='#000000' name='theme-color'/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO y Posicionamiento -->
+    <title>ACNES Digital | Diseño Web, SEO y Soluciones Digitales</title>
+    <meta name="description" content="Soluciones profesionales en diseño web, posicionamiento SEO, herramientas digitales y estrategias para hacer crecer tu negocio en internet.">
+    <meta name="keywords" content="ACNES Digital, diseño web, desarrollo web, posicionamiento SEO, marketing digital, soluciones digitales">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="ACNES Digital">
+
+    <!-- Favicon estándar para pestañas de navegador -->
+    <link rel="icon" type="image/png" href="./FAVIACNES.png">
+
+    <!-- Favicon para cuando alguien guarda tu página en su celular -->
+    <link rel="apple-touch-icon" href="./FAVIACNES.png">
+
+    <!-- Schema.org JSON-LD para SEO Local -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "ACNES Digital",
+      "url": "https://acnesdigital.com",
+      "email": "acnespublicidad@gmail.com",
+      "telephone": "+525521913826",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Lago Cupatitzio 83A, Col. Ciudad Lago",
+        "addressLocality": "Nezahualcóyotl",
+        "addressRegion": "Estado de México",
+        "postalCode": "57180",
+        "addressCountry": "MX"
       }
     }
+    </script>
 
-    @media (max-width: 768px) {
-      .menu-toggle {
-        display: block;
-      }
-      .nav-menu {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: #050709;
-        border-bottom: 1px solid var(--border-cyan);
-        padding: 20px;
-      }
-      .nav-menu.active {
-        display: block;
-      }
-      .nav-menu ul {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-      }
-      .hero h1 {
-        font-size: 32px;
-      }
-      .services-grid, .clients-grid, .contact-grid, .stats-grid, .media-pair {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+    <!-- Fuentes Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome para iconos -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+    <style>
+        /* =========================================
+           ESTILOS GENERALES
+           ========================================= */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            scroll-behavior: smooth;
+            font-family: 'Roboto', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        section[id] { scroll-margin-top: 80px; }
+
+        @media (max-width: 768px) { section[id] { scroll-margin-top: 70px; } }
+
+        /* =========================================
+           PANTALLA DE CARGA (PRELOADER LIMPIO)
+           ========================================= */
+        #acnes-preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #000000; z-index: 999999;
+            display: flex; align-items: center; justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .preloader-content {
+            display: inline-flex; align-items: center; font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem; font-weight: 800; color: #ffffff;
+        }
+        .preloader-dot { position: relative !important; left: 0 !important; width: 8px !important; height: 8px !important; margin-right: 7px; }
+        .preloader-text { letter-spacing: 1px; }
+        .preloader-cursor { color: #00fff7; font-weight: 900; margin-left: 3px; animation: parpadeoCursor 1s infinite; }
+        .preloader-oculto { opacity: 0; visibility: hidden; }
+
+        /* =========================================
+           BARRA DE NAVEGACIÓN
+           ========================================= */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 18px 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100000; background: rgba(12, 18, 28, 0.36);
+            backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            transition: background-color 0.4s ease, padding 0.3s ease;
+        }
+
+        .navbar-destellos {
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            width: 100%;
+            height: 3px;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 100002;
+        }
+
+        .destello-borde {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 58px;
+            height: 2px;
+            border-radius: 999px;
+            will-change: transform, opacity;
+        }
+
+        .destello-borde--cyan {
+            background: linear-gradient(90deg, transparent 0%, rgba(0, 255, 247, 0.35) 35%, rgba(0, 255, 247, 0.85) 55%, transparent 100%);
+            box-shadow: 0 0 6px rgba(0, 255, 247, 0.38);
+            animation: vaivienDesdeIzquierda 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes vaivienDesdeIzquierda {
+            0% {
+                transform: translate3d(-72px, 0, 0);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.78;
+            }
+            88% {
+                opacity: 0.78;
+            }
+            100% {
+                transform: translate3d(calc(100vw + 14px), 0, 0);
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .destello-borde {
+                animation: none;
+                opacity: 0;
+            }
+        }
+
+        .nav-logo { position: relative; z-index: 100001; }
+        .nav-logo img { height: 50px; width: auto; display: block; }
+        .nav-menu { display: flex; gap: 35px; list-style: none; z-index: 100000; align-items: center; }
+        .nav-menu li a { color: #ffffff; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.3s ease; }
+        .nav-menu li a:hover { color: #00fff7; }
+
+        .btn-cotizar {
+            border: 1px solid #00e676; padding: 8px 22px; border-radius: 50px;
+            color: #00e676 !important; font-weight: 700; transition: all 0.3s ease;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-cotizar:hover {
+            background-color: #00e676; color: #000000 !important;
+            box-shadow: 0 0 10px rgba(37, 211, 102, 0.5);
+        }
+
+        .hamburger { display: none; cursor: pointer; z-index: 100001; width: 30px; height: 24px; position: relative; }
+        .hamburger .bar {
+            display: block; width: 100%; height: 3px; background-color: #ffffff;
+            position: absolute; left: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55); border-radius: 3px;
+        }
+        .hamburger .bar:nth-child(1) { top: 0; }
+        .hamburger .bar:nth-child(2) { top: 10.5px; }
+        .hamburger .bar:nth-child(3) { top: 21px; }
+        .hamburger.active .bar:nth-child(1) { transform: translateY(10.5px) rotate(45deg); }
+        .hamburger.active .bar:nth-child(2) { opacity: 0; transform: translateX(-20px); }
+        .hamburger.active .bar:nth-child(3) { transform: translateY(-10.5px) rotate(-45deg); }
+
+        /* =========================================
+           MENÚ DESPLEGABLE (DROPDOWN) - ESCRITORIO
+           ========================================= */
+        .nav-item-dropdown { position: relative; }
+        .dropdown-menu {
+            position: absolute; top: 100%; left: 0; background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px); border: 1px solid rgba(0, 255, 247, 0.3); border-radius: 12px;
+            min-width: 280px; list-style: none; padding: 15px 0; margin-top: 15px; opacity: 0;
+            visibility: hidden; transform: translateY(15px);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 255, 247, 0.1);
+        }
+        .dropdown-menu::before {
+            content: ''; position: absolute; top: -6px; left: 20px; width: 12px; height: 12px;
+            background: rgba(10, 10, 10, 0.95); border-top: 1px solid rgba(0, 255, 247, 0.3);
+            border-left: 1px solid rgba(0, 255, 247, 0.3); transform: rotate(45deg);
+        }
+        .nav-item-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu li { width: 100%; display: block; margin: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .dropdown-menu li:last-child { border-bottom: none; }
+        .dropdown-menu li a {
+            display: flex !important; align-items: center; padding: 14px 25px !important;
+            color: #e0e0e0 !important; font-size: 0.85rem !important;
+            font-family: 'Montserrat', sans-serif; text-transform: uppercase;
+            transition: all 0.3s ease !important; position: relative; overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+        .dropdown-menu li a::before {
+            content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 4px;
+            background: #00fff7; transform: scaleY(0); transition: transform 0.3s ease;
+            transform-origin: center;
+        }
+        .dropdown-menu li a:hover {
+            color: #00fff7 !important; background: rgba(0, 255, 247, 0.05) !important;
+            padding-left: 35px !important;
+        }
+        .dropdown-menu li a:hover::before { transform: scaleY(1); }
+
+        /* =========================================
+           SECCIÓN BASE TEMPORAL (PARA IR CAMBIANDO)
+           ========================================= */
+        .badge-dot {
+            display: inline-block; width: 7px; height: 7px; flex-shrink: 0;
+            background-color: #00fff7; border-radius: 50%;
+            animation: pulsarPunto 1.5s infinite ease-in-out;
+        }
+
+        .digital-hero {
+            min-height: 85vh;
+            padding: 130px 40px 80px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at top, rgba(0, 255, 247, 0.12) 0%, #000000 70%);
+        }
+
+        .digital-hero-inner {
+            max-width: 900px;
+        }
+
+        .digital-hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.1rem, 4vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .digital-hero p {
+            color: #cccccc;
+            font-size: 1.05rem;
+            line-height: 1.65;
+            max-width: 720px;
+            margin: 0 auto 30px auto;
+        }
+
+        .digital-placeholder-section {
+            padding: 70px 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .digital-placeholder-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .digital-placeholder-container h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .digital-placeholder-container p {
+            color: #aaaaaa;
+            font-size: 0.95rem;
+        }
+
+        /* =========================================
+           PIE DE PÁGINA (FOOTER)
+           ========================================= */
+        .footer-section {
+            background-color: #000000;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 70px 40px 30px 40px;
+            width: 100%;
+            color: #ffffff;
+        }
+        .footer-container { width: 80%; max-width: 1200px; margin: 0 auto; }
+        .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 30px; }
+        .footer-col { display: flex; flex-direction: column; gap: 15px; }
+        .footer-logo { height: 45px; width: auto; object-fit: contain; align-self: flex-start; }
+        .footer-desc { font-size: 0.95rem; color: #cccccc; line-height: 1.6; }
+        .footer-tagline {
+            font-family: 'Montserrat', sans-serif; font-weight: 800; color: #00fff7;
+            font-size: 0.95rem; letter-spacing: 0.5px; line-height: 1.4; display: inline;
+        }
+        .footer-tagline .badge-dot {
+            position: static; display: inline-block; vertical-align: middle;
+            width: 7px; height: 7px; margin-left: 6px; transform: none;
+        }
+        .footer-title {
+            font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 800;
+            color: #ffffff; text-transform: uppercase; letter-spacing: 0.08em;
+            line-height: 1.2; padding-left: 0; margin-bottom: 5px;
+        }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .footer-links li a {
+            color: #cccccc; text-decoration: none; font-size: 0.95rem;
+            transition: color 0.3s ease, padding-left 0.3s ease;
+        }
+        .footer-links li a:hover { color: #00fff7; padding-left: 5px; }
+        .footer-contact-item { font-size: 0.95rem; color: #cccccc; display: flex; align-items: center; gap: 12px; }
+        .footer-contact-item i { color: #00fff7; width: 16px; text-align: center; }
+        .footer-socials { display: flex; gap: 15px; margin-top: 10px; }
+        .social-icon {
+            width: 40px; height: 40px; background-color: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #ffffff; text-decoration: none; transition: all 0.3s ease;
+        }
+        .social-icon:hover {
+            border-color: #00fff7; color: #00fff7;
+            box-shadow: 0 0 10px rgba(0, 255, 247, 0.5); transform: translateY(-3px);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 25px;
+            text-align: center; font-size: 0.85rem; color: #888888;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .footer-bottom p { display: inline-flex; align-items: center; gap: 8px; }
+
+        @keyframes pulsarPunto {
+            0%, 100% { transform: scale(0.95); opacity: 0.4; }
+            50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 10px #00fff7; }
+        }
+        @keyframes parpadeoCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* =========================================
+           AJUSTES RESPONSIVOS (CELULARES)
+           ========================================= */
+        @media (max-width: 1024px) {
+            .footer-container { width: 90%; }
+        }
+
+        @media (max-width: 768px) {
+            .digital-hero { padding: 110px 20px 60px 20px; min-height: auto; }
+            .digital-placeholder-section { padding: 50px 20px; }
+
+            /* MENÚ MÓVIL DESPLEGABLE */
+            .navbar { height: 74px; padding: 12px 20px; }
+            .navbar.menu-open { background-color: #000000 !important; }
+            .hamburger { display: block; }
+
+            .nav-menu {
+                position: absolute; top: 74px; left: 0; width: 100%;
+                background-color: rgba(10, 10, 10, 0.98); backdrop-filter: blur(10px);
+                border-bottom: 1px solid rgba(0, 255, 247, 0.3); flex-direction: column;
+                padding: 0; gap: 0; display: none; box-shadow: 0 15px 30px rgba(0,0,0,0.8);
+                max-height: calc(100vh - 74px);
+                overflow-y: auto;
+            }
+            .nav-menu.active { display: flex; animation: bajarMenu 0.3s ease; }
+            @keyframes bajarMenu {
+                from { opacity: 0; transform: translateY(-10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            .nav-menu li { width: 100%; display: block; margin: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+            .nav-menu li:last-child { border-bottom: none; padding-bottom: 15px; }
+
+            .nav-menu li a {
+                display: block !important; padding: 16px 25px !important;
+                color: #ffffff !important; font-family: 'Montserrat', sans-serif;
+                font-size: 0.9rem !important; font-weight: 600; text-transform: uppercase;
+                background: transparent !important; border: none !important;
+                box-shadow: none !important; border-radius: 0 !important; text-align: left !important;
+            }
+            .nav-menu li a:active { background-color: rgba(0, 255, 247, 0.1) !important; }
+
+            /* ESTILIZANDO EL BOTÓN DE WHATSAPP EN EL MENÚ MÓVIL */
+            .nav-menu li a.btn-cotizar {
+                color: #fff !important; background-color: #00e676 !important;
+                text-align: center !important; margin: 20px auto 10px auto;
+                width: 90%; border: none !important; border-radius: 50px !important;
+                font-weight: 800; display: flex !important; justify-content: center !important;
+            }
+
+            .nav-item-dropdown > a {
+                display: flex !important; justify-content: space-between !important;
+                align-items: center;
+            }
+            .dropdown-menu {
+                position: static; background: rgba(0, 0, 0, 0.4); padding: 0;
+                margin: 0; display: none; border: none; box-shadow: none;
+                visibility: visible; opacity: 1; transform: none;
+            }
+            .nav-item-dropdown.abierto .dropdown-menu { display: block; }
+            .dropdown-menu::before { display: none; }
+
+            .dropdown-menu li { border-bottom: 1px solid rgba(255,255,255,0.02); }
+            .dropdown-menu li a {
+                padding: 15px 25px 15px 40px !important; font-size: 0.8rem !important;
+                color: #00fff7 !important;
+            }
+            .dropdown-menu li a:hover { padding-left: 40px !important; background: transparent !important; }
+
+            .footer-grid { grid-template-columns: 1fr; gap: 28px; margin-bottom: 15px; }
+            .footer-container { width: 95%; }
+            .footer-section { padding: 20px; }
+            .footer-logo { align-self: center; }
+            .footer-col { align-items: center; text-align: center; }
+            .footer-contact-item { justify-content: center; }
+            .footer-socials { justify-content: center; gap: 14px; margin-top: 8px; margin-bottom: 0; }
+            .footer-title { padding-left: 0; }
+            .footer-bottom { padding-top: 14px; }
+            .footer-bottom p { justify-content: center; flex-wrap: wrap; }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- Encabezado -->
-  <header class="site-header" id="siteHeader">
-    <div class="container nav-wrapper">
-      <a class="brand-link" href="#inicio" aria-label="ACNES Digital Inicio">
-        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEj073mYO4nc2FlZdXnpOl8oROrzM9H2E_koSKKKzKuV_Q-X27SQ52q6uZ8030e9DPsm_f5Q3lJJqfPcH2ahiiKiCtMw427UAqxudU-FSDPhbTwVu3PzDOzb68frI1pb_mh-6IK_fKFfKrAoPeEFiPs0yp_ChkJ5llfYnlUnMiJXwymP-ClEwpJ3CvMeNDo=s301" alt="ACNES Digital" />
-      </a>
+    <!-- PRELOADER LIMPIO (PANTALLA DE CARGA) -->
+    <div id="acnes-preloader">
+        <div class="preloader-content">
+            <span class="badge-dot preloader-dot"></span>
+            <span class="preloader-text">ACNES</span><span class="preloader-cursor">_</span>
+        </div>
+    </div>
 
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú de navegación">
-        <i class="fa-solid fa-bars"></i>
-      </button>
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="navbar">
+        <a href="#" class="nav-logo">
+            <img src="./ACNES (1).png" alt="Logo ACNES Digital">
+        </a>
 
-      <nav class="nav-menu" id="navMenu">
-        <ul>
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#soluciones">Soluciones</a></li>
-          <li><a href="#clientes">Clientes</a></li>
-          <li><a href="https://www.acnespublicidad.com/" target="_blank" rel="noopener">ACNES Publicidad</a></li>
-          <li><a class="btn-nav-cta" href="https://wa.me/525521913826?text=Hola%20ACNES%20Digital%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">Cotizar</a></li>
+        <ul class="nav-menu">
+            <li><a href="#">Inicio</a></li>
+
+            <!-- MENÚ DESPLEGABLE -->
+            <li class="nav-item-dropdown">
+                <a href="#servicios" class="dropdown-trigger">Servicios Digitales <i class="fas fa-chevron-down" style="font-size: 0.8em; margin-left: 5px;"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="#servicios">Diseño y Desarrollo Web</a></li>
+                    <li><a href="#servicios">Posicionamiento SEO</a></li>
+                    <li><a href="#herramientas">Herramientas y Cotizadores</a></li>
+                    <li><a href="#contacto">Automatización y Contacto</a></li>
+                </ul>
+            </li>
+
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#herramientas">Herramientas</a></li>
+            <li><a href="https://acnespublicidad.com" target="_blank" rel="noopener noreferrer">ACNES Publicidad</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+
+            <!-- BOTÓN DESTACADO DE WHATSAPP -->
+            <li>
+                <a href="https://wa.me/5521913826?text=Hola%20ACNES%20Digital%2C%20me%20gustaria%20cotizar%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="btn-cotizar">
+                    Cotizar vía <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i>
+                </a>
+            </li>
         </ul>
-      </nav>
-    </div>
-  </header>
 
-  <!-- Hero Principal -->
-  <section class="hero" id="inicio">
-    <div class="container">
-      <div class="hero-content">
-        <span class="badge-pill">Agencia Digital &bull; Desarrollo Web &bull; SEO</span>
-        <h1>Impulsamos tu negocio con <span>soluciones digitales</span></h1>
-        <p>Diseñamos sitios web rápidos y responsivos, herramientas interactivas, posicionamiento en Google y automatización por WhatsApp para convertir visitas en clientes reales.</p>
-        <div class="btn-group">
-          <a class="btn-primary" href="https://wa.me/525521913826?text=Hola%20ACNES%20Digital%2C%20me%20interesa%20cotizar%20un%20sitio%20web%20o%20estrategia%20digital" target="_blank" rel="noopener">
-            <i class="fa-brands fa-whatsapp"></i> Cotizar por WhatsApp
-          </a>
-          <a class="btn-secondary" href="#servicios">
-            Explorar servicios
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Servicios -->
-  <section id="servicios">
-    <div class="container">
-      <div class="section-header">
-        <h2>Nuestros <span>Servicios</span></h2>
-        <p>Estrategia, diseño y desarrollo enfocados en posicionar tu marca y facilitar las ventas de tu negocio.</p>
-      </div>
-
-      <div class="services-grid">
-        <article class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-code"></i></div>
-          <h3>Diseño y Desarrollo Web</h3>
-          <p>Sitios web corporativos, landing pages y catálogos a la medida, optimizados para cargar rápido y verse impecables en cualquier pantalla.</p>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-          <h3>Posicionamiento SEO</h3>
-          <p>Optimización técnica, palabras clave y estructura de contenidos para mejorar tu visibilidad orgánica en Google.</p>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-sliders"></i></div>
-          <h3>Cotizadores y Simuladores</h3>
-          <p>Herramientas web interactivas para que tus clientes calculen cotizaciones o configuren productos en línea al instante.</p>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon"><i class="fa-brands fa-whatsapp"></i></div>
-          <h3>Bots y Pedidos WhatsApp</h3>
-          <p>Flujos automatizados y sistemas de pedido conectados a WhatsApp para atender prospectos y cerrar ventas sin fricción.</p>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-bullhorn"></i></div>
-          <h3>Contenido y Redes Sociales</h3>
-          <p>Diseño gráfico, piezas visuales y comunicación digital coherente para Facebook, Instagram y TikTok.</p>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-location-dot"></i></div>
-          <h3>Google Perfil de Negocio</h3>
-          <p>Gestión y optimización de tu ficha local en Google Maps para atraer clientes de tu zona listos para contactar.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Soluciones Responsivas y Automatización -->
-  <section class="section-alt" id="soluciones">
-    <div class="container">
-      <div class="two-col">
-        <div>
-          <span class="badge-pill">Diseño Responsivo</span>
-          <h2 style="font-size:30px; margin-bottom:14px;">Experiencias web pensadas para <span style="color:var(--cyan);">convertir</span></h2>
-          <p style="color:var(--text-muted);">Cada proyecto se construye con código limpio, jerarquía visual clara y llamados a la acción directos hacia tu WhatsApp o formulario de contacto.</p>
-          <ul class="feature-list">
-            <li>Adaptación total a smartphones, tablets y escritorio</li>
-            <li>Arquitectura lista para SEO, dominios propios y SSL</li>
-            <li>Integración directa con WhatsApp y canales sociales</li>
-            <li>Vinculación comercial con ACNES Publicidad</li>
-          </ul>
-          <a class="btn-primary" href="https://wa.me/525521913826?text=Hola%2C%20quiero%20una%20propuesta%20de%20sitio%20web%20responsivo" target="_blank" rel="noopener">
-            Solicitar propuesta
-          </a>
+        <div class="hamburger">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
         </div>
 
-        <div class="media-pair">
-          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEju1HqWnr0zwSMSUq2lIpLKEQsQHEp0JgeGilrN4sO8mS4HVDDmfT-hzEV2q3qRWH5eg0sHYmVgVfRJHpxpkI8WorDrfyY4tdPhaVQR8n0viRR7BW5fsNcbvzvXRUXeiSRHw9Bx5kdftofhA-XlRDhFVjlyKMvVG5JmTCEovnkk9ksGtXpKyePq8nu63C4=s358" alt="Diseño digital y estrategia ACNES Digital" />
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgpB6nLvCUslmKA11TCqd6cFjlU9pa-c2MH_dio3NkQKtwvDEyt-mJkj0mHw56MteRzlIJd4fmQ1R8uDhyphenhyphenk2Wzv7X4xwlsjA1H69IfieZnhua-x12Aarj4B-2ySMoIkpalA-iuLdnFl_RyJxcGyl_Mt4_JA8qgKIuBw4dtDVHW4v1MOQ6Up1iJz8Pg7ReM/s310/HOMBREPROGRAMADOR.png" alt="Desarrollo web y programación ACNES Digital" />
+        <div class="navbar-destellos" aria-hidden="true">
+            <span class="destello-borde destello-borde--cyan"></span>
         </div>
-      </div>
+    </nav>
 
-      <div class="automation-box">
-        <div>
-          <span class="badge-pill">Automatización 24/7</span>
-          <h3 style="font-size:28px; margin-bottom:12px;">Asistentes Virtuales y <span style="color:var(--cyan);">ACNES Bot</span></h3>
-          <p style="color:#cbd5e1; margin-bottom:22px;">Automatiza respuestas frecuentes, comparte información de tus servicios y recibe solicitudes estructuradas en WhatsApp en cualquier momento del día.</p>
-          <a class="btn-secondary" href="https://wa.me/525521913826?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20bots%20y%20automatizaci%C3%B3n%20en%20WhatsApp" target="_blank" rel="noopener">
-            Consultar automatización
-          </a>
+    <!-- CONTENIDO BASE DE ACNES DIGITAL (LISTO PARA IR CAMBIANDO) -->
+    <header class="digital-hero" id="inicio">
+        <div class="digital-hero-inner">
+            <h1>ACNES Digital</h1>
+            <p>Base de inicio con la tipografía, barra de navegación y pie de página listos para ir construyendo las secciones de tu sitio en servidor privado.</p>
+            <a href="https://wa.me/5521913826?text=Hola%20ACNES%20Digital%2C%20me%20gustaria%20cotizar%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="btn-cotizar">
+                Cotizar vía <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i>
+            </a>
         </div>
-        <div>
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQbFmN_KYzsEcajhv4PLYZIdJ0B0ktAnm3wq8PAmKMixCWw9b_oVZkf1bvA4laIWuS9Eg5BrikA7FpjCsYuQNksWB4D46Tcx_t-koOjNTtRmusRyl3h27ROs1gmd07O6RLkCTo1BJRmMljeBEDF_ok3nQ751pJHg8Eyt3fXqSt3sxE58VrRKCg4rjZXSc/s1600/ACNESBOT.png" alt="ACNES Bot Soluciones Digitales" style="border-radius:12px; margin:0 auto;" />
+    </header>
+
+    <section class="digital-placeholder-section" id="servicios">
+        <div class="digital-placeholder-container">
+            <h2>Servicios Digitales</h2>
+            <p>Sección reservada para definir en el siguiente paso.</p>
         </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Métricas -->
-  <section>
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-box">
-          <i class="lnr lnr-code"></i>
-          <div class="stat-number">+9,999</div>
-          <div class="stat-label">Líneas de código y diseño</div>
+    <section class="digital-placeholder-section" id="herramientas">
+        <div class="digital-placeholder-container">
+            <h2>Herramientas</h2>
+            <p>Sección reservada para definir en el siguiente paso.</p>
         </div>
-        <div class="stat-box">
-          <i class="lnr lnr-briefcase"></i>
-          <div class="stat-number">+110</div>
-          <div class="stat-label">Proyectos entregados</div>
+    </section>
+
+    <section class="digital-placeholder-section" id="contacto">
+        <div class="digital-placeholder-container">
+            <h2>Contacto</h2>
+            <p>Sección reservada para definir en el siguiente paso.</p>
         </div>
-        <div class="stat-box">
-          <i class="lnr lnr-clock"></i>
-          <div class="stat-number">24/7</div>
-          <div class="stat-label">Disponibilidad digital</div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer-section">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="./ACNES (1).png" alt="Logo ACNES Digital" class="footer-logo">
+                    <p class="footer-desc">Soluciones digitales, desarrollo web, posicionamiento y comunicación visual para impulsar tu marca en internet.</p>
+                    <span class="footer-tagline">Descubre tu brillo / Discover your brilliance.<span class="badge-dot"></span></span>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">ENLACES</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#herramientas">Herramientas</a></li>
+                        <li><a href="https://acnespublicidad.com" target="_blank" rel="noopener noreferrer">ACNES Publicidad</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                        <li><a href="sitemap.xml" target="_blank">Mapa del Sitio</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">CONTACTO</h4>
+                    <p class="footer-contact-item"><i class="fas fa-phone-alt"></i> 55 2191 3826</p>
+                    <p class="footer-contact-item"><i class="fas fa-envelope"></i> acnespublicidad@gmail.com</p>
+                    <p class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> Lago Cupatitzio 83A, Col. Ciudad Lago. 57180</p>
+                    <div class="footer-socials">
+                        <a href="https://wa.me/5521913826?text=Hola%20ACNES%20Digital%2C%20me%20gustaria%20cotizar%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="social-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.facebook.com/ACNESDigital" target="_blank" rel="noopener noreferrer" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/acnes_publicidad" target="_blank" rel="noopener noreferrer" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@acnes_publicidad" target="_blank" rel="noopener noreferrer" class="social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ACNES Digital. Todos los derechos reservados.</p>
+            </div>
         </div>
-        <div class="stat-box">
-          <i class="lnr lnr-checkmark-circle"></i>
-          <div class="stat-number">100%</div>
-          <div class="stat-label">Enfoque a medida</div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </footer>
 
-  <!-- Clientes -->
-  <section class="section-alt" id="clientes">
-    <div class="container">
-      <div class="section-header">
-        <h2>Algunos de Nuestros <span>Clientes</span></h2>
-        <p>Marcas y negocios que han confiado en nuestro trabajo creativo y digital.</p>
-      </div>
+    <!-- SCRIPTS -->
+    <script>
+        // SCRIPT PARA QUITAR EL PRELOADER
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const preloader = document.getElementById('acnes-preloader');
+                if (preloader) {
+                    preloader.classList.add('preloader-oculto');
+                }
+            }, 800);
+        });
 
-      <div class="clients-grid">
-        <div class="client-item">
-          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEg0N2Klm7UhNdn1LPvN3dZctwYOUeNaSfWf885NNHbhwal3jzdsOSxak8AEmKsS9vDW-N5SNb3QMOP51efnxtMk_PwrLFicOdGHQWlqHpFpS-0IsEVyOHuAiJzk7Nu6b3RBuFKahl5zG16SuM9TxUS0RxSds6dHTOcZurDc-LY3xPJsEG-8Rl9IFOVw" alt="HERMES MUSIC CLUB" />
-          <span>HERMES MUSIC CLUB&reg;</span>
-        </div>
+        // CONTROL DEL MENÚ MÓVIL Y SUBMENÚ
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-menu");
+        const navbar = document.querySelector(".navbar");
 
-        <div class="client-item">
-          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEg9k0_7jodnIjA2GtBpJ8TeUcGddXT1BdvHTFFt8gb3ajX37zxil0eo6ELWkfFgCwoTGXMYpVKoOKai8aXW1lFc2DEdByKGhNWFBAZ_AQFDKFzVQwGKv1EkmZyWgjm8IQC4vnQc0s6AOohC8CGggqzosI-Tfe1y2AykQWhohg3GLPDHCm2WE4DydRAM" alt="SUSHIITTO" />
-          <span>SUSHIITTO&reg;</span>
-        </div>
-
-        <div class="client-item">
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPzlDjjdJ4Euhw1iNF74s_vJwGjdbSjy9tvbohrl9LxId_5DL1riejZkTHxfzm-_oCZ4XoBDPhrmPJaa3PWQtUvOMBc_gSng3Fxw6jielWFl0j4YAje35z946iNVoW33Q-Hhs8niTGYRY/s0/GUT1.png" alt="GUT KLINIK FISIOTERAPIA" />
-          <span>GUT KLINIK FISIOTERAPIA&reg;</span>
-        </div>
-
-        <div class="client-item">
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEik6Cl7kkAbdQ9LAYIX7brpk79EPzJV_xSTAUeBrJlFvdesP6TCl0PRbNmpQ4A4ka9Y7r8Hj5TU3N3WY7j2qaJOjIADao0HnChIjmACo5aMPq3an6TcOOvNvlYXaeJ2NUIAt7us0J81Lb4/s0/SANTA1.png" alt="SANTA ROSA HOSPITAL" />
-          <span>SANTA ROSA HOSPITAL&reg;</span>
-        </div>
-
-        <div class="client-item">
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhr-ODiDBOLms_wO9NopdNtIYEwEN6ethpfcUoYjvuMm8Vld8Vs0_HnDVli-4e-MrimXJ0NuuApkaKzauiFrYv02DcBgiFdmO24mGtUo5a1YGA5oJb3IjOriHAoDJz38hxAyex6KqAN2Oo/s204/urbanusa.png" alt="URBANUS TIENDA" />
-          <span>URBANUS TIENDA&reg;</span>
-        </div>
-
-        <div class="client-item">
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi5THVjY6H3-Wi8Z7ZJQF9HE3Fm-LD4c4IODYmK8eK5GaAim_KJ2xRVILAUYQoQH-0aUiblTzbLB6v1SKx7KQiuw-EVw8flg8VYqpiJ9VU9aorYAB8DLGKoeHagm3bB_NxDQ7T5s8hp7q8/s1600/ORMEX.png" alt="ORMEX DISPLAY" />
-          <span>ORMEX DISPLAY&reg;</span>
-        </div>
-
-        <div class="client-item">
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjHXy-U68BDgljSN1oD41JYiIoNJ9knoGM4zMmpcUgihzZz16I1e8dd-C8Nk-ZV1A3y3Vn5d1OKTBoN1EbNvgq-dLoKCGJFu8IWPfqEQXPZiv0byjxK2VXwixyX0Rwr9Igq_zPqeS-t-JY/s1600/CORONADO.png" alt="INSTITUTO ARTE CULINARIO CORONADO" />
-          <span>INSTITUTO CORONADO&reg;</span>
-        </div>
-
-        <div class="client-item">
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiVDGhGwhOq0JGOgPNH6RVn-Dy9_kjXrQGIuBGnI5eepxqV7nqiqo0uYHWraon-1__u28DmD_YpK7A17H7L3ehsPWNK_rTJ6Jno6prdDT4ogFKlntpT_frzMVVW70qvzqwlMoYWr_5ijbM/s1072/adamantabouldering.png" alt="ADAMANTA BOULDERING" />
-          <span>ADAMANTA BOULDERING&reg;</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contacto -->
-  <section id="contacto">
-    <div class="container">
-      <div class="section-header">
-        <h2>Solicita tu <span>Cotización Gratis</span></h2>
-        <p>¡No comprometa sus proyectos, contáctenos hoy mismo por WhatsApp!</p>
-        <div style="margin-top:24px;">
-          <a class="btn-primary" href="https://wa.me/525521913826?text=Hola%20ACNES%20Digital%2C%20quiero%20una%20cotizaci%C3%B3n%20gratis" target="_blank" rel="noopener">
-            <i class="fa-brands fa-whatsapp"></i> Chatear con ACNES Digital
-          </a>
-        </div>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-box">
-          <i class="lnr lnr-phone"></i>
-          <h3>Teléfono / WhatsApp</h3>
-          <p>55 2191 3826</p>
-        </div>
-
-        <div class="contact-box">
-          <i class="lnr lnr-map-marker"></i>
-          <h3>Dirección</h3>
-          <p>Lago Cupatitzio #83, Col. Ciudad Lago, C.P. 57180</p>
-        </div>
-
-        <div class="contact-box">
-          <i class="lnr lnr-envelope"></i>
-          <h3>Correo Electrónico</h3>
-          <p>acnespublicidad@gmail.com</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Botón Flotante WhatsApp -->
-  <a class="whatsapp-float" href="https://wa.me/525521913826?text=Hola%20ACNES%20Digital%2C%20me%20gustar%C3%ADa%20cotizar" target="_blank" rel="noopener" aria-label="WhatsApp ACNES Digital">
-    <i class="fa-brands fa-whatsapp"></i>
-  </a>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <ul class="footer-nav">
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#soluciones">Soluciones</a></li>
-        <li><a href="#clientes">Clientes</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
-
-      <div style="color:var(--text-muted); font-size:14px;">
-        &copy; <span id="currentYear">2026</span> <a href="https://www.acnesdigital.com/">ACNES Digital</a>. Todos los derechos reservados.
-      </div>
-
-      <div class="social-links">
-        <a href="https://www.facebook.com/ACNESDigital/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="https://www.instagram.com/acnes_publicidad/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.youtube.com/channel/UCcqUQ6zlMHadF1ctve59YDA" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const header = document.getElementById("siteHeader");
-      const menuToggle = document.getElementById("menuToggle");
-      const navMenu = document.getElementById("navMenu");
-      const yearSpan = document.getElementById("currentYear");
-
-      if (yearSpan) {
-        yearSpan.textContent = new Date().getFullYear();
-      }
-
-      window.addEventListener("scroll", function () {
-        if (window.scrollY > 60) {
-          header.classList.add("scrolled");
-        } else {
-          header.classList.remove("scrolled");
+        if (hamburger && navMenu) {
+            hamburger.addEventListener("click", () => {
+                hamburger.classList.toggle("active");
+                navMenu.classList.toggle("active");
+                if (navbar) navbar.classList.toggle("menu-open");
+            });
         }
-      });
 
-      if (menuToggle && navMenu) {
-        menuToggle.addEventListener("click", function () {
-          navMenu.classList.toggle("active");
+        const dropdownTrigger = document.querySelector('.dropdown-trigger');
+        if (dropdownTrigger) {
+            dropdownTrigger.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    this.parentElement.classList.toggle('abierto');
+
+                    const icono = this.querySelector('i');
+                    if (icono) {
+                        if (this.parentElement.classList.contains('abierto')) {
+                            icono.style.transform = 'rotate(180deg)';
+                            icono.style.transition = 'transform 0.3s ease';
+                        } else {
+                            icono.style.transform = 'rotate(0deg)';
+                        }
+                    }
+                }
+            });
+        }
+
+        document.querySelectorAll(".nav-menu li a:not(.dropdown-trigger)").forEach(enlace => {
+            enlace.addEventListener("click", () => {
+                if (hamburger) hamburger.classList.remove("active");
+                if (navMenu) navMenu.classList.remove("active");
+                if (navbar) navbar.classList.remove("menu-open");
+
+                const dropdown = document.querySelector('.nav-item-dropdown');
+                if (dropdown) {
+                    dropdown.classList.remove('abierto');
+                    const icono = dropdown.querySelector('i');
+                    if (icono) icono.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+    </script>
+    <script>
+        // 1. Bloquear el clic derecho (menú contextual)
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
         });
 
-        navMenu.querySelectorAll("a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            navMenu.classList.remove("active");
-          });
+        // 2. Bloquear atajos de teclado para inspeccionar código
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12' || e.keyCode === 123) {
+                e.preventDefault();
+            }
+            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.keyCode === 73)) {
+                e.preventDefault();
+            }
+            if (e.ctrlKey && e.shiftKey && (e.key === 'J' || e.key === 'j' || e.keyCode === 74)) {
+                e.preventDefault();
+            }
+            if (e.ctrlKey && (e.key === 'U' || e.key === 'u' || e.keyCode === 85)) {
+                e.preventDefault();
+            }
+            if (e.ctrlKey && (e.key === 'S' || e.key === 's' || e.keyCode === 83)) {
+                e.preventDefault();
+            }
+            if (e.ctrlKey && (e.key === 'P' || e.key === 'p' || e.keyCode === 80)) {
+                e.preventDefault();
+            }
         });
-      }
-    });
-  </script>
+
+        // 3. Bloquear el arrastre de imágenes
+        document.addEventListener('dragstart', function(e) {
+            if (e.target.tagName === 'IMG') {
+                e.preventDefault();
+            }
+        });
+    </script>
 </body>
 </html>
