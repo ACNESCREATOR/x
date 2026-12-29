@@ -212,7 +212,7 @@
             position: relative;
             width: 100%;
             height: 100dvh;
-            min-height: 560px;
+            min-height: 580px;
             padding-top: var(--hero-top);
             overflow: hidden;
             background: #02050b;
@@ -234,17 +234,18 @@
             pointer-events: none;
             z-index: 2;
             background:
-                radial-gradient(circle at 50% 45%, transparent 52%, rgba(0, 0, 0, 0.78) 100%),
-                linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, transparent 18%, transparent 82%, rgba(0, 0, 0, 0.85) 100%);
+                radial-gradient(circle at 50% 45%, transparent 52%, rgba(0, 0, 0, 0.8) 100%),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, transparent 18%, transparent 80%, rgba(0, 0, 0, 0.88) 100%);
         }
 
         .hero-hud-bar {
             position: relative;
             z-index: 6;
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
             padding: 12px 26px;
             pointer-events: none;
         }
@@ -256,30 +257,71 @@
             gap: 8px;
             padding: 6px 14px;
             border-radius: 999px;
-            background: rgba(5, 12, 22, 0.72);
-            border: 1px solid rgba(0, 255, 247, 0.28);
+            background: rgba(5, 12, 22, 0.76);
+            border: 1px solid rgba(0, 255, 247, 0.3);
             backdrop-filter: blur(8px);
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 800;
             letter-spacing: 0.12em;
             color: #00fff7;
         }
 
+        .hud-reward-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(24, 18, 4, 0.82);
+            border: 1px solid rgba(255, 213, 0, 0.45);
+            backdrop-filter: blur(8px);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: #ffd500;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+        .hud-reward-pill:hover { transform: translateY(-1px); box-shadow: 0 0 14px rgba(255, 213, 0, 0.35); }
+        .hud-reward-pill.maxed { background: #ffd500; color: #000000; }
+
         .hud-telemetry {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
             padding: 6px 16px;
             border-radius: 999px;
-            background: rgba(5, 12, 22, 0.72);
+            background: rgba(5, 12, 22, 0.76);
             border: 1px solid rgba(255, 213, 0, 0.28);
             backdrop-filter: blur(8px);
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             color: #d6e7f7;
         }
         .hud-telemetry strong { color: #ffd500; font-weight: 800; }
+
+        .reward-toast {
+            position: absolute;
+            top: calc(var(--hero-top) + 60px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            z-index: 8;
+            pointer-events: none;
+            opacity: 0;
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: rgba(14, 12, 4, 0.92);
+            border: 1px solid #ffd500;
+            color: #ffd500;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            box-shadow: 0 0 22px rgba(255, 213, 0, 0.35);
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+        .reward-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
         .hero-overlay {
             position: absolute;
@@ -316,7 +358,7 @@
         .hero-overlay h1 span { color: #00fff7; }
 
         .hero-overlay p {
-            max-width: 540px;
+            max-width: 560px;
             font-size: clamp(0.92rem, 1.35vw, 1.05rem);
             color: #cfe2f5;
             line-height: 1.6;
@@ -353,10 +395,7 @@
             border: 1px solid rgba(255, 213, 0, 0.55);
             box-shadow: none;
         }
-        .hero-btn--gold.active {
-            background: #ffd500;
-            color: #000000;
-        }
+        .hero-btn--gold.active { background: #ffd500; color: #000000; }
 
         .hero-bottom-bar {
             position: absolute;
@@ -365,6 +404,8 @@
             transform: translateX(-50%);
             z-index: 6;
             display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             align-items: center;
             gap: 10px;
             max-width: calc(100% - 24px);
@@ -373,14 +414,41 @@
         .flight-hint {
             padding: 7px 15px;
             border-radius: 999px;
-            background: rgba(5, 12, 22, 0.74);
+            background: rgba(5, 12, 22, 0.78);
             border: 1px solid rgba(0, 255, 247, 0.24);
             color: #c9e1f7;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 600;
             backdrop-filter: blur(8px);
             text-align: center;
+        }
+
+        .coupon-mini-meter {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(12, 10, 4, 0.82);
+            border: 1px solid rgba(255, 213, 0, 0.38);
+            color: #ffd500;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+        .coupon-track {
+            width: 68px;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            overflow: hidden;
+        }
+        .coupon-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00fff7, #ffd500);
+            transition: width 0.25s ease;
         }
 
         /* =========================================
@@ -537,10 +605,10 @@
         }
 
         @media (max-width: 768px) {
-            .digital-hero { min-height: 600px; }
+            .digital-hero { min-height: 620px; }
             .hero-hud-bar { padding: 10px 12px; }
-            .hud-brand-tag, .hud-telemetry { font-size: 0.62rem; padding: 5px 11px; gap: 10px; }
-            .flight-hint { font-size: 0.68rem; }
+            .hud-brand-tag, .hud-telemetry, .hud-reward-pill { font-size: 0.62rem; padding: 5px 11px; gap: 8px; }
+            .flight-hint, .coupon-mini-meter { font-size: 0.68rem; }
             .digital-tools-section { padding: 64px 16px; }
             .digital-placeholder-section { padding: 50px 20px; }
 
@@ -628,7 +696,7 @@
             <li><a href="https://acnespublicidad.com" target="_blank" rel="noopener noreferrer">ACNES Publicidad</a></li>
             <li><a href="#contacto">Contacto</a></li>
             <li>
-                <a href="https://wa.me/5521913826?text=Hola%20ACNES%20Digital%2C%20me%20gustaria%20cotizar%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="btn-cotizar">
+                <a id="waQuoteLink" href="https://wa.me/5521913826?text=Hola%20ACNES%20Digital%2C%20me%20gustaria%20cotizar%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="btn-cotizar">
                     Cotizar vía <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i>
                 </a>
             </li>
@@ -653,6 +721,10 @@
                 <span class="badge-dot"></span>
                 ACNES // AERO-GRID 3D
             </div>
+            <button type="button" class="hud-reward-pill" id="hudRewardPill" title="Reclamar descuento en WhatsApp">
+                <i class="fas fa-bolt"></i>
+                BONO: <strong id="hudDiscount">0%</strong> / 10%
+            </button>
             <div class="hud-telemetry">
                 <span>DIST <strong id="hudScore">0000</strong></span>
                 <span>RÉCORD <strong id="hudBest">0000</strong></span>
@@ -660,10 +732,12 @@
             </div>
         </div>
 
+        <div class="reward-toast" id="rewardToast">+1% DESCUENTO DESBLOQUEADO</div>
+
         <div class="hero-overlay" id="heroOverlay">
             <span class="hero-kicker">Experiencia Interactiva ACNES Digital</span>
             <h1 id="overlayTitle">CIUDAD <span>FUTURA</span> 3D</h1>
-            <p id="overlayDesc">Cruza el corredor de rascacielos dorado y cyan. Pilota con touch, inclinación del teléfono o flechas del teclado.</p>
+            <p id="overlayDesc">Cruza los anillos dorados en el camino para sumar <strong>1% de descuento</strong> (hasta <strong>10%</strong>) en tu cotización por WhatsApp.</p>
             <div class="hero-actions">
                 <button type="button" class="hero-btn" id="btnStart">Iniciar vuelo</button>
                 <button type="button" class="hero-btn hero-btn--gold" id="btnGyro">
@@ -674,6 +748,11 @@
 
         <div class="hero-bottom-bar">
             <div class="flight-hint" id="flightHint">Arrastra sobre la pantalla, inclina tu teléfono o usa flechas / WASD</div>
+            <div class="coupon-mini-meter">
+                <span>CUPÓN</span>
+                <div class="coupon-track"><div class="coupon-fill" id="couponFill"></div></div>
+                <span id="couponLabel">0%</span>
+            </div>
         </div>
     </header>
 
@@ -791,7 +870,7 @@
                     <p class="footer-contact-item"><i class="fas fa-envelope"></i> acnespublicidad@gmail.com</p>
                     <p class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> Lago Cupatitzio 83A, Col. Ciudad Lago. 57180</p>
                     <div class="footer-socials">
-                        <a href="https://wa.me/5521913826?text=Hola%20ACNES%20Digital%2C%20me%20gustaria%20cotizar%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="social-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a id="waFooterLink" href="https://wa.me/5521913826?text=Hola%20ACNES%20Digital%2C%20me%20gustaria%20cotizar%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="social-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                         <a href="https://www.facebook.com/ACNESDigital" target="_blank" rel="noopener noreferrer" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
                         <a href="https://www.instagram.com/acnes_publicidad" target="_blank" rel="noopener noreferrer" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
                         <a href="https://www.tiktok.com/@acnes_publicidad" target="_blank" rel="noopener noreferrer" class="social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
@@ -825,16 +904,26 @@
             const hudScore = document.getElementById('hudScore');
             const hudBest = document.getElementById('hudBest');
             const hudMach = document.getElementById('hudMach');
+            const hudDiscount = document.getElementById('hudDiscount');
+            const hudRewardPill = document.getElementById('hudRewardPill');
+            const couponFill = document.getElementById('couponFill');
+            const couponLabel = document.getElementById('couponLabel');
+            const rewardToast = document.getElementById('rewardToast');
             const flightHint = document.getElementById('flightHint');
+            const waQuoteLink = document.getElementById('waQuoteLink');
+            const waFooterLink = document.getElementById('waFooterLink');
+
+            const MAX_DISCOUNT = 10;
+            const DISCOUNT_KEY = 'acnes_aerogrid3d_discount';
 
             let W = 1280;
             let H = 720;
             let running = false;
             let score = 0;
+            let discount = Math.min(MAX_DISCOUNT, Math.max(0, Number(localStorage.getItem(DISCOUNT_KEY) || 0)));
             let lastTime = 0;
+            let toastTimer = null;
 
-            // Espacio 3D normalizado: corredor de ancho fijo (-10 a +10) y altura (-3.2 a +4.8)
-            // Así tanto en PC ultrawide como en teléfono vertical los huecos siempre son justos y jugables
             const CORRIDOR_HALF_W = 10;
             const FLOOR_Y = -3.4;
             const CEIL_Y = 5.4;
@@ -850,11 +939,13 @@
                 pitch: 0,
                 speed: 36,
                 dist: 0,
-                spawnZ: 38,
                 buildings: [],
                 sideTowers: [],
+                gates: [],
                 sparks: [],
                 stars: [],
+                trailL: [],
+                trailR: [],
                 shake: 0,
                 flash: 0
             };
@@ -867,10 +958,46 @@
             function setBest(v) { if (v > getBest()) localStorage.setItem('acnes_aerogrid3d_best', String(v)); }
             function pad4(n) { return String(Math.floor(n)).padStart(4, '0'); }
 
+            function showToast(msg) {
+                rewardToast.textContent = msg;
+                rewardToast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => rewardToast.classList.remove('show'), 2200);
+            }
+
+            function syncWhatsAppLinks() {
+                const base = 'https://wa.me/5521913826?text=';
+                const msg = discount > 0
+                    ? `Hola ACNES Digital, desbloqueé ${discount}% de descuento (código ACNES${discount}) en el juego 3D y quiero cotizar un proyecto.`
+                    : 'Hola ACNES Digital, me gustaria cotizar un proyecto.';
+                const url = base + encodeURIComponent(msg);
+                if (waQuoteLink) waQuoteLink.href = url;
+                if (waFooterLink) waFooterLink.href = url;
+            }
+
             function syncHud() {
                 hudScore.textContent = pad4(score);
                 hudBest.textContent = pad4(Math.max(score, getBest()));
                 hudMach.textContent = (state.speed / 36).toFixed(1) + 'M';
+                hudDiscount.textContent = discount + '%';
+                couponLabel.textContent = discount + '%';
+                couponFill.style.width = (discount / MAX_DISCOUNT) * 100 + '%';
+                hudRewardPill.classList.toggle('maxed', discount >= MAX_DISCOUNT);
+                syncWhatsAppLinks();
+            }
+
+            function grantDiscountStep() {
+                if (discount >= MAX_DISCOUNT) {
+                    showToast('TOPE 10% ALCANZADO · CÓDIGO ACNES10');
+                    return;
+                }
+                discount = Math.min(MAX_DISCOUNT, discount + 1);
+                localStorage.setItem(DISCOUNT_KEY, String(discount));
+                state.flash = 0.32;
+                syncHud();
+                showToast(discount === MAX_DISCOUNT
+                    ? '¡10% MÁXIMO DESBLOQUEADO! CÓDIGO ACNES10'
+                    : `+1% DESCUENTO (${discount}% / 10%)`);
             }
 
             function resizeCanvas() {
@@ -884,23 +1011,16 @@
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
 
-            // Proyección perspectiva 3D -> 2D con cámara que acompaña suavemente a la nave
             function project(wx, wy, wz) {
                 const camX = state.x * 0.42;
                 const camY = state.y * 0.35 + 0.5;
                 const relX = wx - camX;
                 const relY = wy - camY;
                 const z = Math.max(0.8, wz);
-
                 const fov = Math.min(W * 0.92, H * 1.18);
                 const horizonY = H * 0.43;
                 const scale = fov / z;
-
-                return {
-                    sx: W * 0.5 + relX * scale,
-                    sy: horizonY - relY * scale,
-                    scale
-                };
+                return { sx: W * 0.5 + relX * scale, sy: horizonY - relY * scale, scale };
             }
 
             function seedSideTowers() {
@@ -910,67 +1030,55 @@
                         state.sideTowers.push({
                             side,
                             z,
-                            w: 4.5 + Math.random() * 4,
-                            h: 9 + Math.random() * 14,
+                            w: 4.5 + Math.random() * 4.2,
+                            h: 9 + Math.random() * 15,
                             depth: 6.5,
-                            gold: Math.random() > 0.48
+                            gold: Math.random() > 0.45
                         });
                     });
                 }
             }
 
             function spawnObstacleWave(zPos) {
-                // Tipos de formación: puente bajo, arco alto, monolito central o doble torre con pasillo amplio
                 const pattern = Math.floor(Math.random() * 4);
                 const gold = Math.random() > 0.45;
                 const accent = gold ? '#ffd500' : '#00fff7';
                 const depth = 3.2;
 
+                let safeX = 0;
+                let safeY = -0.3;
+
                 if (pattern === 0) {
-                    // Monolito vertical desplazado: deja mucho espacio alrededor
-                    const w = 3.6 + Math.random() * 1.6;
-                    const cx = (Math.random() - 0.5) * 11;
-                    state.buildings.push({
-                        x1: cx - w * 0.5, x2: cx + w * 0.5,
-                        y1: FLOOR_Y, y2: CEIL_Y,
-                        z: zPos, depth, accent, scored: false, nearMiss: false
-                    });
+                    const w = 3.5 + Math.random() * 1.5;
+                    const cx = (Math.random() - 0.5) * 10.5;
+                    state.buildings.push({ x1: cx - w * 0.5, x2: cx + w * 0.5, y1: FLOOR_Y, y2: CEIL_Y, z: zPos, depth, accent, nearMiss: false });
+                    safeX = cx > 0 ? cx - w * 0.5 - 2.3 : cx + w * 0.5 + 2.3;
                 } else if (pattern === 1) {
-                    // Dos torres laterales dejando pasillo central amplio (ancho ~7.5 unidades)
-                    const gapCenter = (Math.random() - 0.5) * 7.5;
-                    const gapHalf = 3.8;
-                    state.buildings.push({
-                        x1: -CORRIDOR_HALF_W, x2: gapCenter - gapHalf,
-                        y1: FLOOR_Y, y2: CEIL_Y,
-                        z: zPos, depth, accent: '#00fff7', scored: false, nearMiss: false
-                    });
-                    state.buildings.push({
-                        x1: gapCenter + gapHalf, x2: CORRIDOR_HALF_W,
-                        y1: FLOOR_Y, y2: CEIL_Y,
-                        z: zPos, depth, accent: '#ffd500', scored: false, nearMiss: false
-                    });
+                    const gapCenter = (Math.random() - 0.5) * 7.2;
+                    const gapHalf = 3.9;
+                    state.buildings.push({ x1: -CORRIDOR_HALF_W, x2: gapCenter - gapHalf, y1: FLOOR_Y, y2: CEIL_Y, z: zPos, depth, accent: '#00fff7', nearMiss: false });
+                    state.buildings.push({ x1: gapCenter + gapHalf, x2: CORRIDOR_HALF_W, y1: FLOOR_Y, y2: CEIL_Y, z: zPos, depth, accent: '#ffd500', nearMiss: false });
+                    safeX = gapCenter;
                 } else if (pattern === 2) {
-                    // Torre baja + pasarela aérea para pasar por en medio
-                    const midY = (Math.random() - 0.4) * 1.6;
-                    const halfGapY = 2.05;
-                    state.buildings.push({
-                        x1: -CORRIDOR_HALF_W, x2: CORRIDOR_HALF_W,
-                        y1: FLOOR_Y, y2: midY - halfGapY,
-                        z: zPos, depth, accent: '#ffd500', scored: false, nearMiss: false
-                    });
-                    state.buildings.push({
-                        x1: -CORRIDOR_HALF_W, x2: CORRIDOR_HALF_W,
-                        y1: midY + halfGapY, y2: CEIL_Y,
-                        z: zPos, depth, accent: '#00fff7', scored: false, nearMiss: false
-                    });
+                    const midY = (Math.random() - 0.35) * 1.4;
+                    const halfGapY = 2.1;
+                    state.buildings.push({ x1: -CORRIDOR_HALF_W, x2: CORRIDOR_HALF_W, y1: FLOOR_Y, y2: midY - halfGapY, z: zPos, depth, accent: '#ffd500', nearMiss: false });
+                    state.buildings.push({ x1: -CORRIDOR_HALF_W, x2: CORRIDOR_HALF_W, y1: midY + halfGapY, y2: CEIL_Y, z: zPos, depth, accent: '#00fff7', nearMiss: false });
+                    safeY = midY;
                 } else {
-                    // Torre esquina diagonal + bloque opuesto
                     const leftSide = Math.random() > 0.5;
-                    state.buildings.push({
-                        x1: leftSide ? -CORRIDOR_HALF_W : 1.5,
-                        x2: leftSide ? -1.5 : CORRIDOR_HALF_W,
-                        y1: FLOOR_Y, y2: 2.2,
-                        z: zPos, depth, accent, scored: false, nearMiss: false
+                    state.buildings.push({ x1: leftSide ? -CORRIDOR_HALF_W : 1.5, x2: leftSide ? -1.5 : CORRIDOR_HALF_W, y1: FLOOR_Y, y2: 2.2, z: zPos, depth, accent, nearMiss: false });
+                    safeX = leftSide ? 4.5 : -4.5;
+                }
+
+                // Orbe/anillo de 1% de descuento si aún no llega al 10%
+                if (discount < MAX_DISCOUNT && Math.random() < 0.78) {
+                    state.gates.push({
+                        x: Math.max(-CORRIDOR_HALF_W + 2, Math.min(CORRIDOR_HALF_W - 2, safeX)),
+                        y: Math.max(FLOOR_Y + 1.3, Math.min(CEIL_Y - 1.5, safeY)),
+                        z: zPos + depth * 0.5,
+                        collected: false,
+                        phase: Math.random() * Math.PI * 2
                     });
                 }
             }
@@ -986,14 +1094,17 @@
                 state.speed = 36;
                 state.dist = 0;
                 state.buildings = [];
+                state.gates = [];
                 state.sparks = [];
+                state.trailL = [];
+                state.trailR = [];
                 state.shake = 0;
                 state.flash = 0;
-                state.stars = Array.from({ length: 55 }, () => ({
-                    x: (Math.random() - 0.5) * 95,
-                    y: 1 + Math.random() * 26,
+                state.stars = Array.from({ length: 65 }, () => ({
+                    x: (Math.random() - 0.5) * 110,
+                    y: 1 + Math.random() * 28,
                     z: 20 + Math.random() * 120,
-                    gold: Math.random() > 0.72
+                    gold: Math.random() > 0.65
                 }));
                 seedSideTowers();
                 for (let z = 44; z <= FAR_Z; z += 26) spawnObstacleWave(z);
@@ -1013,12 +1124,11 @@
                 setBest(score);
                 syncHud();
                 overlayTitle.innerHTML = 'IMPACTO <span>EN TORRE</span>';
-                overlayDesc.textContent = 'Distancia recorrida: ' + pad4(score) + ' · Récord: ' + pad4(getBest());
+                overlayDesc.innerHTML = `Distancia: <strong>${pad4(score)}</strong> · Bono guardado: <strong>${discount}%</strong> (tope 10%).`;
                 btnStart.textContent = 'Volver a volar';
                 overlay.classList.remove('hidden');
             }
 
-            // Activar giroscopio en dispositivos móviles (con permiso iOS 13+ si aplica)
             async function enableGyro() {
                 if (gyro.enabled) {
                     gyro.enabled = false;
@@ -1045,10 +1155,7 @@
 
             window.addEventListener('deviceorientation', (e) => {
                 if (!gyro.enabled || e.gamma == null || e.beta == null) return;
-                if (gyro.baseGamma === null) {
-                    gyro.baseGamma = e.gamma;
-                    gyro.baseBeta = e.beta;
-                }
+                if (gyro.baseGamma === null) { gyro.baseGamma = e.gamma; gyro.baseBeta = e.beta; }
                 const dg = Math.max(-28, Math.min(28, e.gamma - gyro.baseGamma));
                 const db = Math.max(-22, Math.min(22, e.beta - gyro.baseBeta));
                 gyro.x = (dg / 28) * (CORRIDOR_HALF_W - 1.4);
@@ -1075,7 +1182,6 @@
                 state.targetX = Math.max(-CORRIDOR_HALF_W + 1.35, Math.min(CORRIDOR_HALF_W - 1.35, state.targetX));
                 state.targetY = Math.max(FLOOR_Y + 0.85, Math.min(CEIL_Y - 1.1, state.targetY));
 
-                // Inercia aerodinámica suave
                 const prevX = state.x;
                 const prevY = state.y;
                 state.x += (state.targetX - state.x) * Math.min(1, 11 * sec);
@@ -1086,13 +1192,42 @@
                 state.roll += (Math.max(-0.58, Math.min(0.58, vx * 0.045)) - state.roll) * Math.min(1, 12 * sec);
                 state.pitch += (Math.max(-0.32, Math.min(0.32, vy * 0.035)) - state.pitch) * Math.min(1, 12 * sec);
 
-                // Mover torres laterales de paralaje
+                // Estelas dobles de la nave
+                const cosR = Math.cos(state.roll);
+                const sinR = Math.sin(state.roll);
+                state.trailL.unshift({ x: state.x - 0.55 * cosR, y: state.y - 0.55 * sinR, z: PLAYER_Z - 0.85 });
+                state.trailR.unshift({ x: state.x + 0.55 * cosR, y: state.y + 0.55 * sinR, z: PLAYER_Z - 0.85 });
+                if (state.trailL.length > 16) state.trailL.pop();
+                if (state.trailR.length > 16) state.trailR.pop();
+                [state.trailL, state.trailR].forEach(arr => arr.forEach(pt => { pt.z -= state.speed * 0.35 * sec; }));
+
                 for (const t of state.sideTowers) {
                     t.z -= state.speed * sec;
                     if (t.z < 2) t.z += FAR_Z;
                 }
 
-                // Mover obstáculos 3D y verificar colisión / near-miss
+                // Recolección de anillos de +1% descuento
+                for (const g of state.gates) {
+                    g.z -= state.speed * sec;
+                    g.phase += 4.2 * sec;
+                    if (!g.collected && Math.abs(g.z - PLAYER_Z) < 1.55) {
+                        const dist = Math.hypot(state.x - g.x, state.y - g.y);
+                        if (dist < 2.2) {
+                            g.collected = true;
+                            grantDiscountStep();
+                            for (let i = 0; i < 14; i++) {
+                                state.sparks.push({
+                                    x: g.x, y: g.y, z: g.z,
+                                    vx: (Math.random() - 0.5) * 9,
+                                    vy: (Math.random() - 0.5) * 9,
+                                    life: 1, gold: true
+                                });
+                            }
+                        }
+                    }
+                }
+                state.gates = state.gates.filter(g => g.z > 1.5 && !g.collected);
+
                 let farthestZ = 0;
                 for (const b of state.buildings) {
                     b.z -= state.speed * sec;
@@ -1103,17 +1238,11 @@
                     if (PLAYER_Z >= zFront - 0.5 && PLAYER_Z <= zBack + 0.4) {
                         const padX = 0.82;
                         const padY = 0.36;
-                        const hitX = state.x + padX > b.x1 && state.x - padX < b.x2;
-                        const hitY = state.y + padY > b.y1 && state.y - padY < b.y2;
-                        if (hitX && hitY) {
+                        if (state.x + padX > b.x1 && state.x - padX < b.x2 && state.y + padY > b.y1 && state.y - padY < b.y2) {
                             crashFlight();
                             return;
                         }
-
-                        // Bonus near-miss dorado al rozar un edificio
-                        const nearX = state.x + 1.55 > b.x1 && state.x - 1.55 < b.x2;
-                        const nearY = state.y + 0.95 > b.y1 && state.y - 0.95 < b.y2;
-                        if (!b.nearMiss && nearX && nearY) {
+                        if (!b.nearMiss && state.x + 1.55 > b.x1 && state.x - 1.55 < b.x2 && state.y + 0.95 > b.y1 && state.y - 0.95 < b.y2) {
                             b.nearMiss = true;
                             state.dist += 18;
                             state.flash = 0.22;
@@ -1124,7 +1253,7 @@
                                     z: PLAYER_Z + 0.5,
                                     vx: (Math.random() - 0.5) * 6,
                                     vy: (Math.random() - 0.5) * 5,
-                                    life: 1
+                                    life: 1, gold: false
                                 });
                             }
                         }
@@ -1133,159 +1262,143 @@
 
                 state.buildings = state.buildings.filter(b => b.z + b.depth > 1.2);
                 const gapSpacing = Math.max(23, 28 - (state.speed - 36) * 0.14);
-                if (farthestZ < FAR_Z - gapSpacing) {
-                    spawnObstacleWave(FAR_Z);
-                }
+                if (farthestZ < FAR_Z - gapSpacing) spawnObstacleWave(FAR_Z);
 
                 for (const sp of state.sparks) {
                     sp.x += sp.vx * sec;
                     sp.y += sp.vy * sec;
                     sp.z -= state.speed * 0.4 * sec;
-                    sp.life -= 2.4 * sec;
+                    sp.life -= 2.2 * sec;
                 }
                 state.sparks = state.sparks.filter(sp => sp.life > 0);
-
                 syncHud();
             }
 
-            // Dibuja un prisma 3D wireframe con caras translúcidas minimalistas
             function drawPrism3D(x1, x2, y1, y2, z1, z2, accent, fillAlpha) {
-                const fbl = project(x1, y1, z1);
-                const fbr = project(x2, y1, z1);
-                const ftr = project(x2, y2, z1);
-                const ftl = project(x1, y2, z1);
+                const fbl = project(x1, y1, z1), fbr = project(x2, y1, z1), ftr = project(x2, y2, z1), ftl = project(x1, y2, z1);
+                const bbl = project(x1, y1, z2), bbr = project(x2, y1, z2), btr = project(x2, y2, z2), btl = project(x1, y2, z2);
+                const fog = Math.max(0.08, Math.min(1, 1 - (z1 - 16) / (FAR_Z - 16)));
 
-                const bbl = project(x1, y1, z2);
-                const bbr = project(x2, y1, z2);
-                const btr = project(x2, y2, z2);
-                const btl = project(x1, y2, z2);
-
-                const fog = Math.max(0.12, Math.min(1, 1 - (z1 - 12) / (FAR_Z - 12)));
-
-                // Cara trasera + profundidad
                 ctx.fillStyle = `rgba(5, 11, 20, ${fillAlpha * fog})`;
                 ctx.beginPath();
-                ctx.moveTo(fbl.sx, fbl.sy); ctx.lineTo(fbr.sx, fbr.sy);
-                ctx.lineTo(ftr.sx, ftr.sy); ctx.lineTo(ftl.sx, ftl.sy);
+                ctx.moveTo(fbl.sx, fbl.sy); ctx.lineTo(fbr.sx, fbr.sy); ctx.lineTo(ftr.sx, ftr.sy); ctx.lineTo(ftl.sx, ftl.sy);
                 ctx.closePath();
                 ctx.fill();
 
-                ctx.strokeStyle = accent === '#ffd500'
-                    ? `rgba(255, 213, 0, ${0.88 * fog})`
-                    : `rgba(0, 255, 247, ${0.88 * fog})`;
-                ctx.lineWidth = Math.max(0.8, 1.65 * fog);
-
-                // Aristas de profundidad
+                ctx.strokeStyle = accent === '#ffd500' ? `rgba(255, 213, 0, ${0.9 * fog})` : `rgba(0, 255, 247, ${0.9 * fog})`;
+                ctx.lineWidth = Math.max(0.8, 1.7 * fog);
                 ctx.beginPath();
                 ctx.moveTo(fbl.sx, fbl.sy); ctx.lineTo(bbl.sx, bbl.sy);
                 ctx.moveTo(fbr.sx, fbr.sy); ctx.lineTo(bbr.sx, bbr.sy);
                 ctx.moveTo(ftr.sx, ftr.sy); ctx.lineTo(btr.sx, btr.sy);
                 ctx.moveTo(ftl.sx, ftl.sy); ctx.lineTo(btl.sx, btl.sy);
-                // Cara frontal
-                ctx.moveTo(fbl.sx, fbl.sy); ctx.lineTo(fbr.sx, fbr.sy);
-                ctx.lineTo(ftr.sx, ftr.sy); ctx.lineTo(ftl.sx, ftl.sy); ctx.closePath();
+                ctx.moveTo(fbl.sx, fbl.sy); ctx.lineTo(fbr.sx, fbr.sy); ctx.lineTo(ftr.sx, ftr.sy); ctx.lineTo(ftl.sx, ftl.sy); ctx.closePath();
                 ctx.stroke();
 
-                // Líneas horizontales de pisos minimalistas en la cara frontal
                 const hPx = Math.abs(fbl.sy - ftl.sy);
                 const wPx = Math.abs(fbr.sx - fbl.sx);
-                if (hPx > 26 && wPx > 18) {
-                    ctx.strokeStyle = accent === '#ffd500'
-                        ? `rgba(255, 213, 0, ${0.22 * fog})`
-                        : `rgba(0, 255, 247, ${0.22 * fog})`;
+                if (hPx > 32 && wPx > 22) {
+                    ctx.strokeStyle = accent === '#ffd500' ? `rgba(255, 213, 0, ${0.24 * fog})` : `rgba(0, 255, 247, ${0.24 * fog})`;
                     ctx.lineWidth = 1;
-                    const steps = Math.min(8, Math.floor(hPx / 24));
+                    const steps = Math.min(6, Math.floor(hPx / 34));
                     for (let i = 1; i < steps; i++) {
                         const t = i / steps;
                         const ly = fbl.sy + (ftl.sy - fbl.sy) * t;
-                        ctx.beginPath();
-                        ctx.moveTo(fbl.sx + 4, ly);
-                        ctx.lineTo(fbr.sx - 4, ly);
-                        ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(fbl.sx + 4, ly); ctx.lineTo(fbr.sx - 4, ly); ctx.stroke();
                     }
                 }
             }
 
-            // Nave 3D wireframe facetada en dorado y cyan con alabeo y propulsores
-            function drawShip3D() {
-                const roll = state.roll;
-                const pitch = state.pitch;
-                const cosR = Math.cos(roll);
-                const sinR = Math.sin(roll);
+            function drawDiscountGate(g) {
+                const p = project(g.x, g.y, g.z);
+                const fog = Math.max(0.15, Math.min(1, 1 - (g.z - 12) / (FAR_Z - 12)));
+                const r = Math.max(8, 1.35 * p.scale * (1 + Math.sin(g.phase) * 0.08));
 
+                ctx.save();
+                ctx.strokeStyle = `rgba(255, 213, 0, ${0.95 * fog})`;
+                ctx.lineWidth = Math.max(1.5, 2.8 * fog);
+                ctx.beginPath();
+                ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.strokeStyle = `rgba(0, 255, 247, ${0.7 * fog})`;
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.arc(p.sx, p.sy, r * 0.72, g.phase, g.phase + Math.PI * 1.35);
+                ctx.stroke();
+
+                if (r > 18) {
+                    ctx.fillStyle = `rgba(255, 213, 0, ${0.95 * fog})`;
+                    ctx.font = `800 ${Math.max(10, Math.floor(r * 0.42))}px Orbitron, sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('+1%', p.sx, p.sy);
+                }
+                ctx.restore();
+            }
+
+            function drawTrail(pts) {
+                if (pts.length < 2) return;
+                for (let i = 0; i < pts.length - 1; i++) {
+                    const a = project(pts[i].x, pts[i].y, pts[i].z);
+                    const b = project(pts[i + 1].x, pts[i + 1].y, pts[i + 1].z);
+                    const alpha = (1 - i / pts.length) * 0.55;
+                    ctx.strokeStyle = `rgba(0, 255, 247, ${alpha})`;
+                    ctx.lineWidth = Math.max(1, (1 - i / pts.length) * 4.2);
+                    ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+                }
+            }
+
+            function drawShip3D() {
+                drawTrail(state.trailL);
+                drawTrail(state.trailR);
+
+                const roll = state.roll, pitch = state.pitch;
+                const cosR = Math.cos(roll), sinR = Math.sin(roll);
                 function shipPt(lx, ly, lz) {
-                    // Rotación roll (Z) + pitch (X)
                     const rx = lx * cosR - ly * sinR;
                     const ry0 = lx * sinR + ly * cosR;
-                    const ry = ry0 + lz * pitch;
-                    return project(state.x + rx, state.y + ry, PLAYER_Z + lz);
+                    return project(state.x + rx, state.y + ry0 + lz * pitch, PLAYER_Z + lz);
                 }
 
-                const nose = shipPt(0, 0.04, 1.55);
-                const ridgeTop = shipPt(0, 0.34, 0.05);
-                const belly = shipPt(0, -0.22, 0.15);
-                const tailCenter = shipPt(0, 0.08, -0.95);
-                const wingL = shipPt(-1.45, -0.06, -0.78);
-                const wingR = shipPt(1.45, -0.06, -0.78);
-                const wingTipL = shipPt(-1.62, 0.16, -0.92);
-                const wingTipR = shipPt(1.62, 0.16, -0.92);
-                const finL = shipPt(-0.34, 0.44, -0.88);
-                const finR = shipPt(0.34, 0.44, -0.88);
+                const nose = shipPt(0, 0.04, 1.55), ridgeTop = shipPt(0, 0.34, 0.05), belly = shipPt(0, -0.22, 0.15);
+                const tailCenter = shipPt(0, 0.08, -0.95), wingL = shipPt(-1.45, -0.06, -0.78), wingR = shipPt(1.45, -0.06, -0.78);
+                const wingTipL = shipPt(-1.62, 0.16, -0.92), wingTipR = shipPt(1.62, 0.16, -0.92);
+                const finL = shipPt(-0.34, 0.44, -0.88), finR = shipPt(0.34, 0.44, -0.88);
 
-                // Sombra proyectada en el piso 3D para referencia espacial clara
                 const shL = project(state.x - 1.1, FLOOR_Y + 0.02, PLAYER_Z - 0.5);
                 const shR = project(state.x + 1.1, FLOOR_Y + 0.02, PLAYER_Z - 0.5);
                 const shN = project(state.x, FLOOR_Y + 0.02, PLAYER_Z + 1.2);
-                ctx.fillStyle = 'rgba(0, 255, 247, 0.14)';
-                ctx.beginPath();
-                ctx.moveTo(shN.sx, shN.sy); ctx.lineTo(shR.sx, shR.sy); ctx.lineTo(shL.sx, shL.sy);
-                ctx.closePath();
-                ctx.fill();
+                ctx.fillStyle = 'rgba(0, 255, 247, 0.15)';
+                ctx.beginPath(); ctx.moveTo(shN.sx, shN.sy); ctx.lineTo(shR.sx, shR.sy); ctx.lineTo(shL.sx, shL.sy); ctx.closePath(); ctx.fill();
 
-                // Fuselaje oscuro translúcido
                 ctx.fillStyle = 'rgba(6, 15, 28, 0.92)';
                 ctx.beginPath();
-                ctx.moveTo(nose.sx, nose.sy);
-                ctx.lineTo(wingR.sx, wingR.sy);
-                ctx.lineTo(tailCenter.sx, tailCenter.sy);
-                ctx.lineTo(wingL.sx, wingL.sy);
-                ctx.closePath();
-                ctx.fill();
+                ctx.moveTo(nose.sx, nose.sy); ctx.lineTo(wingR.sx, wingR.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy); ctx.lineTo(wingL.sx, wingL.sy);
+                ctx.closePath(); ctx.fill();
 
-                // Aristas principales en Cyan (#00fff7)
-                ctx.strokeStyle = '#00fff7';
-                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#00fff7'; ctx.lineWidth = 2;
                 ctx.beginPath();
-                ctx.moveTo(nose.sx, nose.sy); ctx.lineTo(wingR.sx, wingR.sy);
-                ctx.lineTo(wingTipR.sx, wingTipR.sy);
-                ctx.moveTo(wingR.sx, wingR.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy);
-                ctx.lineTo(wingL.sx, wingL.sy); ctx.lineTo(wingTipL.sx, wingTipL.sy);
+                ctx.moveTo(nose.sx, nose.sy); ctx.lineTo(wingR.sx, wingR.sy); ctx.lineTo(wingTipR.sx, wingTipR.sy);
+                ctx.moveTo(wingR.sx, wingR.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy); ctx.lineTo(wingL.sx, wingL.sy); ctx.lineTo(wingTipL.sx, wingTipL.sy);
                 ctx.moveTo(wingL.sx, wingL.sy); ctx.lineTo(nose.sx, nose.sy);
                 ctx.moveTo(nose.sx, nose.sy); ctx.lineTo(belly.sx, belly.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy);
                 ctx.stroke();
 
-                // Cabina y estabilizadores en Dorado (#ffd500)
-                ctx.strokeStyle = '#ffd500';
-                ctx.lineWidth = 1.8;
+                ctx.strokeStyle = '#ffd500'; ctx.lineWidth = 1.8;
                 ctx.beginPath();
                 ctx.moveTo(nose.sx, nose.sy); ctx.lineTo(ridgeTop.sx, ridgeTop.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy);
                 ctx.moveTo(ridgeTop.sx, ridgeTop.sy); ctx.lineTo(finL.sx, finL.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy);
                 ctx.moveTo(ridgeTop.sx, ridgeTop.sy); ctx.lineTo(finR.sx, finR.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy);
                 ctx.stroke();
 
-                // Doble propulsor luminoso trasero
                 const pulse = 0.8 + Math.sin(performance.now() * 0.025) * 0.25;
                 [-0.3, 0.3].forEach(ex => {
                     const eng = shipPt(ex, 0.02, -0.98);
                     const r = Math.max(3, 5.5 * pulse);
                     const g = ctx.createRadialGradient(eng.sx, eng.sy, 0.5, eng.sx, eng.sy, r * 2.4);
-                    g.addColorStop(0, '#ffffff');
-                    g.addColorStop(0.35, '#00fff7');
-                    g.addColorStop(1, 'rgba(0, 255, 247, 0)');
-                    ctx.fillStyle = g;
-                    ctx.beginPath();
-                    ctx.arc(eng.sx, eng.sy, r * 2.4, 0, Math.PI * 2);
-                    ctx.fill();
+                    g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, '#00fff7'); g.addColorStop(1, 'rgba(0, 255, 247, 0)');
+                    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(eng.sx, eng.sy, r * 2.4, 0, Math.PI * 2); ctx.fill();
                 });
             }
 
@@ -1296,84 +1409,67 @@
                     state.shake *= 0.86;
                 }
 
-                // Cielo profundo future punk
                 const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
-                skyGrad.addColorStop(0, '#02040a');
-                skyGrad.addColorStop(0.43, '#081426');
-                skyGrad.addColorStop(1, '#02050c');
-                ctx.fillStyle = skyGrad;
-                ctx.fillRect(0, 0, W, H);
+                skyGrad.addColorStop(0, '#02040a'); skyGrad.addColorStop(0.43, '#081426'); skyGrad.addColorStop(1, '#02050c');
+                ctx.fillStyle = skyGrad; ctx.fillRect(0, 0, W, H);
 
-                // Estrellas lejanas
                 for (const s of state.stars) {
                     const p = project(s.x, s.y, s.z);
                     ctx.fillStyle = s.gold ? 'rgba(255, 213, 0, 0.55)' : 'rgba(0, 255, 247, 0.45)';
                     ctx.fillRect(p.sx, p.sy, 2, 2);
                 }
 
-                // Sol geométrico en el punto de fuga
                 const vp = project(0, 0.6, FAR_Z);
                 const sunR = Math.min(W, H) * 0.13;
                 ctx.save();
-                ctx.beginPath();
-                ctx.arc(vp.sx, vp.sy, sunR, 0, Math.PI * 2);
-                ctx.clip();
+                ctx.beginPath(); ctx.arc(vp.sx, vp.sy, sunR, 0, Math.PI * 2); ctx.clip();
                 const sunG = ctx.createLinearGradient(0, vp.sy - sunR, 0, vp.sy + sunR);
-                sunG.addColorStop(0, 'rgba(255, 213, 0, 0.34)');
-                sunG.addColorStop(1, 'rgba(0, 255, 247, 0.12)');
-                ctx.fillStyle = sunG;
-                ctx.fillRect(vp.sx - sunR, vp.sy - sunR, sunR * 2, sunR * 2);
+                sunG.addColorStop(0, 'rgba(255, 213, 0, 0.34)'); sunG.addColorStop(1, 'rgba(0, 255, 247, 0.12)');
+                ctx.fillStyle = sunG; ctx.fillRect(vp.sx - sunR, vp.sy - sunR, sunR * 2, sunR * 2);
                 ctx.fillStyle = '#06101f';
-                for (let y = vp.sy - sunR * 0.15; y < vp.sy + sunR; y += 9) {
-                    ctx.fillRect(vp.sx - sunR, y, sunR * 2, 3.5);
-                }
+                for (let y = vp.sy - sunR * 0.15; y < vp.sy + sunR; y += 9) ctx.fillRect(vp.sx - sunR, y, sunR * 2, 3.5);
                 ctx.restore();
 
-                // Retícula del suelo en perspectiva 3D
-                ctx.strokeStyle = 'rgba(0, 255, 247, 0.16)';
+                // Retícula del suelo con niebla hacia el horizonte
                 ctx.lineWidth = 1;
                 for (let gx = -CORRIDOR_HALF_W; gx <= CORRIDOR_HALF_W; gx += 2.5) {
-                    const p1 = project(gx, FLOOR_Y, 2);
-                    const p2 = project(gx, FLOOR_Y, FAR_Z);
+                    const p1 = project(gx, FLOOR_Y, 2), p2 = project(gx, FLOOR_Y, FAR_Z);
+                    const g = ctx.createLinearGradient(0, p1.sy, 0, p2.sy);
+                    g.addColorStop(0, 'rgba(0, 255, 247, 0.24)'); g.addColorStop(1, 'rgba(0, 255, 247, 0.02)');
+                    ctx.strokeStyle = g;
                     ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
                 }
                 const zOffset = state.dist % 7;
                 for (let gz = 7 - zOffset; gz < FAR_Z; gz += 7) {
-                    const p1 = project(-CORRIDOR_HALF_W, FLOOR_Y, gz);
-                    const p2 = project(CORRIDOR_HALF_W, FLOOR_Y, gz);
+                    const fog = Math.max(0.03, 1 - gz / FAR_Z);
+                    const p1 = project(-CORRIDOR_HALF_W, FLOOR_Y, gz), p2 = project(CORRIDOR_HALF_W, FLOOR_Y, gz);
+                    ctx.strokeStyle = `rgba(0, 255, 247, ${0.2 * fog})`;
                     ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
                 }
 
-                // Ordenar torres laterales y obstáculos de atrás hacia adelante (painter's algorithm)
-                const renderQueue = [];
+                const queue = [];
                 for (const t of state.sideTowers) {
                     const x1 = t.side < 0 ? -CORRIDOR_HALF_W - t.w : CORRIDOR_HALF_W;
                     const x2 = t.side < 0 ? -CORRIDOR_HALF_W : CORRIDOR_HALF_W + t.w;
-                    renderQueue.push({
-                        z: t.z,
-                        draw: () => drawPrism3D(x1, x2, FLOOR_Y, FLOOR_Y + t.h, t.z, t.z + t.depth, t.gold ? '#ffd500' : '#00fff7', 0.45)
-                    });
+                    queue.push({ z: t.z, draw: () => drawPrism3D(x1, x2, FLOOR_Y, FLOOR_Y + t.h, t.z, t.z + t.depth, t.gold ? '#ffd500' : '#00fff7', 0.45) });
                 }
                 for (const b of state.buildings) {
-                    renderQueue.push({
-                        z: b.z,
-                        draw: () => drawPrism3D(b.x1, b.x2, b.y1, b.y2, b.z, b.z + b.depth, b.accent, 0.86)
-                    });
+                    queue.push({ z: b.z, draw: () => drawPrism3D(b.x1, b.x2, b.y1, b.y2, b.z, b.z + b.depth, b.accent, 0.86) });
                 }
-                renderQueue.sort((a, b) => b.z - a.z);
-                for (const item of renderQueue) item.draw();
+                for (const g of state.gates) {
+                    queue.push({ z: g.z, draw: () => drawDiscountGate(g) });
+                }
+                queue.sort((a, b) => b.z - a.z);
+                for (const item of queue) item.draw();
 
-                // Chispas doradas de near-miss
                 for (const sp of state.sparks) {
                     const p = project(sp.x, sp.y, sp.z);
-                    ctx.fillStyle = `rgba(255, 213, 0, ${sp.life})`;
-                    ctx.fillRect(p.sx - 2, p.sy - 2, 4, 4);
+                    ctx.fillStyle = sp.gold ? `rgba(255, 213, 0, ${sp.life})` : `rgba(0, 255, 247, ${sp.life})`;
+                    ctx.fillRect(p.sx - 2.5, p.sy - 2.5, 5, 5);
                 }
 
-                // Nave 3D del jugador
                 drawShip3D();
 
-                // Destello sutil al rozar o chocar
                 if (state.flash > 0.01) {
                     ctx.fillStyle = `rgba(255, 213, 0, ${state.flash * 0.28})`;
                     ctx.fillRect(0, 0, W, H);
@@ -1388,63 +1484,44 @@
                 lastTime = ts;
                 if (running) update(dt);
                 else {
-                    // Vuelo demostrativo suave en fondo mientras está la portada
                     state.x = Math.sin(ts * 0.0009) * 3.2;
                     state.y = -0.3 + Math.cos(ts * 0.0012) * 0.7;
                     state.roll = Math.cos(ts * 0.0009) * 0.24;
-                    for (const t of state.sideTowers) {
-                        t.z -= 16 * (dt / 1000);
-                        if (t.z < 2) t.z += FAR_Z;
-                    }
+                    for (const t of state.sideTowers) { t.z -= 16 * (dt / 1000); if (t.z < 2) t.z += FAR_Z; }
                     state.dist += 16 * (dt / 1000);
                 }
                 drawScene();
                 requestAnimationFrame(loop);
             }
 
-            // Control touch y puntero relativo fluido (no tapa la nave con el dedo)
             canvas.addEventListener('pointerdown', (e) => {
                 if (!running) return;
                 canvas.setPointerCapture(e.pointerId);
-                pointer.active = true;
-                pointer.id = e.pointerId;
-                pointer.lastX = e.clientX;
-                pointer.lastY = e.clientY;
+                pointer.active = true; pointer.id = e.pointerId; pointer.lastX = e.clientX; pointer.lastY = e.clientY;
             });
-
             canvas.addEventListener('pointermove', (e) => {
                 if (!pointer.active || pointer.id !== e.pointerId || !running) return;
-                const dx = e.clientX - pointer.lastX;
-                const dy = e.clientY - pointer.lastY;
-                pointer.lastX = e.clientX;
-                pointer.lastY = e.clientY;
-
-                const sensX = (CORRIDOR_HALF_W * 2.1) / Math.min(W, 680);
-                const sensY = 8.5 / Math.min(H, 640);
-                state.targetX += dx * sensX;
-                state.targetY -= dy * sensY;
+                const dx = e.clientX - pointer.lastX, dy = e.clientY - pointer.lastY;
+                pointer.lastX = e.clientX; pointer.lastY = e.clientY;
+                state.targetX += dx * ((CORRIDOR_HALF_W * 2.1) / Math.min(W, 680));
+                state.targetY -= dy * (8.5 / Math.min(H, 640));
             });
-
-            function endPointer(e) {
-                if (pointer.id === e.pointerId) {
-                    pointer.active = false;
-                    pointer.id = null;
-                }
-            }
+            function endPointer(e) { if (pointer.id === e.pointerId) { pointer.active = false; pointer.id = null; } }
             canvas.addEventListener('pointerup', endPointer);
             canvas.addEventListener('pointercancel', endPointer);
 
             window.addEventListener('keydown', (e) => {
                 keys[e.code] = true;
-                if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code) && document.activeElement?.tagName !== 'INPUT') {
-                    e.preventDefault();
-                }
+                if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code) && document.activeElement?.tagName !== 'INPUT') e.preventDefault();
                 if (e.code === 'Space' && !running) startFlight();
             });
             window.addEventListener('keyup', (e) => { keys[e.code] = false; });
 
             btnStart.addEventListener('click', startFlight);
             btnGyro.addEventListener('click', enableGyro);
+            hudRewardPill.addEventListener('click', () => {
+                if (waQuoteLink) window.open(waQuoteLink.href, '_blank', 'noopener,noreferrer');
+            });
 
             window.addEventListener('resize', () => { syncHeroOffset(); resizeCanvas(); });
             syncHeroOffset();
