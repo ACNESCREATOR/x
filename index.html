@@ -22,7 +22,7 @@
     <meta name="robots" content="index, follow">
     <meta name="author" content="ACNES Digital">
 
-    <!-- Favicon estándar para pestañas de navegador -->
+    <!-- Favicon -->
     <link rel="icon" type="image/png" href="./FAVIACNES.png">
     <link rel="apple-touch-icon" href="./FAVIACNES.png">
 
@@ -47,9 +47,9 @@
     </script>
 
     <!-- Fuentes Google -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Press+Start+2P&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Orbitron:wght@600;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <!-- FontAwesome para iconos -->
+    <!-- FontAwesome -->
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
@@ -199,7 +199,7 @@
         .dropdown-menu li a:hover::before { transform: scaleY(1); }
 
         /* =========================================
-           PORTADA FULL-BLEED: CONSOLA TOUCH
+           PORTADA 3D FUTURE PUNK (WIREFRAME GOLD & CYAN)
            ========================================= */
         .badge-dot {
             display: inline-block; width: 7px; height: 7px; flex-shrink: 0;
@@ -208,92 +208,78 @@
         }
 
         .digital-hero {
-            --hero-top: 90px;
+            --hero-top: 86px;
             position: relative;
             width: 100%;
             height: 100dvh;
-            min-height: 540px;
+            min-height: 560px;
             padding-top: var(--hero-top);
             overflow: hidden;
-            background:
-                radial-gradient(circle at 50% 45%, rgba(7, 97, 181, 0.2) 0%, rgba(0, 255, 247, 0.05) 38%, rgba(0, 0, 0, 0.98) 80%),
-                #000000;
+            background: #02050b;
         }
 
-        #arcadeCanvas {
+        #skyline3DCanvas {
             position: absolute;
             inset: var(--hero-top) 0 0 0;
             width: 100%;
             height: calc(100% - var(--hero-top));
             display: block;
             touch-action: none;
-            cursor: grab;
+            cursor: crosshair;
         }
-        #arcadeCanvas:active { cursor: grabbing; }
 
-        .hero-scanlines {
+        .hero-vignette {
             position: absolute;
             inset: var(--hero-top) 0 0 0;
             pointer-events: none;
             z-index: 2;
             background:
-                repeating-linear-gradient(
-                    to bottom,
-                    rgba(255, 255, 255, 0.02) 0px,
-                    rgba(255, 255, 255, 0.02) 1px,
-                    transparent 2px,
-                    transparent 4px
-                ),
-                radial-gradient(circle at 50% 50%, transparent 56%, rgba(0, 0, 0, 0.72) 100%);
+                radial-gradient(circle at 50% 45%, transparent 52%, rgba(0, 0, 0, 0.78) 100%),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, transparent 18%, transparent 82%, rgba(0, 0, 0, 0.85) 100%);
         }
 
         .hero-hud-bar {
             position: relative;
             z-index: 6;
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            padding: 10px 22px;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0));
+            gap: 12px;
+            padding: 12px 26px;
             pointer-events: none;
         }
-
         .hero-hud-bar > * { pointer-events: auto; }
 
-        .hero-switcher {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .mode-chip {
-            background: rgba(8, 16, 28, 0.75);
-            color: #d7e8f7;
-            border: 1px solid rgba(0, 255, 247, 0.25);
+        .hud-brand-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
             border-radius: 999px;
-            padding: 6px 13px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.74rem;
-            font-weight: 700;
-            cursor: pointer;
+            background: rgba(5, 12, 22, 0.72);
+            border: 1px solid rgba(0, 255, 247, 0.28);
             backdrop-filter: blur(8px);
-            transition: all 0.2s ease;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            color: #00fff7;
         }
-        .mode-chip:hover { border-color: #00fff7; color: #00fff7; }
-        .mode-chip.active { background: #ffd500; color: #000000; border-color: #ffd500; }
 
-        .hero-scores {
+        .hud-telemetry {
             display: flex;
             align-items: center;
-            gap: 14px;
-            font-family: 'Press Start 2P', monospace;
-            font-size: 0.62rem;
-            color: #e6f7ff;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+            gap: 16px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(5, 12, 22, 0.72);
+            border: 1px solid rgba(255, 213, 0, 0.28);
+            backdrop-filter: blur(8px);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            color: #d6e7f7;
         }
-        .hero-scores strong { color: #ffd500; font-weight: 400; }
+        .hud-telemetry strong { color: #ffd500; font-weight: 800; }
 
         .hero-overlay {
             position: absolute;
@@ -303,72 +289,98 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            padding: 20px;
+            gap: 14px;
+            padding: 24px;
             text-align: center;
-            background: radial-gradient(circle at 50% 50%, rgba(2, 8, 18, 0.72), rgba(0, 0, 0, 0.35));
+            background: radial-gradient(circle at 50% 48%, rgba(2, 7, 16, 0.74), rgba(0, 0, 0, 0.25));
         }
         .hero-overlay.hidden { display: none; }
 
-        .hero-overlay h1 {
-            font-family: 'Press Start 2P', monospace;
-            font-size: clamp(1.1rem, 3vw, 2rem);
-            color: #00fff7;
-            text-shadow: 0 0 22px rgba(0, 255, 247, 0.45);
-            line-height: 1.45;
+        .hero-kicker {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #ffd500;
         }
+
+        .hero-overlay h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.45rem, 3.6vw, 2.7rem);
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: #ffffff;
+            text-shadow: 0 0 26px rgba(0, 255, 247, 0.35);
+            line-height: 1.2;
+        }
+        .hero-overlay h1 span { color: #00fff7; }
+
         .hero-overlay p {
             max-width: 540px;
-            font-size: clamp(0.9rem, 1.4vw, 1.05rem);
-            color: #dcebf7;
-            text-shadow: 0 2px 10px #000;
+            font-size: clamp(0.92rem, 1.35vw, 1.05rem);
+            color: #cfe2f5;
+            line-height: 1.6;
         }
 
         .hero-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            justify-content: center;
+            gap: 12px;
             margin-top: 6px;
         }
 
         .hero-btn {
-            background: #00fff7;
+            background: linear-gradient(135deg, #00fff7, #00c4bd);
             color: #000000;
             border: none;
             border-radius: 999px;
-            padding: 11px 24px;
+            padding: 12px 26px;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 800;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
             cursor: pointer;
-            box-shadow: 0 0 18px rgba(0, 255, 247, 0.35);
+            box-shadow: 0 0 22px rgba(0, 255, 247, 0.38);
+            transition: transform 0.16s ease, box-shadow 0.2s ease;
         }
-        .hero-btn--ghost {
-            background: rgba(10, 18, 30, 0.78);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.28);
+        .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(0, 255, 247, 0.6); }
+
+        .hero-btn--gold {
+            background: rgba(10, 18, 30, 0.82);
+            color: #ffd500;
+            border: 1px solid rgba(255, 213, 0, 0.55);
             box-shadow: none;
         }
+        .hero-btn--gold.active {
+            background: #ffd500;
+            color: #000000;
+        }
 
-        .touch-gesture-hint {
+        .hero-bottom-bar {
             position: absolute;
             left: 50%;
             bottom: 18px;
             transform: translateX(-50%);
             z-index: 6;
-            pointer-events: none;
-            padding: 6px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: calc(100% - 24px);
+        }
+
+        .flight-hint {
+            padding: 7px 15px;
             border-radius: 999px;
-            background: rgba(8, 16, 28, 0.72);
+            background: rgba(5, 12, 22, 0.74);
             border: 1px solid rgba(0, 255, 247, 0.24);
-            color: #cbe3f7;
+            color: #c9e1f7;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             font-weight: 600;
-            letter-spacing: 0.03em;
-            white-space: nowrap;
-            backdrop-filter: blur(6px);
+            backdrop-filter: blur(8px);
+            text-align: center;
         }
 
         /* =========================================
@@ -525,10 +537,10 @@
         }
 
         @media (max-width: 768px) {
-            .digital-hero { min-height: 620px; }
-            .hero-hud-bar { padding: 8px 12px; }
-            .hero-scores { font-size: 0.52rem; gap: 10px; }
-            .touch-gesture-hint { font-size: 0.68rem; max-width: calc(100% - 24px); white-space: normal; text-align: center; }
+            .digital-hero { min-height: 600px; }
+            .hero-hud-bar { padding: 10px 12px; }
+            .hud-brand-tag, .hud-telemetry { font-size: 0.62rem; padding: 5px 11px; gap: 10px; }
+            .flight-hint { font-size: 0.68rem; }
             .digital-tools-section { padding: 64px 16px; }
             .digital-placeholder-section { padding: 50px 20px; }
 
@@ -631,36 +643,38 @@
         </div>
     </nav>
 
-    <!-- PORTADA FULL-BLEED ARCADE (FUTURE PUNK + TOUCH) -->
+    <!-- PORTADA 3D FUTURE PUNK -->
     <header class="digital-hero" id="inicio">
-        <canvas id="arcadeCanvas"></canvas>
-        <div class="hero-scanlines" aria-hidden="true"></div>
+        <canvas id="skyline3DCanvas"></canvas>
+        <div class="hero-vignette" aria-hidden="true"></div>
 
         <div class="hero-hud-bar">
-            <div class="hero-switcher" role="tablist" aria-label="Seleccionar modo">
-                <button type="button" class="mode-chip active" data-game="skyline">Ciudad Futura</button>
-                <button type="button" class="mode-chip" data-game="snake">Vibórica</button>
-                <button type="button" class="mode-chip" data-game="tetris">Tetris</button>
-                <button type="button" class="mode-chip" data-game="pong">Pin Pon</button>
-                <button type="button" class="mode-chip" data-game="breakout">Ladrillos</button>
+            <div class="hud-brand-tag">
+                <span class="badge-dot"></span>
+                ACNES // AERO-GRID 3D
             </div>
-            <div class="hero-scores">
-                <span><strong id="hudGame">CIUDAD FUTURA</strong></span>
-                <span>PTS <strong id="hudScore">0</strong></span>
-                <span>MAX <strong id="hudBest">0</strong></span>
+            <div class="hud-telemetry">
+                <span>DIST <strong id="hudScore">0000</strong></span>
+                <span>RÉCORD <strong id="hudBest">0000</strong></span>
+                <span>VEL <strong id="hudMach">1.0M</strong></span>
             </div>
         </div>
 
         <div class="hero-overlay" id="heroOverlay">
-            <h1 id="overlayTitle">CIUDAD FUTURA</h1>
-            <p id="overlayDesc">Pilota en una ciudad future punk minimalista esquivando torres. Arrastra o usa flechas.</p>
+            <span class="hero-kicker">Experiencia Interactiva ACNES Digital</span>
+            <h1 id="overlayTitle">CIUDAD <span>FUTURA</span> 3D</h1>
+            <p id="overlayDesc">Cruza el corredor de rascacielos dorado y cyan. Pilota con touch, inclinación del teléfono o flechas del teclado.</p>
             <div class="hero-actions">
-                <button type="button" class="hero-btn" id="btnStart">Despegar</button>
-                <button type="button" class="hero-btn hero-btn--ghost" id="btnPause">Pausa</button>
+                <button type="button" class="hero-btn" id="btnStart">Iniciar vuelo</button>
+                <button type="button" class="hero-btn hero-btn--gold" id="btnGyro">
+                    <i class="fas fa-mobile-screen-button"></i> Giroscopio: OFF
+                </button>
             </div>
         </div>
 
-        <div class="touch-gesture-hint" id="touchHint">Arrastra horizontalmente para pilotar</div>
+        <div class="hero-bottom-bar">
+            <div class="flight-hint" id="flightHint">Arrastra sobre la pantalla, inclina tu teléfono o usa flechas / WASD</div>
+        </div>
     </header>
 
     <!-- SECCIÓN HERRAMIENTAS (ANTES DE SERVICIOS) -->
@@ -796,691 +810,646 @@
             const nav = document.querySelector('.navbar');
             if (!hero || !nav) return;
             const h = nav.getBoundingClientRect().height || 74;
-            hero.style.setProperty('--hero-top', Math.ceil(h + 8) + 'px');
+            hero.style.setProperty('--hero-top', Math.ceil(h) + 'px');
         }
 
         (function() {
             const hero = document.getElementById('inicio');
-            const canvas = document.getElementById('arcadeCanvas');
+            const canvas = document.getElementById('skyline3DCanvas');
             const ctx = canvas.getContext('2d');
             const overlay = document.getElementById('heroOverlay');
             const overlayTitle = document.getElementById('overlayTitle');
             const overlayDesc = document.getElementById('overlayDesc');
             const btnStart = document.getElementById('btnStart');
-            const btnPause = document.getElementById('btnPause');
-            const hudGame = document.getElementById('hudGame');
+            const btnGyro = document.getElementById('btnGyro');
             const hudScore = document.getElementById('hudScore');
             const hudBest = document.getElementById('hudBest');
-            const touchHint = document.getElementById('touchHint');
-            const chips = Array.from(document.querySelectorAll('.mode-chip'));
-
-            const META = {
-                skyline:  { label: 'CIUDAD FUTURA', desc: 'Pilota en una ciudad future punk minimalista esquivando torres. Arrastra o usa flechas.', hint: 'Arrastra horizontalmente para pilotar' },
-                snake:    { label: 'VIBÓRICA',      desc: 'Desliza para girar y come los puntos dorados.', hint: 'Desliza para girar · Toque para pausar' },
-                tetris:   { label: 'TETRIS',        desc: 'Desliza izq/der para mover, abajo para bajar y toca para girar.', hint: 'Desliza mover/bajar · Toque girar' },
-                pong:     { label: 'PIN PON',       desc: 'Arrastra arriba o abajo sobre la pantalla para mover tu paleta.', hint: 'Arrastra verticalmente tu paleta' },
-                breakout: { label: 'LADRILLOS',     desc: 'Arrastra izquierda o derecha sobre la pantalla para seguir la bola.', hint: 'Arrastra horizontalmente tu paleta' }
-            };
+            const hudMach = document.getElementById('hudMach');
+            const flightHint = document.getElementById('flightHint');
 
             let W = 1280;
             let H = 720;
-            let currentGame = 'skyline';
             let running = false;
-            let paused = false;
             let score = 0;
             let lastTime = 0;
-            let snakeTimer = 0;
-            let tetrisTimer = 0;
+
+            // Espacio 3D normalizado: corredor de ancho fijo (-10 a +10) y altura (-3.2 a +4.8)
+            // Así tanto en PC ultrawide como en teléfono vertical los huecos siempre son justos y jugables
+            const CORRIDOR_HALF_W = 10;
+            const FLOOR_Y = -3.4;
+            const CEIL_Y = 5.4;
+            const PLAYER_Z = 5.2;
+            const FAR_Z = 140;
+
+            const state = {
+                x: 0,
+                y: -0.6,
+                targetX: 0,
+                targetY: -0.6,
+                roll: 0,
+                pitch: 0,
+                speed: 36,
+                dist: 0,
+                spawnZ: 38,
+                buildings: [],
+                sideTowers: [],
+                sparks: [],
+                stars: [],
+                shake: 0,
+                flash: 0
+            };
 
             const keys = {};
+            const pointer = { active: false, id: null, lastX: 0, lastY: 0 };
+            const gyro = { enabled: false, baseGamma: null, baseBeta: null, x: 0, y: 0 };
 
-            const touchState = {
-                active: false,
-                pointerId: null,
-                startX: 0,
-                startY: 0,
-                lastX: 0,
-                lastY: 0,
-                moved: 0,
-                stepAccumulatorX: 0,
-                fastDrop: false
-            };
+            function getBest() { return Number(localStorage.getItem('acnes_aerogrid3d_best') || 0); }
+            function setBest(v) { if (v > getBest()) localStorage.setItem('acnes_aerogrid3d_best', String(v)); }
+            function pad4(n) { return String(Math.floor(n)).padStart(4, '0'); }
 
-            // Ciudad Futura (Future Punk Minimalista)
-            let sky = {
-                planeX: 640, planeY: 460, targetX: 640,
-                speed: 5.5, spawnTimer: 0, buildings: [], trail: [], stars: [], sparks: [], shake: 0
-            };
-
-            // Vibórica
-            const cell = 24;
-            let cols = 40;
-            let rows = 24;
-            let snake = [];
-            let snakeDir = { x: 1, y: 0 };
-            let nextSnakeDir = { x: 1, y: 0 };
-            let food = { x: 12, y: 10 };
-
-            // Tetris
-            const tCols = 10;
-            const tRows = 18;
-            const SHAPES = [
-                [[1,1,1,1]], [[1,1],[1,1]], [[0,1,0],[1,1,1]],
-                [[1,0,0],[1,1,1]], [[0,0,1],[1,1,1]], [[1,1,0],[0,1,1]], [[0,1,1],[1,1,0]]
-            ];
-            let board = [];
-            let piece = null;
-
-            // Pin Pon & Ladrillos
-            let pong = { py: 260, ay: 260, ph: 110, bx: 600, by: 300, vx: 7.2, vy: 4.5, aiScore: 0 };
-            let brk = { px: 540, pw: 150, bx: 600, by: 500, vx: 6.4, vy: -6.4, bricks: [] };
+            function syncHud() {
+                hudScore.textContent = pad4(score);
+                hudBest.textContent = pad4(Math.max(score, getBest()));
+                hudMach.textContent = (state.speed / 36).toFixed(1) + 'M';
+            }
 
             function resizeCanvas() {
                 const rect = hero.getBoundingClientRect();
-                const navH = (document.querySelector('.navbar')?.getBoundingClientRect().height || 74) + 8;
+                const navH = document.querySelector('.navbar')?.getBoundingClientRect().height || 74;
                 W = Math.max(320, Math.floor(rect.width));
-                H = Math.max(320, Math.floor(rect.height - navH));
+                H = Math.max(360, Math.floor(rect.height - navH));
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
                 canvas.width = Math.floor(W * dpr);
                 canvas.height = Math.floor(H * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-                cols = Math.max(12, Math.floor(W / cell));
-                rows = Math.max(10, Math.floor(H / cell));
-                sky.planeY = Math.min(H - 110, Math.max(220, H * 0.72));
-                sky.planeX = Math.max(36, Math.min(W - 36, sky.planeX));
-                sky.targetX = Math.max(36, Math.min(W - 36, sky.targetX));
-                if (currentGame === 'breakout' && brk.bricks.length) buildBricks();
             }
 
-            function getBest(game) { return Number(localStorage.getItem('acnes_arcade_best_' + game) || 0); }
-            function setBest(game, val) {
-                if (val > getBest(game)) localStorage.setItem('acnes_arcade_best_' + game, String(val));
+            // Proyección perspectiva 3D -> 2D con cámara que acompaña suavemente a la nave
+            function project(wx, wy, wz) {
+                const camX = state.x * 0.42;
+                const camY = state.y * 0.35 + 0.5;
+                const relX = wx - camX;
+                const relY = wy - camY;
+                const z = Math.max(0.8, wz);
+
+                const fov = Math.min(W * 0.92, H * 1.18);
+                const horizonY = H * 0.43;
+                const scale = fov / z;
+
+                return {
+                    sx: W * 0.5 + relX * scale,
+                    sy: horizonY - relY * scale,
+                    scale
+                };
             }
 
-            function syncHud() {
-                hudGame.textContent = META[currentGame].label;
-                hudScore.textContent = String(score);
-                hudBest.textContent = String(Math.max(score, getBest(currentGame)));
-                touchHint.textContent = META[currentGame].hint;
-                btnStart.textContent = currentGame === 'skyline' ? 'Despegar' : 'Jugar ahora';
-            }
-
-            function initSkyline() {
-                sky.planeX = W * 0.5;
-                sky.targetX = W * 0.5;
-                sky.planeY = Math.min(H - 110, Math.max(220, H * 0.72));
-                sky.speed = W < 600 ? 4.4 : 6.0;
-                sky.spawnTimer = 0;
-                sky.buildings = [];
-                sky.trail = [];
-                sky.sparks = [];
-                sky.shake = 0;
-                sky.stars = Array.from({ length: 42 }, () => ({
-                    x: Math.random() * W,
-                    y: Math.random() * (H * 0.65),
-                    r: Math.random() * 1.6 + 0.5,
-                    a: Math.random() * 0.65 + 0.2
-                }));
-            }
-
-            function spawnBuildingRow() {
-                const gapW = Math.max(125, Math.min(220, W * 0.22));
-                const gapX = 60 + Math.random() * Math.max(40, W - gapW - 120);
-                const bH = 66 + Math.random() * 54;
-                const accent = Math.random() > 0.72 ? '#ff2a85' : (Math.random() > 0.35 ? '#00fff7' : '#ffd500');
-
-                sky.buildings.push({ x: 0, y: -bH, w: gapX, h: bH, accent, scored: false, nearMissDone: false });
-                sky.buildings.push({ x: gapX + gapW, y: -bH, w: Math.max(0, W - (gapX + gapW)), h: bH, accent, scored: false, nearMissDone: false });
-            }
-
-            function spawnFood() {
-                food = { x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows) };
-            }
-
-            function newPiece() {
-                const shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
-                const colors = ['#00fff7', '#ffd500', '#00e676', '#ff6b6b', '#4dabf7', '#da77f2', '#ffa94d'];
-                piece = { x: Math.floor(tCols / 2) - 1, y: 0, shape, color: colors[Math.floor(Math.random() * colors.length)] };
-            }
-
-            function buildBricks() {
-                const colors = ['#00fff7', '#ffd500', '#00e676', '#ff6b6b', '#4dabf7'];
-                const nCols = W < 600 ? 6 : 10;
-                const gap = 10;
-                const bw = Math.floor((W - 80 - gap * (nCols - 1)) / nCols);
-                brk.bricks = [];
-                for (let r = 0; r < 4; r++) {
-                    for (let c = 0; c < nCols; c++) {
-                        brk.bricks.push({ x: 40 + c * (bw + gap), y: 68 + r * 28, w: bw, h: 18, color: colors[r], alive: true });
-                    }
+            function seedSideTowers() {
+                state.sideTowers = [];
+                for (let z = 8; z <= FAR_Z; z += 11) {
+                    [-1, 1].forEach(side => {
+                        state.sideTowers.push({
+                            side,
+                            z,
+                            w: 4.5 + Math.random() * 4,
+                            h: 9 + Math.random() * 14,
+                            depth: 6.5,
+                            gold: Math.random() > 0.48
+                        });
+                    });
                 }
             }
 
-            function resetGame(game) {
-                currentGame = game;
+            function spawnObstacleWave(zPos) {
+                // Tipos de formación: puente bajo, arco alto, monolito central o doble torre con pasillo amplio
+                const pattern = Math.floor(Math.random() * 4);
+                const gold = Math.random() > 0.45;
+                const accent = gold ? '#ffd500' : '#00fff7';
+                const depth = 3.2;
+
+                if (pattern === 0) {
+                    // Monolito vertical desplazado: deja mucho espacio alrededor
+                    const w = 3.6 + Math.random() * 1.6;
+                    const cx = (Math.random() - 0.5) * 11;
+                    state.buildings.push({
+                        x1: cx - w * 0.5, x2: cx + w * 0.5,
+                        y1: FLOOR_Y, y2: CEIL_Y,
+                        z: zPos, depth, accent, scored: false, nearMiss: false
+                    });
+                } else if (pattern === 1) {
+                    // Dos torres laterales dejando pasillo central amplio (ancho ~7.5 unidades)
+                    const gapCenter = (Math.random() - 0.5) * 7.5;
+                    const gapHalf = 3.8;
+                    state.buildings.push({
+                        x1: -CORRIDOR_HALF_W, x2: gapCenter - gapHalf,
+                        y1: FLOOR_Y, y2: CEIL_Y,
+                        z: zPos, depth, accent: '#00fff7', scored: false, nearMiss: false
+                    });
+                    state.buildings.push({
+                        x1: gapCenter + gapHalf, x2: CORRIDOR_HALF_W,
+                        y1: FLOOR_Y, y2: CEIL_Y,
+                        z: zPos, depth, accent: '#ffd500', scored: false, nearMiss: false
+                    });
+                } else if (pattern === 2) {
+                    // Torre baja + pasarela aérea para pasar por en medio
+                    const midY = (Math.random() - 0.4) * 1.6;
+                    const halfGapY = 2.05;
+                    state.buildings.push({
+                        x1: -CORRIDOR_HALF_W, x2: CORRIDOR_HALF_W,
+                        y1: FLOOR_Y, y2: midY - halfGapY,
+                        z: zPos, depth, accent: '#ffd500', scored: false, nearMiss: false
+                    });
+                    state.buildings.push({
+                        x1: -CORRIDOR_HALF_W, x2: CORRIDOR_HALF_W,
+                        y1: midY + halfGapY, y2: CEIL_Y,
+                        z: zPos, depth, accent: '#00fff7', scored: false, nearMiss: false
+                    });
+                } else {
+                    // Torre esquina diagonal + bloque opuesto
+                    const leftSide = Math.random() > 0.5;
+                    state.buildings.push({
+                        x1: leftSide ? -CORRIDOR_HALF_W : 1.5,
+                        x2: leftSide ? -1.5 : CORRIDOR_HALF_W,
+                        y1: FLOOR_Y, y2: 2.2,
+                        z: zPos, depth, accent, scored: false, nearMiss: false
+                    });
+                }
+            }
+
+            function resetFlight() {
                 score = 0;
-                paused = false;
-                touchState.fastDrop = false;
-
-                if (game === 'skyline') {
-                    initSkyline();
-                } else if (game === 'snake') {
-                    const sy = Math.floor(rows / 2);
-                    const sx = Math.max(4, Math.floor(cols / 3));
-                    snake = [{ x: sx, y: sy }, { x: sx - 1, y: sy }, { x: sx - 2, y: sy }];
-                    snakeDir = { x: 1, y: 0 };
-                    nextSnakeDir = { x: 1, y: 0 };
-                    spawnFood();
-                } else if (game === 'tetris') {
-                    board = Array.from({ length: tRows }, () => Array(tCols).fill(0));
-                    newPiece();
-                } else if (game === 'pong') {
-                    pong = {
-                        py: H / 2 - 55, ay: H / 2 - 55, ph: Math.max(76, H * 0.18),
-                        bx: W / 2, by: H / 2, vx: W < 600 ? 4.8 : 7.2, vy: 4.2, aiScore: 0
-                    };
-                } else if (game === 'breakout') {
-                    brk = {
-                        px: W / 2 - 70, pw: Math.min(160, Math.max(96, W * 0.16)),
-                        bx: W / 2, by: H - 105, vx: W < 600 ? 4.5 : 6.4, vy: W < 600 ? -4.5 : -6.4, bricks: []
-                    };
-                    buildBricks();
-                }
+                state.x = 0;
+                state.y = -0.5;
+                state.targetX = 0;
+                state.targetY = -0.5;
+                state.roll = 0;
+                state.pitch = 0;
+                state.speed = 36;
+                state.dist = 0;
+                state.buildings = [];
+                state.sparks = [];
+                state.shake = 0;
+                state.flash = 0;
+                state.stars = Array.from({ length: 55 }, () => ({
+                    x: (Math.random() - 0.5) * 95,
+                    y: 1 + Math.random() * 26,
+                    z: 20 + Math.random() * 120,
+                    gold: Math.random() > 0.72
+                }));
+                seedSideTowers();
+                for (let z = 44; z <= FAR_Z; z += 26) spawnObstacleWave(z);
                 syncHud();
             }
 
-            function showOverlay(title, desc) {
-                overlayTitle.textContent = title;
-                overlayDesc.textContent = desc;
+            function startFlight() {
+                resetFlight();
+                running = true;
+                overlay.classList.add('hidden');
+            }
+
+            function crashFlight() {
+                running = false;
+                state.shake = 14;
+                state.flash = 0.65;
+                setBest(score);
+                syncHud();
+                overlayTitle.innerHTML = 'IMPACTO <span>EN TORRE</span>';
+                overlayDesc.textContent = 'Distancia recorrida: ' + pad4(score) + ' · Récord: ' + pad4(getBest());
+                btnStart.textContent = 'Volver a volar';
                 overlay.classList.remove('hidden');
             }
 
-            function startGame() {
-                if (!running) {
-                    resetGame(currentGame);
-                    running = true;
-                    paused = false;
-                    overlay.classList.add('hidden');
-                } else if (paused) {
-                    paused = false;
-                    overlay.classList.add('hidden');
-                }
-            }
-
-            function togglePause() {
-                if (!running) return;
-                paused = !paused;
-                if (paused) showOverlay('PAUSA', 'Toca Continuar o Espacio para reanudar.');
-                else overlay.classList.add('hidden');
-            }
-
-            function gameOver(msg) {
-                running = false;
-                touchState.fastDrop = false;
-                setBest(currentGame, score);
-                syncHud();
-                showOverlay('FIN DEL JUEGO', msg + ' · Puntaje: ' + score);
-            }
-
-            function rotateMatrix(m) { return m[0].map((_, i) => m.map(row => row[i]).reverse()); }
-
-            function collidesTetris(nx, ny, shape) {
-                for (let r = 0; r < shape.length; r++) {
-                    for (let c = 0; c < shape[r].length; c++) {
-                        if (!shape[r][c]) continue;
-                        const x = nx + c, y = ny + r;
-                        if (x < 0 || x >= tCols || y >= tRows) return true;
-                        if (y >= 0 && board[y][x]) return true;
-                    }
-                }
-                return false;
-            }
-
-            function mergeTetris() {
-                piece.shape.forEach((row, r) => row.forEach((v, c) => {
-                    if (v && piece.y + r >= 0) board[piece.y + r][piece.x + c] = piece.color;
-                }));
-                let lines = 0;
-                for (let r = tRows - 1; r >= 0; r--) {
-                    if (board[r].every(Boolean)) {
-                        board.splice(r, 1); board.unshift(Array(tCols).fill(0)); lines++; r++;
-                    }
-                }
-                if (lines) { score += lines * 100; setBest('tetris', score); syncHud(); }
-                newPiece();
-                if (collidesTetris(piece.x, piece.y, piece.shape)) gameOver('Tablero lleno en Tetris');
-            }
-
-            function triggerDir(dir) {
-                if (currentGame === 'snake') {
-                    if (dir === 'left' && snakeDir.x !== 1) nextSnakeDir = { x: -1, y: 0 };
-                    if (dir === 'right' && snakeDir.x !== -1) nextSnakeDir = { x: 1, y: 0 };
-                    if (dir === 'up' && snakeDir.y !== 1) nextSnakeDir = { x: 0, y: -1 };
-                    if (dir === 'down' && snakeDir.y !== -1) nextSnakeDir = { x: 0, y: 1 };
-                } else if (currentGame === 'tetris' && running && !paused) {
-                    if (dir === 'left' && !collidesTetris(piece.x - 1, piece.y, piece.shape)) piece.x--;
-                    if (dir === 'right' && !collidesTetris(piece.x + 1, piece.y, piece.shape)) piece.x++;
-                    if (dir === 'down' && !collidesTetris(piece.x, piece.y + 1, piece.shape)) piece.y++;
-                    if (dir === 'up') rotatePiece();
-                }
-            }
-
-            function rotatePiece() {
-                if (currentGame !== 'tetris' || !running || paused) return;
-                const rot = rotateMatrix(piece.shape);
-                if (!collidesTetris(piece.x, piece.y, rot)) piece.shape = rot;
-            }
-
-            function updateSkyline(dt) {
-                const factor = dt / 16.67;
-                sky.speed = Math.min(11.5, sky.speed + 0.0018 * factor);
-
-                const steer = W < 600 ? 9.5 : 12.5;
-                if (keys['ArrowLeft'] || keys['KeyA']) sky.targetX -= steer * factor;
-                if (keys['ArrowRight'] || keys['KeyD']) sky.targetX += steer * factor;
-                sky.targetX = Math.max(36, Math.min(W - 36, sky.targetX));
-
-                sky.planeX += (sky.targetX - sky.planeX) * Math.min(1, 0.22 * factor);
-
-                sky.trail.push({ x: sky.planeX, y: sky.planeY + 22, life: 1 });
-                sky.trail.forEach(p => { p.y += sky.speed * 0.45 * factor; p.life -= 0.055 * factor; });
-                sky.trail = sky.trail.filter(p => p.life > 0);
-
-                sky.sparks.forEach(sp => { sp.x += sp.vx * factor; sp.y += sp.vy * factor; sp.life -= 0.04 * factor; });
-                sky.sparks = sky.sparks.filter(sp => sp.life > 0);
-
-                sky.spawnTimer += sky.speed * factor;
-                const spacing = Math.max(175, Math.min(250, H * 0.34));
-                if (sky.spawnTimer >= spacing) {
-                    sky.spawnTimer = 0;
-                    spawnBuildingRow();
-                }
-
-                const px = sky.planeX;
-                const py = sky.planeY;
-                const hitR = 16;
-
-                for (const b of sky.buildings) {
-                    b.y += sky.speed * factor;
-                    if (b.w <= 12) continue;
-
-                    const closestX = Math.max(b.x, Math.min(px, b.x + b.w));
-                    const closestY = Math.max(b.y, Math.min(py, b.y + b.h));
-                    const dist = Math.hypot(px - closestX, py - closestY);
-
-                    if (dist < hitR) {
-                        sky.shake = 11;
-                        gameOver('Impactaste contra una torre');
-                        return;
-                    }
-
-                    if (!b.nearMissDone && dist < hitR + 18 && b.y + b.h > py - 10) {
-                        b.nearMissDone = true;
-                        score += 5;
-                        setBest('skyline', score);
-                        syncHud();
-                        for (let i = 0; i < 6; i++) {
-                            sky.sparks.push({
-                                x: closestX, y: py,
-                                vx: (Math.random() - 0.5) * 4, vy: (Math.random() - 0.5) * 4,
-                                life: 1, color: '#ffd500'
-                            });
-                        }
-                    }
-
-                    if (!b.scored && b.y > py + 24) {
-                        b.scored = true;
-                        if (b.x === 0) {
-                            score += 10;
-                            setBest('skyline', score);
-                            syncHud();
-                        }
-                    }
-                }
-
-                sky.buildings = sky.buildings.filter(b => b.y < H + 80);
-            }
-
-            function drawSkyline() {
-                ctx.save();
-                if (sky.shake > 0) {
-                    ctx.translate((Math.random() - 0.5) * sky.shake, (Math.random() - 0.5) * sky.shake);
-                    sky.shake *= 0.82;
-                }
-
-                const grad = ctx.createLinearGradient(0, 0, 0, H);
-                grad.addColorStop(0, '#03060d');
-                grad.addColorStop(0.55, '#091426');
-                grad.addColorStop(1, '#040812');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, W, H);
-
-                for (const s of sky.stars) {
-                    ctx.fillStyle = `rgba(180, 245, 255, ${s.a})`;
-                    ctx.beginPath();
-                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                const sunR = Math.min(W, H) * 0.14;
-                ctx.save();
-                ctx.beginPath();
-                ctx.arc(W * 0.5, H * 0.34, sunR, 0, Math.PI * 2);
-                ctx.clip();
-                const sunGrad = ctx.createLinearGradient(0, H * 0.34 - sunR, 0, H * 0.34 + sunR);
-                sunGrad.addColorStop(0, 'rgba(255, 213, 0, 0.24)');
-                sunGrad.addColorStop(1, 'rgba(255, 42, 133, 0.22)');
-                ctx.fillStyle = sunGrad;
-                ctx.fillRect(W * 0.5 - sunR, H * 0.34 - sunR, sunR * 2, sunR * 2);
-                ctx.fillStyle = '#07101e';
-                for (let y = H * 0.34 - sunR * 0.1; y < H * 0.34 + sunR; y += 11) {
-                    ctx.fillRect(W * 0.5 - sunR, y, sunR * 2, 4);
-                }
-                ctx.restore();
-
-                for (const b of sky.buildings) {
-                    if (b.w <= 12) continue;
-                    ctx.fillStyle = 'rgba(7, 13, 24, 0.94)';
-                    ctx.fillRect(b.x, b.y, b.w, b.h);
-
-                    ctx.strokeStyle = b.accent;
-                    ctx.lineWidth = 1.5;
-                    ctx.strokeRect(b.x + 0.75, b.y + 0.75, Math.max(0, b.w - 1.5), Math.max(0, b.h - 1.5));
-
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
-                    for (let wy = b.y + 12; wy < b.y + b.h - 12; wy += 16) {
-                        for (let wx = b.x + 12; wx < b.x + b.w - 14; wx += 26) {
-                            ctx.fillRect(wx, wy, 10, 3);
-                        }
-                    }
-                }
-
-                for (const p of sky.trail) {
-                    ctx.fillStyle = `rgba(0, 255, 247, ${p.life * 0.45})`;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, 3.5 * p.life, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                for (const sp of sky.sparks) {
-                    ctx.fillStyle = `rgba(255, 213, 0, ${sp.life})`;
-                    ctx.fillRect(sp.x - 2, sp.y - 2, 4, 4);
-                }
-
-                const tilt = Math.max(-0.35, Math.min(0.35, (sky.targetX - sky.planeX) * 0.014));
-                ctx.save();
-                ctx.translate(sky.planeX, sky.planeY);
-                ctx.rotate(tilt);
-
-                ctx.beginPath();
-                ctx.moveTo(0, -26);
-                ctx.lineTo(24, 18);
-                ctx.lineTo(0, 10);
-                ctx.lineTo(-24, 18);
-                ctx.closePath();
-                ctx.fillStyle = '#0b192c';
-                ctx.fill();
-                ctx.lineWidth = 2;
-                ctx.strokeStyle = '#00fff7';
-                ctx.stroke();
-
-                ctx.beginPath();
-                ctx.moveTo(0, -10);
-                ctx.lineTo(5, 6);
-                ctx.lineTo(-5, 6);
-                ctx.closePath();
-                ctx.fillStyle = '#ffd500';
-                ctx.fill();
-                ctx.restore();
-
-                ctx.restore();
-            }
-
-            function updateSnake(dt) {
-                snakeTimer += dt;
-                if (snakeTimer < 110) return;
-                snakeTimer = 0;
-                snakeDir = nextSnakeDir;
-                const head = { x: snake[0].x + snakeDir.x, y: snake[0].y + snakeDir.y };
-                if (head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows) return gameOver('Chocaste con el borde');
-                if (snake.some(s => s.x === head.x && s.y === head.y)) return gameOver('Te mordiste la cola');
-                snake.unshift(head);
-                if (head.x === food.x && head.y === food.y) { score += 10; setBest('snake', score); syncHud(); spawnFood(); }
-                else snake.pop();
-            }
-
-            function updateTetris(dt) {
-                tetrisTimer += dt;
-                const delay = (keys['ArrowDown'] || keys['KeyS'] || touchState.fastDrop) ? 90 : 500;
-                if (tetrisTimer < delay) return;
-                tetrisTimer = 0;
-                if (!collidesTetris(piece.x, piece.y + 1, piece.shape)) piece.y++;
-                else mergeTetris();
-            }
-
-            function updatePong() {
-                const speed = W < 600 ? 6.5 : 9;
-                if (keys['ArrowUp'] || keys['KeyW']) pong.py -= speed;
-                if (keys['ArrowDown'] || keys['KeyS']) pong.py += speed;
-                pong.py = Math.max(16, Math.min(H - pong.ph - 16, pong.py));
-
-                const targetAi = pong.by - pong.ph / 2;
-                pong.ay += Math.sign(targetAi - pong.ay) * Math.min(speed * 0.62, Math.abs(targetAi - pong.ay));
-                pong.ay = Math.max(16, Math.min(H - pong.ph - 16, pong.ay));
-
-                pong.bx += pong.vx; pong.by += pong.vy;
-                if (pong.by < 14 || pong.by > H - 14) pong.vy *= -1;
-                if (pong.bx < 48 && pong.by > pong.py && pong.by < pong.py + pong.ph) {
-                    pong.vx = Math.abs(pong.vx) * 1.03;
-                    pong.vy += (pong.by - (pong.py + pong.ph / 2)) * 0.07;
-                }
-                if (pong.bx > W - 48 && pong.by > pong.ay && pong.by < pong.ay + pong.ph) {
-                    pong.vx = -Math.abs(pong.vx) * 1.03;
-                }
-                if (pong.bx < 0) {
-                    pong.aiScore++;
-                    if (pong.aiScore >= 7) return gameOver('La CPU ganó el set');
-                    pong.bx = W / 2; pong.by = H / 2; pong.vx = Math.abs(pong.vx);
-                }
-                if (pong.bx > W) {
-                    score++; setBest('pong', score); syncHud();
-                    if (score >= 7) return gameOver('¡Ganaste el partido!');
-                    pong.bx = W / 2; pong.by = H / 2; pong.vx = -Math.abs(pong.vx);
-                }
-            }
-
-            function updateBreakout() {
-                const speed = W < 600 ? 7.5 : 10.5;
-                if (keys['ArrowLeft'] || keys['KeyA']) brk.px -= speed;
-                if (keys['ArrowRight'] || keys['KeyD']) brk.px += speed;
-                brk.px = Math.max(16, Math.min(W - brk.pw - 16, brk.px));
-
-                brk.bx += brk.vx; brk.by += brk.vy;
-                if (brk.bx < 14 || brk.bx > W - 14) brk.vx *= -1;
-                if (brk.by < 56) brk.vy *= -1;
-
-                if (brk.by > H - 56 && brk.bx > brk.px && brk.bx < brk.px + brk.pw) {
-                    brk.vy = -Math.abs(brk.vy);
-                    brk.vx += (brk.bx - (brk.px + brk.pw / 2)) * 0.06;
-                }
-
-                let left = 0;
-                for (const b of brk.bricks) {
-                    if (!b.alive) continue;
-                    left++;
-                    if (brk.bx > b.x && brk.bx < b.x + b.w && brk.by > b.y && brk.by < b.y + b.h) {
-                        b.alive = false; brk.vy *= -1; score += 15; setBest('breakout', score); syncHud();
-                    }
-                }
-                if (left === 0) return gameOver('¡Rompiste todos los ladrillos!');
-                if (brk.by > H + 14) gameOver('Se cayó la bola');
-            }
-
-            function draw() {
-                if (currentGame === 'skyline') {
-                    drawSkyline();
+            // Activar giroscopio en dispositivos móviles (con permiso iOS 13+ si aplica)
+            async function enableGyro() {
+                if (gyro.enabled) {
+                    gyro.enabled = false;
+                    gyro.baseGamma = null;
+                    gyro.baseBeta = null;
+                    btnGyro.classList.remove('active');
+                    btnGyro.innerHTML = '<i class="fas fa-mobile-screen-button"></i> Giroscopio: OFF';
                     return;
                 }
-
-                ctx.clearRect(0, 0, W, H);
-                ctx.strokeStyle = 'rgba(0,255,247,0.04)';
-                ctx.lineWidth = 1;
-                for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-                for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-
-                if (currentGame === 'snake') {
-                    ctx.fillStyle = '#ffd500';
-                    ctx.fillRect(food.x * cell + 3, food.y * cell + 3, cell - 6, cell - 6);
-                    snake.forEach((s, i) => {
-                        ctx.fillStyle = i === 0 ? '#00fff7' : '#00a8a0';
-                        ctx.fillRect(s.x * cell + 2, s.y * cell + 2, cell - 4, cell - 4);
-                    });
-                } else if (currentGame === 'tetris') {
-                    const tCell = Math.max(18, Math.min(34, Math.floor((H - 110) / tRows)));
-                    const ox = (W - tCols * tCell) / 2;
-                    const oy = Math.max(54, (H - tRows * tCell) / 2);
-                    ctx.strokeStyle = 'rgba(0,255,247,0.3)';
-                    ctx.strokeRect(ox, oy, tCols * tCell, tRows * tCell);
-                    for (let r = 0; r < tRows; r++) for (let c = 0; c < tCols; c++) {
-                        if (board[r][c]) { ctx.fillStyle = board[r][c]; ctx.fillRect(ox + c * tCell + 1, oy + r * tCell + 1, tCell - 2, tCell - 2); }
+                try {
+                    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+                        const res = await DeviceOrientationEvent.requestPermission();
+                        if (res !== 'granted') return;
                     }
-                    if (piece) piece.shape.forEach((row, r) => row.forEach((v, c) => {
-                        if (v) { ctx.fillStyle = piece.color; ctx.fillRect(ox + (piece.x + c) * tCell + 1, oy + (piece.y + r) * tCell + 1, tCell - 2, tCell - 2); }
-                    }));
-                } else if (currentGame === 'pong') {
-                    ctx.setLineDash([10, 10]);
-                    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-                    ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke();
-                    ctx.setLineDash([]);
-                    ctx.fillStyle = '#00fff7'; ctx.fillRect(32, pong.py, 14, pong.ph);
-                    ctx.fillStyle = '#ffd500'; ctx.fillRect(W - 46, pong.ay, 14, pong.ph);
-                    ctx.beginPath(); ctx.arc(pong.bx, pong.by, 10, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
-                    ctx.font = '26px "Press Start 2P", monospace';
-                    ctx.fillStyle = 'rgba(255,255,255,0.35)';
-                    ctx.fillText(String(score), W / 2 - 86, 98);
-                    ctx.fillText(String(pong.aiScore), W / 2 + 58, 98);
-                } else if (currentGame === 'breakout') {
-                    for (const b of brk.bricks) { if (b.alive) { ctx.fillStyle = b.color; ctx.fillRect(b.x, b.y, b.w, b.h); } }
-                    ctx.fillStyle = '#00fff7'; ctx.fillRect(brk.px, H - 46, brk.pw, 14);
-                    ctx.beginPath(); ctx.arc(brk.bx, brk.by, 10, 0, Math.PI * 2); ctx.fillStyle = '#ffd500'; ctx.fill();
+                    gyro.enabled = true;
+                    gyro.baseGamma = null;
+                    gyro.baseBeta = null;
+                    btnGyro.classList.add('active');
+                    btnGyro.innerHTML = '<i class="fas fa-mobile-screen-button"></i> Giroscopio: ON';
+                } catch (_) {
+                    flightHint.textContent = 'Giroscopio no disponible en este navegador · Usa touch o flechas';
                 }
+            }
+
+            window.addEventListener('deviceorientation', (e) => {
+                if (!gyro.enabled || e.gamma == null || e.beta == null) return;
+                if (gyro.baseGamma === null) {
+                    gyro.baseGamma = e.gamma;
+                    gyro.baseBeta = e.beta;
+                }
+                const dg = Math.max(-28, Math.min(28, e.gamma - gyro.baseGamma));
+                const db = Math.max(-22, Math.min(22, e.beta - gyro.baseBeta));
+                gyro.x = (dg / 28) * (CORRIDOR_HALF_W - 1.4);
+                gyro.y = -(db / 22) * 3.1 - 0.3;
+            });
+
+            function update(dt) {
+                const sec = dt / 1000;
+                state.speed = Math.min(68, state.speed + 0.65 * sec);
+                state.dist += state.speed * sec;
+                score = Math.floor(state.dist * 1.4);
+
+                const keyVel = 13.5 * sec;
+                if (keys['ArrowLeft'] || keys['KeyA']) state.targetX -= keyVel;
+                if (keys['ArrowRight'] || keys['KeyD']) state.targetX += keyVel;
+                if (keys['ArrowUp'] || keys['KeyW']) state.targetY += keyVel * 0.85;
+                if (keys['ArrowDown'] || keys['KeyS']) state.targetY -= keyVel * 0.85;
+
+                if (gyro.enabled && !pointer.active) {
+                    state.targetX += (gyro.x - state.targetX) * Math.min(1, 7 * sec);
+                    state.targetY += (gyro.y - state.targetY) * Math.min(1, 7 * sec);
+                }
+
+                state.targetX = Math.max(-CORRIDOR_HALF_W + 1.35, Math.min(CORRIDOR_HALF_W - 1.35, state.targetX));
+                state.targetY = Math.max(FLOOR_Y + 0.85, Math.min(CEIL_Y - 1.1, state.targetY));
+
+                // Inercia aerodinámica suave
+                const prevX = state.x;
+                const prevY = state.y;
+                state.x += (state.targetX - state.x) * Math.min(1, 11 * sec);
+                state.y += (state.targetY - state.y) * Math.min(1, 11 * sec);
+
+                const vx = (state.x - prevX) / Math.max(sec, 0.001);
+                const vy = (state.y - prevY) / Math.max(sec, 0.001);
+                state.roll += (Math.max(-0.58, Math.min(0.58, vx * 0.045)) - state.roll) * Math.min(1, 12 * sec);
+                state.pitch += (Math.max(-0.32, Math.min(0.32, vy * 0.035)) - state.pitch) * Math.min(1, 12 * sec);
+
+                // Mover torres laterales de paralaje
+                for (const t of state.sideTowers) {
+                    t.z -= state.speed * sec;
+                    if (t.z < 2) t.z += FAR_Z;
+                }
+
+                // Mover obstáculos 3D y verificar colisión / near-miss
+                let farthestZ = 0;
+                for (const b of state.buildings) {
+                    b.z -= state.speed * sec;
+                    if (b.z > farthestZ) farthestZ = b.z;
+
+                    const zFront = b.z;
+                    const zBack = b.z + b.depth;
+                    if (PLAYER_Z >= zFront - 0.5 && PLAYER_Z <= zBack + 0.4) {
+                        const padX = 0.82;
+                        const padY = 0.36;
+                        const hitX = state.x + padX > b.x1 && state.x - padX < b.x2;
+                        const hitY = state.y + padY > b.y1 && state.y - padY < b.y2;
+                        if (hitX && hitY) {
+                            crashFlight();
+                            return;
+                        }
+
+                        // Bonus near-miss dorado al rozar un edificio
+                        const nearX = state.x + 1.55 > b.x1 && state.x - 1.55 < b.x2;
+                        const nearY = state.y + 0.95 > b.y1 && state.y - 0.95 < b.y2;
+                        if (!b.nearMiss && nearX && nearY) {
+                            b.nearMiss = true;
+                            state.dist += 18;
+                            state.flash = 0.22;
+                            for (let i = 0; i < 10; i++) {
+                                state.sparks.push({
+                                    x: state.x + (Math.random() - 0.5) * 1.4,
+                                    y: state.y + (Math.random() - 0.5) * 0.6,
+                                    z: PLAYER_Z + 0.5,
+                                    vx: (Math.random() - 0.5) * 6,
+                                    vy: (Math.random() - 0.5) * 5,
+                                    life: 1
+                                });
+                            }
+                        }
+                    }
+                }
+
+                state.buildings = state.buildings.filter(b => b.z + b.depth > 1.2);
+                const gapSpacing = Math.max(23, 28 - (state.speed - 36) * 0.14);
+                if (farthestZ < FAR_Z - gapSpacing) {
+                    spawnObstacleWave(FAR_Z);
+                }
+
+                for (const sp of state.sparks) {
+                    sp.x += sp.vx * sec;
+                    sp.y += sp.vy * sec;
+                    sp.z -= state.speed * 0.4 * sec;
+                    sp.life -= 2.4 * sec;
+                }
+                state.sparks = state.sparks.filter(sp => sp.life > 0);
+
+                syncHud();
+            }
+
+            // Dibuja un prisma 3D wireframe con caras translúcidas minimalistas
+            function drawPrism3D(x1, x2, y1, y2, z1, z2, accent, fillAlpha) {
+                const fbl = project(x1, y1, z1);
+                const fbr = project(x2, y1, z1);
+                const ftr = project(x2, y2, z1);
+                const ftl = project(x1, y2, z1);
+
+                const bbl = project(x1, y1, z2);
+                const bbr = project(x2, y1, z2);
+                const btr = project(x2, y2, z2);
+                const btl = project(x1, y2, z2);
+
+                const fog = Math.max(0.12, Math.min(1, 1 - (z1 - 12) / (FAR_Z - 12)));
+
+                // Cara trasera + profundidad
+                ctx.fillStyle = `rgba(5, 11, 20, ${fillAlpha * fog})`;
+                ctx.beginPath();
+                ctx.moveTo(fbl.sx, fbl.sy); ctx.lineTo(fbr.sx, fbr.sy);
+                ctx.lineTo(ftr.sx, ftr.sy); ctx.lineTo(ftl.sx, ftl.sy);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.strokeStyle = accent === '#ffd500'
+                    ? `rgba(255, 213, 0, ${0.88 * fog})`
+                    : `rgba(0, 255, 247, ${0.88 * fog})`;
+                ctx.lineWidth = Math.max(0.8, 1.65 * fog);
+
+                // Aristas de profundidad
+                ctx.beginPath();
+                ctx.moveTo(fbl.sx, fbl.sy); ctx.lineTo(bbl.sx, bbl.sy);
+                ctx.moveTo(fbr.sx, fbr.sy); ctx.lineTo(bbr.sx, bbr.sy);
+                ctx.moveTo(ftr.sx, ftr.sy); ctx.lineTo(btr.sx, btr.sy);
+                ctx.moveTo(ftl.sx, ftl.sy); ctx.lineTo(btl.sx, btl.sy);
+                // Cara frontal
+                ctx.moveTo(fbl.sx, fbl.sy); ctx.lineTo(fbr.sx, fbr.sy);
+                ctx.lineTo(ftr.sx, ftr.sy); ctx.lineTo(ftl.sx, ftl.sy); ctx.closePath();
+                ctx.stroke();
+
+                // Líneas horizontales de pisos minimalistas en la cara frontal
+                const hPx = Math.abs(fbl.sy - ftl.sy);
+                const wPx = Math.abs(fbr.sx - fbl.sx);
+                if (hPx > 26 && wPx > 18) {
+                    ctx.strokeStyle = accent === '#ffd500'
+                        ? `rgba(255, 213, 0, ${0.22 * fog})`
+                        : `rgba(0, 255, 247, ${0.22 * fog})`;
+                    ctx.lineWidth = 1;
+                    const steps = Math.min(8, Math.floor(hPx / 24));
+                    for (let i = 1; i < steps; i++) {
+                        const t = i / steps;
+                        const ly = fbl.sy + (ftl.sy - fbl.sy) * t;
+                        ctx.beginPath();
+                        ctx.moveTo(fbl.sx + 4, ly);
+                        ctx.lineTo(fbr.sx - 4, ly);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Nave 3D wireframe facetada en dorado y cyan con alabeo y propulsores
+            function drawShip3D() {
+                const roll = state.roll;
+                const pitch = state.pitch;
+                const cosR = Math.cos(roll);
+                const sinR = Math.sin(roll);
+
+                function shipPt(lx, ly, lz) {
+                    // Rotación roll (Z) + pitch (X)
+                    const rx = lx * cosR - ly * sinR;
+                    const ry0 = lx * sinR + ly * cosR;
+                    const ry = ry0 + lz * pitch;
+                    return project(state.x + rx, state.y + ry, PLAYER_Z + lz);
+                }
+
+                const nose = shipPt(0, 0.04, 1.55);
+                const ridgeTop = shipPt(0, 0.34, 0.05);
+                const belly = shipPt(0, -0.22, 0.15);
+                const tailCenter = shipPt(0, 0.08, -0.95);
+                const wingL = shipPt(-1.45, -0.06, -0.78);
+                const wingR = shipPt(1.45, -0.06, -0.78);
+                const wingTipL = shipPt(-1.62, 0.16, -0.92);
+                const wingTipR = shipPt(1.62, 0.16, -0.92);
+                const finL = shipPt(-0.34, 0.44, -0.88);
+                const finR = shipPt(0.34, 0.44, -0.88);
+
+                // Sombra proyectada en el piso 3D para referencia espacial clara
+                const shL = project(state.x - 1.1, FLOOR_Y + 0.02, PLAYER_Z - 0.5);
+                const shR = project(state.x + 1.1, FLOOR_Y + 0.02, PLAYER_Z - 0.5);
+                const shN = project(state.x, FLOOR_Y + 0.02, PLAYER_Z + 1.2);
+                ctx.fillStyle = 'rgba(0, 255, 247, 0.14)';
+                ctx.beginPath();
+                ctx.moveTo(shN.sx, shN.sy); ctx.lineTo(shR.sx, shR.sy); ctx.lineTo(shL.sx, shL.sy);
+                ctx.closePath();
+                ctx.fill();
+
+                // Fuselaje oscuro translúcido
+                ctx.fillStyle = 'rgba(6, 15, 28, 0.92)';
+                ctx.beginPath();
+                ctx.moveTo(nose.sx, nose.sy);
+                ctx.lineTo(wingR.sx, wingR.sy);
+                ctx.lineTo(tailCenter.sx, tailCenter.sy);
+                ctx.lineTo(wingL.sx, wingL.sy);
+                ctx.closePath();
+                ctx.fill();
+
+                // Aristas principales en Cyan (#00fff7)
+                ctx.strokeStyle = '#00fff7';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(nose.sx, nose.sy); ctx.lineTo(wingR.sx, wingR.sy);
+                ctx.lineTo(wingTipR.sx, wingTipR.sy);
+                ctx.moveTo(wingR.sx, wingR.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy);
+                ctx.lineTo(wingL.sx, wingL.sy); ctx.lineTo(wingTipL.sx, wingTipL.sy);
+                ctx.moveTo(wingL.sx, wingL.sy); ctx.lineTo(nose.sx, nose.sy);
+                ctx.moveTo(nose.sx, nose.sy); ctx.lineTo(belly.sx, belly.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy);
+                ctx.stroke();
+
+                // Cabina y estabilizadores en Dorado (#ffd500)
+                ctx.strokeStyle = '#ffd500';
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.moveTo(nose.sx, nose.sy); ctx.lineTo(ridgeTop.sx, ridgeTop.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy);
+                ctx.moveTo(ridgeTop.sx, ridgeTop.sy); ctx.lineTo(finL.sx, finL.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy);
+                ctx.moveTo(ridgeTop.sx, ridgeTop.sy); ctx.lineTo(finR.sx, finR.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy);
+                ctx.stroke();
+
+                // Doble propulsor luminoso trasero
+                const pulse = 0.8 + Math.sin(performance.now() * 0.025) * 0.25;
+                [-0.3, 0.3].forEach(ex => {
+                    const eng = shipPt(ex, 0.02, -0.98);
+                    const r = Math.max(3, 5.5 * pulse);
+                    const g = ctx.createRadialGradient(eng.sx, eng.sy, 0.5, eng.sx, eng.sy, r * 2.4);
+                    g.addColorStop(0, '#ffffff');
+                    g.addColorStop(0.35, '#00fff7');
+                    g.addColorStop(1, 'rgba(0, 255, 247, 0)');
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(eng.sx, eng.sy, r * 2.4, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            }
+
+            function drawScene() {
+                ctx.save();
+                if (state.shake > 0.2) {
+                    ctx.translate((Math.random() - 0.5) * state.shake, (Math.random() - 0.5) * state.shake);
+                    state.shake *= 0.86;
+                }
+
+                // Cielo profundo future punk
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+                skyGrad.addColorStop(0, '#02040a');
+                skyGrad.addColorStop(0.43, '#081426');
+                skyGrad.addColorStop(1, '#02050c');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, W, H);
+
+                // Estrellas lejanas
+                for (const s of state.stars) {
+                    const p = project(s.x, s.y, s.z);
+                    ctx.fillStyle = s.gold ? 'rgba(255, 213, 0, 0.55)' : 'rgba(0, 255, 247, 0.45)';
+                    ctx.fillRect(p.sx, p.sy, 2, 2);
+                }
+
+                // Sol geométrico en el punto de fuga
+                const vp = project(0, 0.6, FAR_Z);
+                const sunR = Math.min(W, H) * 0.13;
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(vp.sx, vp.sy, sunR, 0, Math.PI * 2);
+                ctx.clip();
+                const sunG = ctx.createLinearGradient(0, vp.sy - sunR, 0, vp.sy + sunR);
+                sunG.addColorStop(0, 'rgba(255, 213, 0, 0.34)');
+                sunG.addColorStop(1, 'rgba(0, 255, 247, 0.12)');
+                ctx.fillStyle = sunG;
+                ctx.fillRect(vp.sx - sunR, vp.sy - sunR, sunR * 2, sunR * 2);
+                ctx.fillStyle = '#06101f';
+                for (let y = vp.sy - sunR * 0.15; y < vp.sy + sunR; y += 9) {
+                    ctx.fillRect(vp.sx - sunR, y, sunR * 2, 3.5);
+                }
+                ctx.restore();
+
+                // Retícula del suelo en perspectiva 3D
+                ctx.strokeStyle = 'rgba(0, 255, 247, 0.16)';
+                ctx.lineWidth = 1;
+                for (let gx = -CORRIDOR_HALF_W; gx <= CORRIDOR_HALF_W; gx += 2.5) {
+                    const p1 = project(gx, FLOOR_Y, 2);
+                    const p2 = project(gx, FLOOR_Y, FAR_Z);
+                    ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+                }
+                const zOffset = state.dist % 7;
+                for (let gz = 7 - zOffset; gz < FAR_Z; gz += 7) {
+                    const p1 = project(-CORRIDOR_HALF_W, FLOOR_Y, gz);
+                    const p2 = project(CORRIDOR_HALF_W, FLOOR_Y, gz);
+                    ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+                }
+
+                // Ordenar torres laterales y obstáculos de atrás hacia adelante (painter's algorithm)
+                const renderQueue = [];
+                for (const t of state.sideTowers) {
+                    const x1 = t.side < 0 ? -CORRIDOR_HALF_W - t.w : CORRIDOR_HALF_W;
+                    const x2 = t.side < 0 ? -CORRIDOR_HALF_W : CORRIDOR_HALF_W + t.w;
+                    renderQueue.push({
+                        z: t.z,
+                        draw: () => drawPrism3D(x1, x2, FLOOR_Y, FLOOR_Y + t.h, t.z, t.z + t.depth, t.gold ? '#ffd500' : '#00fff7', 0.45)
+                    });
+                }
+                for (const b of state.buildings) {
+                    renderQueue.push({
+                        z: b.z,
+                        draw: () => drawPrism3D(b.x1, b.x2, b.y1, b.y2, b.z, b.z + b.depth, b.accent, 0.86)
+                    });
+                }
+                renderQueue.sort((a, b) => b.z - a.z);
+                for (const item of renderQueue) item.draw();
+
+                // Chispas doradas de near-miss
+                for (const sp of state.sparks) {
+                    const p = project(sp.x, sp.y, sp.z);
+                    ctx.fillStyle = `rgba(255, 213, 0, ${sp.life})`;
+                    ctx.fillRect(p.sx - 2, p.sy - 2, 4, 4);
+                }
+
+                // Nave 3D del jugador
+                drawShip3D();
+
+                // Destello sutil al rozar o chocar
+                if (state.flash > 0.01) {
+                    ctx.fillStyle = `rgba(255, 213, 0, ${state.flash * 0.28})`;
+                    ctx.fillRect(0, 0, W, H);
+                    state.flash *= 0.85;
+                }
+
+                ctx.restore();
             }
 
             function loop(ts) {
                 const dt = Math.min(50, ts - lastTime || 16);
                 lastTime = ts;
-                if (running && !paused) {
-                    if (currentGame === 'skyline') updateSkyline(dt);
-                    else if (currentGame === 'snake') updateSnake(dt);
-                    else if (currentGame === 'tetris') updateTetris(dt);
-                    else if (currentGame === 'pong') updatePong();
-                    else if (currentGame === 'breakout') updateBreakout();
+                if (running) update(dt);
+                else {
+                    // Vuelo demostrativo suave en fondo mientras está la portada
+                    state.x = Math.sin(ts * 0.0009) * 3.2;
+                    state.y = -0.3 + Math.cos(ts * 0.0012) * 0.7;
+                    state.roll = Math.cos(ts * 0.0009) * 0.24;
+                    for (const t of state.sideTowers) {
+                        t.z -= 16 * (dt / 1000);
+                        if (t.z < 2) t.z += FAR_Z;
+                    }
+                    state.dist += 16 * (dt / 1000);
                 }
-                draw();
+                drawScene();
                 requestAnimationFrame(loop);
             }
 
+            // Control touch y puntero relativo fluido (no tapa la nave con el dedo)
             canvas.addEventListener('pointerdown', (e) => {
-                if (!running || paused) return;
+                if (!running) return;
                 canvas.setPointerCapture(e.pointerId);
-                touchState.active = true;
-                touchState.pointerId = e.pointerId;
-                touchState.startX = touchState.lastX = e.clientX;
-                touchState.startY = touchState.lastY = e.clientY;
-                touchState.moved = 0;
-                touchState.stepAccumulatorX = 0;
-                touchState.fastDrop = false;
-
-                if (currentGame === 'skyline') {
-                    const rect = canvas.getBoundingClientRect();
-                    const relX = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * W;
-                    sky.targetX = Math.max(36, Math.min(W - 36, relX));
-                }
+                pointer.active = true;
+                pointer.id = e.pointerId;
+                pointer.lastX = e.clientX;
+                pointer.lastY = e.clientY;
             });
 
             canvas.addEventListener('pointermove', (e) => {
-                if (!touchState.active || touchState.pointerId !== e.pointerId || !running || paused) return;
-                const dx = e.clientX - touchState.lastX;
-                const dy = e.clientY - touchState.lastY;
-                touchState.lastX = e.clientX;
-                touchState.lastY = e.clientY;
-                touchState.moved += Math.hypot(dx, dy);
+                if (!pointer.active || pointer.id !== e.pointerId || !running) return;
+                const dx = e.clientX - pointer.lastX;
+                const dy = e.clientY - pointer.lastY;
+                pointer.lastX = e.clientX;
+                pointer.lastY = e.clientY;
 
-                if (currentGame === 'skyline') {
-                    const rect = canvas.getBoundingClientRect();
-                    const relX = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * W;
-                    sky.targetX = Math.max(36, Math.min(W - 36, relX));
-                } else if (currentGame === 'pong') {
-                    const rect = canvas.getBoundingClientRect();
-                    const relY = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * H;
-                    pong.py = Math.max(16, Math.min(H - pong.ph - 16, relY - pong.ph / 2));
-                } else if (currentGame === 'breakout') {
-                    const rect = canvas.getBoundingClientRect();
-                    const relX = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * W;
-                    brk.px = Math.max(16, Math.min(W - brk.pw - 16, relX - brk.pw / 2));
-                } else if (currentGame === 'tetris') {
-                    touchState.stepAccumulatorX += dx;
-                    const stepPx = 30;
-                    while (Math.abs(touchState.stepAccumulatorX) >= stepPx) {
-                        if (touchState.stepAccumulatorX > 0) { triggerDir('right'); touchState.stepAccumulatorX -= stepPx; }
-                        else { triggerDir('left'); touchState.stepAccumulatorX += stepPx; }
-                    }
-                    touchState.fastDrop = (e.clientY - touchState.startY) > 48;
-                } else if (currentGame === 'snake') {
-                    const totalDx = e.clientX - touchState.startX;
-                    const totalDy = e.clientY - touchState.startY;
-                    if (Math.hypot(totalDx, totalDy) >= 22) {
-                        if (Math.abs(totalDx) > Math.abs(totalDy)) triggerDir(totalDx > 0 ? 'right' : 'left');
-                        else triggerDir(totalDy > 0 ? 'down' : 'up');
-                        touchState.startX = e.clientX;
-                        touchState.startY = e.clientY;
-                    }
-                }
+                const sensX = (CORRIDOR_HALF_W * 2.1) / Math.min(W, 680);
+                const sensY = 8.5 / Math.min(H, 640);
+                state.targetX += dx * sensX;
+                state.targetY -= dy * sensY;
             });
 
-            function endTouch(e) {
-                if (!touchState.active || touchState.pointerId !== e.pointerId) return;
-                const wasTap = touchState.moved < 14;
-                touchState.active = false;
-                touchState.pointerId = null;
-                touchState.fastDrop = false;
-                if (wasTap && running && !paused) {
-                    if (currentGame === 'tetris') rotatePiece();
-                    else if (currentGame === 'snake') togglePause();
+            function endPointer(e) {
+                if (pointer.id === e.pointerId) {
+                    pointer.active = false;
+                    pointer.id = null;
                 }
             }
-            canvas.addEventListener('pointerup', endTouch);
-            canvas.addEventListener('pointercancel', endTouch);
-
-            chips.forEach(chip => chip.addEventListener('click', () => {
-                chips.forEach(c => c.classList.remove('active'));
-                chip.classList.add('active');
-                running = false;
-                resetGame(chip.dataset.game);
-                showOverlay(META[currentGame].label, META[currentGame].desc);
-            }));
-
-            btnStart.addEventListener('click', startGame);
-            btnPause.addEventListener('click', togglePause);
+            canvas.addEventListener('pointerup', endPointer);
+            canvas.addEventListener('pointercancel', endPointer);
 
             window.addEventListener('keydown', (e) => {
                 keys[e.code] = true;
-                if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code) && document.activeElement?.tagName !== 'INPUT') {
+                if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code) && document.activeElement?.tagName !== 'INPUT') {
                     e.preventDefault();
                 }
-                if (e.code === 'Space') running ? togglePause() : startGame();
-                if (e.code === 'ArrowLeft' || e.code === 'KeyA') triggerDir('left');
-                if (e.code === 'ArrowRight' || e.code === 'KeyD') triggerDir('right');
-                if (e.code === 'ArrowUp' || e.code === 'KeyW') triggerDir('up');
-                if (e.code === 'ArrowDown' || e.code === 'KeyS') triggerDir('down');
+                if (e.code === 'Space' && !running) startFlight();
             });
             window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+            btnStart.addEventListener('click', startFlight);
+            btnGyro.addEventListener('click', enableGyro);
 
             window.addEventListener('resize', () => { syncHeroOffset(); resizeCanvas(); });
             syncHeroOffset();
             resizeCanvas();
-            resetGame('skyline');
+            resetFlight();
             requestAnimationFrame(loop);
         })();
 
