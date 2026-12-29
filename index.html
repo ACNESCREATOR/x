@@ -199,7 +199,7 @@
         .dropdown-menu li a:hover::before { transform: scaleY(1); }
 
         /* =========================================
-           PORTADA FULL-BLEED: CONSOLA INTEGRADA
+           PORTADA FULL-BLEED: CONSOLA TOUCH
            ========================================= */
         .badge-dot {
             display: inline-block; width: 7px; height: 7px; flex-shrink: 0;
@@ -226,7 +226,10 @@
             width: 100%;
             height: calc(100% - var(--hero-top));
             display: block;
+            touch-action: none;
+            cursor: grab;
         }
+        #arcadeCanvas:active { cursor: grabbing; }
 
         .hero-scanlines {
             position: absolute;
@@ -315,7 +318,7 @@
             line-height: 1.45;
         }
         .hero-overlay p {
-            max-width: 520px;
+            max-width: 540px;
             font-size: clamp(0.9rem, 1.4vw, 1.05rem);
             color: #dcebf7;
             text-shadow: 0 2px 10px #000;
@@ -348,66 +351,25 @@
             box-shadow: none;
         }
 
-        /* Cruceta en forma de flechas estilo teclado */
-        .arrow-pad {
+        .touch-gesture-hint {
             position: absolute;
-            right: 22px;
-            bottom: 22px;
-            z-index: 7;
-            display: grid;
-            grid-template-columns: repeat(3, 46px);
-            grid-template-rows: repeat(2, 46px);
-            gap: 6px;
-            user-select: none;
-            touch-action: none;
-        }
-
-        .arrow-key {
-            border-radius: 10px;
-            border: 1px solid rgba(0, 255, 247, 0.38);
-            background: rgba(8, 16, 28, 0.78);
-            backdrop-filter: blur(8px);
-            color: #00fff7;
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.08s ease, background 0.12s ease;
-        }
-        .arrow-key:active, .arrow-key.pressed {
-            background: #ffd500;
-            color: #000000;
-            border-color: #ffd500;
-            transform: scale(0.94);
-        }
-        .arrow-key--up { grid-column: 2; grid-row: 1; }
-        .arrow-key--left { grid-column: 1; grid-row: 2; }
-        .arrow-key--down { grid-column: 2; grid-row: 2; }
-        .arrow-key--right { grid-column: 3; grid-row: 2; }
-
-        .arrow-rotate {
-            position: absolute;
-            left: 22px;
-            bottom: 22px;
-            z-index: 7;
-            display: flex;
-            gap: 8px;
-        }
-
-        .action-key {
-            height: 44px;
-            padding: 0 14px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 213, 0, 0.45);
-            background: rgba(8, 16, 28, 0.78);
-            color: #ffd500;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            z-index: 6;
+            pointer-events: none;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(8, 16, 28, 0.72);
+            border: 1px solid rgba(0, 255, 247, 0.24);
+            color: #cbe3f7;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 800;
-            cursor: pointer;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            backdrop-filter: blur(6px);
         }
-        .action-key:active { background: #ffd500; color: #000000; }
 
         /* =========================================
            SECCIÓN HERRAMIENTAS (MANIFIESTO + SHOWCASE)
@@ -421,10 +383,7 @@
                 #000000;
         }
 
-        .digital-tools-container {
-            max-width: 1140px;
-            margin: 0 auto;
-        }
+        .digital-tools-container { max-width: 1140px; margin: 0 auto; }
 
         .tools-manifesto-card {
             position: relative;
@@ -447,150 +406,51 @@
         }
 
         .tools-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.76rem;
-            font-weight: 800;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: #ffd500;
-            margin-bottom: 16px;
+            display: inline-flex; align-items: center; gap: 8px;
+            font-family: 'Montserrat', sans-serif; font-size: 0.76rem; font-weight: 800;
+            letter-spacing: 0.14em; text-transform: uppercase; color: #ffd500; margin-bottom: 16px;
         }
 
         .tools-manifesto-quote {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(1.35rem, 3vw, 2.35rem);
-            font-weight: 800;
-            line-height: 1.22;
-            color: #ffffff;
-            max-width: 24ch;
-            margin-bottom: 18px;
+            font-family: 'Montserrat', sans-serif; font-size: clamp(1.35rem, 3vw, 2.35rem);
+            font-weight: 800; line-height: 1.22; color: #ffffff; max-width: 24ch; margin-bottom: 18px;
         }
+        .tools-manifesto-quote .accent-cyan { color: #00fff7; text-shadow: 0 0 22px rgba(0, 255, 247, 0.28); }
 
-        .tools-manifesto-quote .accent-cyan {
-            color: #00fff7;
-            text-shadow: 0 0 22px rgba(0, 255, 247, 0.28);
-        }
+        .tools-manifesto-sub { color: #c5d6e6; font-size: 1rem; line-height: 1.65; max-width: 68ch; margin-bottom: 28px; }
 
-        .tools-manifesto-sub {
-            color: #c5d6e6;
-            font-size: 1rem;
-            line-height: 1.65;
-            max-width: 68ch;
-            margin-bottom: 28px;
-        }
-
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
+        .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 
         .tool-card {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 14px;
-            padding: 22px;
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.03);
+            display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+            padding: 22px; border-radius: 14px; background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.1);
             transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
         }
+        .tool-card:hover { transform: translateY(-4px); border-color: rgba(0, 255, 247, 0.5); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45); }
 
-        .tool-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(0, 255, 247, 0.5);
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-        }
-
-        .tool-card-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
+        .tool-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
         .tool-card-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            display: grid;
-            place-items: center;
-            background: rgba(0, 255, 247, 0.12);
-            color: #00fff7;
-            font-size: 1.1rem;
+            width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+            background: rgba(0, 255, 247, 0.12); color: #00fff7; font-size: 1.1rem;
         }
-
-        .tool-card-tag {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #ffd500;
-        }
-
-        .tool-card h3 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: #ffffff;
-        }
-
-        .tool-card p {
-            font-size: 0.9rem;
-            line-height: 1.55;
-            color: #b4c6d8;
-        }
-
-        .tool-card-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: #00fff7;
-            text-decoration: none;
-        }
-
+        .tool-card-tag { font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ffd500; }
+        .tool-card h3 { font-family: 'Montserrat', sans-serif; font-size: 1.05rem; font-weight: 800; color: #ffffff; }
+        .tool-card p { font-size: 0.9rem; line-height: 1.55; color: #b4c6d8; }
+        .tool-card-link { display: inline-flex; align-items: center; gap: 7px; font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 700; color: #00fff7; text-decoration: none; }
         .tool-card-link:hover { color: #ffd500; }
 
         .tools-footer-cta {
-            margin-top: 28px;
-            padding-top: 22px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
+            margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
         }
-
         .tools-footer-note { font-size: 0.92rem; color: #9cb3c9; }
-
         .tools-cta-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 22px;
-            border-radius: 999px;
-            background: #ffd500;
-            color: #000000;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.84rem;
-            font-weight: 800;
-            text-decoration: none;
+            display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px;
+            background: #ffd500; color: #000000; font-family: 'Montserrat', sans-serif; font-size: 0.84rem; font-weight: 800; text-decoration: none;
             transition: transform 0.18s ease, box-shadow 0.2s ease;
         }
-
-        .tools-cta-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 18px rgba(255, 213, 0, 0.4);
-        }
+        .tools-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 0 18px rgba(255, 213, 0, 0.4); }
 
         /* =========================================
            SECCIONES BASE TEMPORALES
@@ -668,8 +528,7 @@
             .digital-hero { min-height: 620px; }
             .hero-hud-bar { padding: 8px 12px; }
             .hero-scores { font-size: 0.52rem; gap: 10px; }
-            .arrow-pad { right: 14px; bottom: 14px; grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(2, 42px); }
-            .arrow-rotate { left: 14px; bottom: 14px; }
+            .touch-gesture-hint { font-size: 0.68rem; max-width: calc(100% - 24px); white-space: normal; text-align: center; }
             .digital-tools-section { padding: 64px 16px; }
             .digital-placeholder-section { padding: 50px 20px; }
 
@@ -772,7 +631,7 @@
         </div>
     </nav>
 
-    <!-- PORTADA FULL-BLEED ARCADE -->
+    <!-- PORTADA FULL-BLEED ARCADE (TOUCH DIRECTO) -->
     <header class="digital-hero" id="inicio">
         <canvas id="arcadeCanvas"></canvas>
         <div class="hero-scanlines" aria-hidden="true"></div>
@@ -793,24 +652,14 @@
 
         <div class="hero-overlay" id="heroOverlay">
             <h1 id="overlayTitle">ACNES DIGITAL ARCADE</h1>
-            <p id="overlayDesc">Portada interactiva con Vibórica, Tetris, Pin Pon y Ladrillos. Usa teclado o las flechas en pantalla.</p>
+            <p id="overlayDesc">Portada táctil con Vibórica, Tetris, Pin Pon y Ladrillos. Desliza o arrastra directo sobre la pantalla.</p>
             <div class="hero-actions">
                 <button type="button" class="hero-btn" id="btnStart">Jugar ahora</button>
                 <button type="button" class="hero-btn hero-btn--ghost" id="btnPause">Pausa</button>
             </div>
         </div>
 
-        <div class="arrow-rotate">
-            <button type="button" class="action-key" id="btnRotate" title="Girar pieza (Tetris)">GIRAR</button>
-            <button type="button" class="action-key" id="btnQuickPause" title="Pausar / Reanudar">II</button>
-        </div>
-
-        <div class="arrow-pad" aria-label="Controles en flecha">
-            <button type="button" class="arrow-key arrow-key--up" data-dir="up" aria-label="Arriba"><i class="fas fa-caret-up"></i></button>
-            <button type="button" class="arrow-key arrow-key--left" data-dir="left" aria-label="Izquierda"><i class="fas fa-caret-left"></i></button>
-            <button type="button" class="arrow-key arrow-key--down" data-dir="down" aria-label="Abajo"><i class="fas fa-caret-down"></i></button>
-            <button type="button" class="arrow-key arrow-key--right" data-dir="right" aria-label="Derecha"><i class="fas fa-caret-right"></i></button>
-        </div>
+        <div class="touch-gesture-hint" id="touchHint">Desliza para girar · Toque para pausar</div>
     </header>
 
     <!-- SECCIÓN HERRAMIENTAS (ANTES DE SERVICIOS) -->
@@ -958,18 +807,17 @@
             const overlayDesc = document.getElementById('overlayDesc');
             const btnStart = document.getElementById('btnStart');
             const btnPause = document.getElementById('btnPause');
-            const btnQuickPause = document.getElementById('btnQuickPause');
-            const btnRotate = document.getElementById('btnRotate');
             const hudGame = document.getElementById('hudGame');
             const hudScore = document.getElementById('hudScore');
             const hudBest = document.getElementById('hudBest');
+            const touchHint = document.getElementById('touchHint');
             const chips = Array.from(document.querySelectorAll('.mode-chip'));
 
             const META = {
-                snake:    { label: 'VIBÓRICA',  desc: 'Come los puntos dorados sin chocar con los bordes ni contigo.' },
-                tetris:   { label: 'TETRIS',    desc: 'Acomoda los bloques y completa líneas en el centro de la portada.' },
-                pong:     { label: 'PIN PON',   desc: 'Juega a pantalla completa contra la CPU hasta 7 puntos.' },
-                breakout: { label: 'LADRILLOS', desc: 'Limpia todo el muro superior con tu paleta y bola.' }
+                snake:    { label: 'VIBÓRICA',  desc: 'Desliza para girar y come los puntos dorados.', hint: 'Desliza para girar · Toque para pausar' },
+                tetris:   { label: 'TETRIS',    desc: 'Desliza izq/der para mover, abajo para bajar y toca para girar.', hint: 'Desliza mover/bajar · Toque girar' },
+                pong:     { label: 'PIN PON',   desc: 'Arrastra arriba o abajo sobre la pantalla para mover tu paleta.', hint: 'Arrastra verticalmente tu paleta' },
+                breakout: { label: 'LADRILLOS', desc: 'Arrastra izquierda o derecha sobre la pantalla para seguir la bola.', hint: 'Arrastra horizontalmente tu paleta' }
             };
 
             let W = 1280;
@@ -982,8 +830,20 @@
             let snakeTimer = 0;
             let tetrisTimer = 0;
 
-            const hold = { left: false, right: false, up: false, down: false };
             const keys = {};
+
+            // Estado táctil directo
+            const touchState = {
+                active: false,
+                pointerId: null,
+                startX: 0,
+                startY: 0,
+                lastX: 0,
+                lastY: 0,
+                moved: 0,
+                stepAccumulatorX: 0,
+                fastDrop: false
+            };
 
             const cell = 24;
             let cols = 40;
@@ -1029,6 +889,7 @@
                 hudGame.textContent = META[currentGame].label;
                 hudScore.textContent = String(score);
                 hudBest.textContent = String(Math.max(score, getBest(currentGame)));
+                touchHint.textContent = META[currentGame].hint;
             }
 
             function spawnFood() {
@@ -1058,6 +919,7 @@
                 currentGame = game;
                 score = 0;
                 paused = false;
+                touchState.fastDrop = false;
 
                 if (game === 'snake') {
                     const sy = Math.floor(rows / 2);
@@ -1105,12 +967,13 @@
             function togglePause() {
                 if (!running) return;
                 paused = !paused;
-                if (paused) showOverlay('PAUSA', 'Presiona Pausa o Espacio para continuar.');
+                if (paused) showOverlay('PAUSA', 'Toca Continuar o Espacio para reanudar.');
                 else overlay.classList.add('hidden');
             }
 
             function gameOver(msg) {
                 running = false;
+                touchState.fastDrop = false;
                 setBest(currentGame, score);
                 syncHud();
                 showOverlay('FIN DEL JUEGO', msg + ' · Puntaje: ' + score);
@@ -1180,7 +1043,7 @@
 
             function updateTetris(dt) {
                 tetrisTimer += dt;
-                const delay = (keys['ArrowDown'] || keys['KeyS'] || hold.down) ? 90 : 500;
+                const delay = (keys['ArrowDown'] || keys['KeyS'] || touchState.fastDrop) ? 90 : 500;
                 if (tetrisTimer < delay) return;
                 tetrisTimer = 0;
                 if (!collidesTetris(piece.x, piece.y + 1, piece.shape)) piece.y++;
@@ -1189,8 +1052,8 @@
 
             function updatePong() {
                 const speed = W < 600 ? 6.5 : 9;
-                if (keys['ArrowUp'] || keys['KeyW'] || hold.up) pong.py -= speed;
-                if (keys['ArrowDown'] || keys['KeyS'] || hold.down) pong.py += speed;
+                if (keys['ArrowUp'] || keys['KeyW']) pong.py -= speed;
+                if (keys['ArrowDown'] || keys['KeyS']) pong.py += speed;
                 pong.py = Math.max(16, Math.min(H - pong.ph - 16, pong.py));
 
                 const targetAi = pong.by - pong.ph / 2;
@@ -1220,8 +1083,8 @@
 
             function updateBreakout() {
                 const speed = W < 600 ? 7.5 : 10.5;
-                if (keys['ArrowLeft'] || keys['KeyA'] || hold.left) brk.px -= speed;
-                if (keys['ArrowRight'] || keys['KeyD'] || hold.right) brk.px += speed;
+                if (keys['ArrowLeft'] || keys['KeyA']) brk.px -= speed;
+                if (keys['ArrowRight'] || keys['KeyD']) brk.px += speed;
                 brk.px = Math.max(16, Math.min(W - brk.pw - 16, brk.px));
 
                 brk.bx += brk.vx; brk.by += brk.vy;
@@ -1303,6 +1166,77 @@
                 requestAnimationFrame(loop);
             }
 
+            // Gestos táctiles directos sobre el canvas
+            canvas.addEventListener('pointerdown', (e) => {
+                if (!running || paused) return;
+                canvas.setPointerCapture(e.pointerId);
+                touchState.active = true;
+                touchState.pointerId = e.pointerId;
+                touchState.startX = touchState.lastX = e.clientX;
+                touchState.startY = touchState.lastY = e.clientY;
+                touchState.moved = 0;
+                touchState.stepAccumulatorX = 0;
+                touchState.fastDrop = false;
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                if (!touchState.active || touchState.pointerId !== e.pointerId || !running || paused) return;
+                const dx = e.clientX - touchState.lastX;
+                const dy = e.clientY - touchState.lastY;
+                touchState.lastX = e.clientX;
+                touchState.lastY = e.clientY;
+                touchState.moved += Math.hypot(dx, dy);
+
+                if (currentGame === 'pong') {
+                    const rect = canvas.getBoundingClientRect();
+                    const relY = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * H;
+                    pong.py = Math.max(16, Math.min(H - pong.ph - 16, relY - pong.ph / 2));
+                } else if (currentGame === 'breakout') {
+                    const rect = canvas.getBoundingClientRect();
+                    const relX = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * W;
+                    brk.px = Math.max(16, Math.min(W - brk.pw - 16, relX - brk.pw / 2));
+                } else if (currentGame === 'tetris') {
+                    touchState.stepAccumulatorX += dx;
+                    const stepPx = 30;
+                    while (Math.abs(touchState.stepAccumulatorX) >= stepPx) {
+                        if (touchState.stepAccumulatorX > 0) {
+                            triggerDir('right');
+                            touchState.stepAccumulatorX -= stepPx;
+                        } else {
+                            triggerDir('left');
+                            touchState.stepAccumulatorX += stepPx;
+                        }
+                    }
+                    touchState.fastDrop = (e.clientY - touchState.startY) > 48;
+                } else if (currentGame === 'snake') {
+                    const totalDx = e.clientX - touchState.startX;
+                    const totalDy = e.clientY - touchState.startY;
+                    if (Math.hypot(totalDx, totalDy) >= 22) {
+                        if (Math.abs(totalDx) > Math.abs(totalDy)) {
+                            triggerDir(totalDx > 0 ? 'right' : 'left');
+                        } else {
+                            triggerDir(totalDy > 0 ? 'down' : 'up');
+                        }
+                        touchState.startX = e.clientX;
+                        touchState.startY = e.clientY;
+                    }
+                }
+            });
+
+            function endTouch(e) {
+                if (!touchState.active || touchState.pointerId !== e.pointerId) return;
+                const wasTap = touchState.moved < 14;
+                touchState.active = false;
+                touchState.pointerId = null;
+                touchState.fastDrop = false;
+                if (wasTap && running && !paused) {
+                    if (currentGame === 'tetris') rotatePiece();
+                    else if (currentGame === 'snake') togglePause();
+                }
+            }
+            canvas.addEventListener('pointerup', endTouch);
+            canvas.addEventListener('pointercancel', endTouch);
+
             chips.forEach(chip => chip.addEventListener('click', () => {
                 chips.forEach(c => c.classList.remove('active'));
                 chip.classList.add('active');
@@ -1313,16 +1247,6 @@
 
             btnStart.addEventListener('click', startGame);
             btnPause.addEventListener('click', togglePause);
-            btnQuickPause.addEventListener('click', togglePause);
-            btnRotate.addEventListener('click', rotatePiece);
-
-            document.querySelectorAll('.arrow-key').forEach(btn => {
-                const dir = btn.dataset.dir;
-                const press = (e) => { e.preventDefault(); hold[dir] = true; btn.classList.add('pressed'); triggerDir(dir); };
-                const release = () => { hold[dir] = false; btn.classList.remove('pressed'); };
-                btn.addEventListener('pointerdown', press);
-                ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, release));
-            });
 
             window.addEventListener('keydown', (e) => {
                 keys[e.code] = true;
