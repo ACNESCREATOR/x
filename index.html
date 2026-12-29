@@ -1094,7 +1094,6 @@
                     edgeY = 3.1;
                 }
 
-                // Reparto exigente: mínimo 3 oleadas entre cupones y 24% de probabilidad
                 const wavesSinceCoupon = state.waveCount - state.lastCouponWave;
                 if (discount < MAX_DISCOUNT && wavesSinceCoupon >= 3 && Math.random() < 0.24) {
                     state.lastCouponWave = state.waveCount;
@@ -1215,7 +1214,7 @@
                     state.targetY += (gyro.y - state.targetY) * Math.min(1, 7 * sec);
                 }
 
-                state.targetX = Math.max(-CORRIDOR_HALF_W + 1.35, Math.min(CORRIDOR_HALF_W - 1.35, state.targetX));
+                state.targetX = Math.max(-CORRIDOR_HALF_W + 1.25, Math.min(CORRIDOR_HALF_W - 1.25, state.targetX));
                 state.targetY = Math.max(FLOOR_Y + 0.85, Math.min(CEIL_Y - 1.1, state.targetY));
 
                 const prevX = state.x;
@@ -1230,8 +1229,8 @@
 
                 const cosR = Math.cos(state.roll);
                 const sinR = Math.sin(state.roll);
-                state.trailL.unshift({ x: state.x - 0.58 * cosR, y: state.y - 0.58 * sinR, z: PLAYER_Z - 0.85 });
-                state.trailR.unshift({ x: state.x + 0.58 * cosR, y: state.y + 0.58 * sinR, z: PLAYER_Z - 0.85 });
+                state.trailL.unshift({ x: state.x - 0.32 * cosR, y: state.y - 0.32 * sinR, z: PLAYER_Z - 1.08 });
+                state.trailR.unshift({ x: state.x + 0.32 * cosR, y: state.y + 0.32 * sinR, z: PLAYER_Z - 1.08 });
                 if (state.trailL.length > 18) state.trailL.pop();
                 if (state.trailR.length > 18) state.trailR.pop();
                 [state.trailL, state.trailR].forEach(arr => arr.forEach(pt => { pt.z -= state.speed * 0.35 * sec; }));
@@ -1248,7 +1247,6 @@
                     if (a.z < 2) a.z += FAR_Z;
                 }
 
-                // Captura estricta de anillos +1% (exige puntería)
                 for (const g of state.gates) {
                     g.z -= state.speed * sec;
                     g.phase += 4.6 * sec;
@@ -1279,19 +1277,19 @@
                     const zFront = b.z;
                     const zBack = b.z + b.depth;
                     if (PLAYER_Z >= zFront - 0.5 && PLAYER_Z <= zBack + 0.4) {
-                        const padX = 0.82;
+                        const padX = 0.68;
                         const padY = 0.36;
                         if (state.x + padX > b.x1 && state.x - padX < b.x2 && state.y + padY > b.y1 && state.y - padY < b.y2) {
                             crashFlight();
                             return;
                         }
-                        if (!b.nearMiss && state.x + 1.55 > b.x1 && state.x - 1.55 < b.x2 && state.y + 0.95 > b.y1 && state.y - 0.95 < b.y2) {
+                        if (!b.nearMiss && state.x + 1.22 > b.x1 && state.x - 1.22 < b.x2 && state.y + 0.92 > b.y1 && state.y - 0.92 < b.y2) {
                             b.nearMiss = true;
                             state.dist += 18;
                             state.flash = 0.22;
                             for (let i = 0; i < 10; i++) {
                                 state.sparks.push({
-                                    x: state.x + (Math.random() - 0.5) * 1.4,
+                                    x: state.x + (Math.random() - 0.5) * 1.2,
                                     y: state.y + (Math.random() - 0.5) * 0.6,
                                     z: PLAYER_Z + 0.5,
                                     vx: (Math.random() - 0.5) * 6,
@@ -1342,7 +1340,6 @@
                 ctx.moveTo(fbl.sx, fbl.sy); ctx.lineTo(fbr.sx, fbr.sy); ctx.lineTo(ftr.sx, ftr.sy); ctx.lineTo(ftl.sx, ftl.sy); ctx.closePath();
                 ctx.stroke();
 
-                // Antena/remate arquitectónico en torres laterales y edificios clave
                 if (opts.spire && fog > 0.25) {
                     const cx = (x1 + x2) * 0.5;
                     const baseTop = project(cx, y2, z1);
@@ -1418,6 +1415,7 @@
                 }
             }
 
+            // Caza moderno 3D wireframe: alas en flecha más metidas, malla cyan densa y detalles dorados
             function drawShip3D() {
                 const isBoost = state.boostTimer > 0.05;
                 drawTrail(state.trailL, isBoost);
@@ -1431,54 +1429,105 @@
                     return project(state.x + rx, state.y + ry0 + lz * pitch, PLAYER_Z + lz);
                 }
 
-                const nose = shipPt(0, 0.04, 1.65), ridgeTop = shipPt(0, 0.36, 0.06), belly = shipPt(0, -0.24, 0.16);
-                const tailCenter = shipPt(0, 0.08, -0.98), wingL = shipPt(-1.55, -0.06, -0.78), wingR = shipPt(1.55, -0.06, -0.78);
-                const wingTipL = shipPt(-1.72, 0.18, -0.94), wingTipR = shipPt(1.72, 0.18, -0.94);
-                const canardL = shipPt(-0.62, -0.02, 0.65), canardR = shipPt(0.62, -0.02, 0.65);
-                const finL = shipPt(-0.36, 0.48, -0.9), finR = shipPt(0.36, 0.48, -0.9);
+                const nose = shipPt(0, 0.03, 1.85);
+                const radomeMid = shipPt(0, 0.09, 1.18);
+                const canopyFront = shipPt(0, 0.24, 0.88);
+                const canopyApex = shipPt(0, 0.42, 0.36);
+                const canopyRear = shipPt(0, 0.22, -0.28);
+                const spineRear = shipPt(0, 0.16, -1.08);
+                const belly = shipPt(0, -0.24, 0.12);
 
-                const shL = project(state.x - 1.15, FLOOR_Y + 0.02, PLAYER_Z - 0.5);
-                const shR = project(state.x + 1.15, FLOOR_Y + 0.02, PLAYER_Z - 0.5);
-                const shN = project(state.x, FLOOR_Y + 0.02, PLAYER_Z + 1.25);
+                const chineFL = shipPt(-0.34, -0.02, 0.92);
+                const chineFR = shipPt(0.34, -0.02, 0.92);
+                const chineML = shipPt(-0.56, -0.04, 0.05);
+                const chineMR = shipPt(0.56, -0.04, 0.05);
+
+                const wingRootL = shipPt(-0.46, -0.04, 0.22);
+                const wingRootR = shipPt(0.46, -0.04, 0.22);
+                const wingMidL = shipPt(-0.84, -0.02, -0.34);
+                const wingMidR = shipPt(0.84, -0.02, -0.34);
+                const wingTipL = shipPt(-1.08, 0.06, -0.84);
+                const wingTipR = shipPt(1.08, 0.06, -0.84);
+                const wingTeL = shipPt(-0.42, -0.05, -0.96);
+                const wingTeR = shipPt(0.42, -0.05, -0.96);
+
+                const finBaseL = shipPt(-0.32, 0.08, -0.58);
+                const finBaseR = shipPt(0.32, 0.08, -0.58);
+                const finTipL = shipPt(-0.68, 0.56, -1.06);
+                const finTipR = shipPt(0.68, 0.56, -1.06);
+                const finRearL = shipPt(-0.28, 0.14, -1.14);
+                const finRearR = shipPt(0.28, 0.14, -1.14);
+
+                const nozL1 = shipPt(-0.42, 0.08, -1.04);
+                const nozL2 = shipPt(-0.22, -0.06, -1.04);
+                const nozR1 = shipPt(0.22, 0.08, -1.04);
+                const nozR2 = shipPt(0.42, -0.06, -1.04);
+
+                const shL = project(state.x - 0.85, FLOOR_Y + 0.02, PLAYER_Z - 0.7);
+                const shR = project(state.x + 0.85, FLOOR_Y + 0.02, PLAYER_Z - 0.7);
+                const shN = project(state.x, FLOOR_Y + 0.02, PLAYER_Z + 1.5);
                 ctx.fillStyle = 'rgba(0, 255, 247, 0.16)';
                 ctx.beginPath(); ctx.moveTo(shN.sx, shN.sy); ctx.lineTo(shR.sx, shR.sy); ctx.lineTo(shL.sx, shL.sy); ctx.closePath(); ctx.fill();
 
-                ctx.fillStyle = 'rgba(6, 15, 28, 0.94)';
+                ctx.fillStyle = 'rgba(4, 12, 24, 0.95)';
                 ctx.beginPath();
-                ctx.moveTo(nose.sx, nose.sy); ctx.lineTo(wingR.sx, wingR.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy); ctx.lineTo(wingL.sx, wingL.sy);
-                ctx.closePath(); ctx.fill();
+                ctx.moveTo(nose.sx, nose.sy); ctx.lineTo(chineFR.sx, chineFR.sy); ctx.lineTo(wingRootR.sx, wingRootR.sy);
+                ctx.lineTo(wingTipR.sx, wingTipR.sy); ctx.lineTo(wingTeR.sx, wingTeR.sy); ctx.lineTo(spineRear.sx, spineRear.sy);
+                ctx.lineTo(wingTeL.sx, wingTeL.sy); ctx.lineTo(wingTipL.sx, wingTipL.sy); ctx.lineTo(wingRootL.sx, wingRootL.sy);
+                ctx.lineTo(chineFL.sx, chineFL.sy);
+                ctx.closePath();
+                ctx.fill();
 
-                // Fuselaje y canards en Cyan
-                ctx.strokeStyle = '#00fff7'; ctx.lineWidth = 2.1;
+                ctx.strokeStyle = '#00fff7';
+                ctx.lineWidth = 1.85;
                 ctx.beginPath();
-                ctx.moveTo(nose.sx, nose.sy); ctx.lineTo(wingR.sx, wingR.sy); ctx.lineTo(wingTipR.sx, wingTipR.sy);
-                ctx.moveTo(wingR.sx, wingR.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy); ctx.lineTo(wingL.sx, wingL.sy); ctx.lineTo(wingTipL.sx, wingTipL.sy);
-                ctx.moveTo(wingL.sx, wingL.sy); ctx.lineTo(nose.sx, nose.sy);
-                ctx.moveTo(canardL.sx, canardL.sy); ctx.lineTo(nose.sx, nose.sy); ctx.lineTo(canardR.sx, canardR.sy);
-                ctx.moveTo(nose.sx, nose.sy); ctx.lineTo(belly.sx, belly.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy);
+                ctx.moveTo(nose.sx, nose.sy); ctx.lineTo(chineFL.sx, chineFL.sy); ctx.lineTo(chineML.sx, chineML.sy); ctx.lineTo(wingTipL.sx, wingTipL.sy); ctx.lineTo(wingTeL.sx, wingTeL.sy); ctx.lineTo(spineRear.sx, spineRear.sy);
+                ctx.moveTo(nose.sx, nose.sy); ctx.lineTo(chineFR.sx, chineFR.sy); ctx.lineTo(chineMR.sx, chineMR.sy); ctx.lineTo(wingTipR.sx, wingTipR.sy); ctx.lineTo(wingTeR.sx, wingTeR.sy); ctx.lineTo(spineRear.sx, spineRear.sy);
+                ctx.moveTo(radomeMid.sx, radomeMid.sy); ctx.lineTo(canopyFront.sx, canopyFront.sy); ctx.lineTo(canopyApex.sx, canopyApex.sy); ctx.lineTo(canopyRear.sx, canopyRear.sy); ctx.lineTo(spineRear.sx, spineRear.sy);
+                ctx.moveTo(wingRootL.sx, wingRootL.sy); ctx.lineTo(wingMidL.sx, wingMidL.sy); ctx.lineTo(wingTeL.sx, wingTeL.sy);
+                ctx.moveTo(wingRootR.sx, wingRootR.sy); ctx.lineTo(wingMidR.sx, wingMidR.sy); ctx.lineTo(wingTeR.sx, wingTeR.sy);
+                ctx.moveTo(finBaseL.sx, finBaseL.sy); ctx.lineTo(finTipL.sx, finTipL.sy); ctx.lineTo(finRearL.sx, finRearL.sy); ctx.closePath();
+                ctx.moveTo(finBaseR.sx, finBaseR.sy); ctx.lineTo(finTipR.sx, finTipR.sy); ctx.lineTo(finRearR.sx, finRearR.sy); ctx.closePath();
+                ctx.moveTo(nose.sx, nose.sy); ctx.lineTo(belly.sx, belly.sy); ctx.lineTo(spineRear.sx, spineRear.sy);
                 ctx.stroke();
 
-                // Cabina, quillas y bordes dorados
-                ctx.strokeStyle = '#ffd500'; ctx.lineWidth = 1.9;
+                ctx.strokeStyle = 'rgba(0, 255, 247, 0.45)';
+                ctx.lineWidth = 1;
                 ctx.beginPath();
-                ctx.moveTo(nose.sx, nose.sy); ctx.lineTo(ridgeTop.sx, ridgeTop.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy);
-                ctx.moveTo(ridgeTop.sx, ridgeTop.sy); ctx.lineTo(finL.sx, finL.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy);
-                ctx.moveTo(ridgeTop.sx, ridgeTop.sy); ctx.lineTo(finR.sx, finR.sy); ctx.lineTo(tailCenter.sx, tailCenter.sy);
+                ctx.moveTo(chineFL.sx, chineFL.sy); ctx.lineTo(canopyFront.sx, canopyFront.sy); ctx.lineTo(chineFR.sx, chineFR.sy);
+                ctx.moveTo(chineML.sx, chineML.sy); ctx.lineTo(canopyApex.sx, canopyApex.sy); ctx.lineTo(chineMR.sx, chineMR.sy);
+                ctx.moveTo(wingMidL.sx, wingMidL.sy); ctx.lineTo(canopyRear.sx, canopyRear.sy); ctx.lineTo(wingMidR.sx, wingMidR.sy);
+                ctx.moveTo(wingRootL.sx, wingRootL.sy); ctx.lineTo(wingTeL.sx, wingTeL.sy);
+                ctx.moveTo(wingRootR.sx, wingRootR.sy); ctx.lineTo(wingTeR.sx, wingTeR.sy);
                 ctx.stroke();
 
-                // Luces de navegación en puntas de ala
+                ctx.strokeStyle = '#ffd500';
+                ctx.lineWidth = 1.9;
+                ctx.beginPath();
+                ctx.moveTo(canopyFront.sx, canopyFront.sy); ctx.lineTo(canopyApex.sx, canopyApex.sy); ctx.lineTo(canopyRear.sx, canopyRear.sy);
+                ctx.moveTo(chineFL.sx, chineFL.sy); ctx.lineTo(wingRootL.sx, wingRootL.sy); ctx.lineTo(wingTipL.sx, wingTipL.sy);
+                ctx.moveTo(chineFR.sx, chineFR.sy); ctx.lineTo(wingRootR.sx, wingRootR.sy); ctx.lineTo(wingTipR.sx, wingTipR.sy);
+                ctx.moveTo(finTipL.sx, finTipL.sy); ctx.lineTo(finRearL.sx, finRearL.sy);
+                ctx.moveTo(finTipR.sx, finTipR.sy); ctx.lineTo(finRearR.sx, finRearR.sy);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#ffd500';
+                ctx.lineWidth = 1.4;
+                ctx.strokeRect(nozL1.sx - 3, nozL1.sy - 2, 10, Math.max(4, nozL2.sy - nozL1.sy));
+                ctx.strokeRect(nozR1.sx - 7, nozR1.sy - 2, 10, Math.max(4, nozR2.sy - nozR1.sy));
+
                 ctx.fillStyle = '#00fff7'; ctx.fillRect(wingTipL.sx - 2.5, wingTipL.sy - 2.5, 5, 5);
                 ctx.fillStyle = '#ffd500'; ctx.fillRect(wingTipR.sx - 2.5, wingTipR.sy - 2.5, 5, 5);
 
-                const pulse = (isBoost ? 1.35 : 0.85) + Math.sin(performance.now() * 0.03) * 0.25;
+                const pulse = (isBoost ? 1.4 : 0.85) + Math.sin(performance.now() * 0.032) * 0.25;
                 [-0.32, 0.32].forEach(ex => {
-                    const eng = shipPt(ex, 0.02, -1.0);
-                    const r = Math.max(3.5, 5.8 * pulse);
-                    const g = ctx.createRadialGradient(eng.sx, eng.sy, 0.5, eng.sx, eng.sy, r * 2.6);
+                    const eng = shipPt(ex, 0.01, -1.14);
+                    const r = Math.max(3.5, 5.6 * pulse);
+                    const g = ctx.createRadialGradient(eng.sx, eng.sy, 0.5, eng.sx, eng.sy, r * 2.5);
                     g.addColorStop(0, '#ffffff');
                     g.addColorStop(0.35, isBoost ? '#ffd500' : '#00fff7');
                     g.addColorStop(1, 'rgba(0, 255, 247, 0)');
-                    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(eng.sx, eng.sy, r * 2.6, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(eng.sx, eng.sy, r * 2.5, 0, Math.PI * 2); ctx.fill();
                 });
             }
 
@@ -1510,7 +1559,6 @@
                 for (let y = vp.sy - sunR * 0.15; y < vp.sy + sunR; y += 9) ctx.fillRect(vp.sx - sunR, y, sunR * 2, 3.5);
                 ctx.restore();
 
-                // Retícula del suelo + carril central de guía
                 ctx.lineWidth = 1;
                 for (let gx = -CORRIDOR_HALF_W; gx <= CORRIDOR_HALF_W; gx += 2.5) {
                     const p1 = project(gx, FLOOR_Y, 2), p2 = project(gx, FLOOR_Y, FAR_Z);
