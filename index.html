@@ -631,35 +631,36 @@
         </div>
     </nav>
 
-    <!-- PORTADA FULL-BLEED ARCADE (TOUCH DIRECTO) -->
+    <!-- PORTADA FULL-BLEED ARCADE (FUTURE PUNK + TOUCH) -->
     <header class="digital-hero" id="inicio">
         <canvas id="arcadeCanvas"></canvas>
         <div class="hero-scanlines" aria-hidden="true"></div>
 
         <div class="hero-hud-bar">
-            <div class="hero-switcher" role="tablist" aria-label="Seleccionar clásico">
-                <button type="button" class="mode-chip active" data-game="snake">Vibórica</button>
+            <div class="hero-switcher" role="tablist" aria-label="Seleccionar modo">
+                <button type="button" class="mode-chip active" data-game="skyline">Ciudad Futura</button>
+                <button type="button" class="mode-chip" data-game="snake">Vibórica</button>
                 <button type="button" class="mode-chip" data-game="tetris">Tetris</button>
                 <button type="button" class="mode-chip" data-game="pong">Pin Pon</button>
                 <button type="button" class="mode-chip" data-game="breakout">Ladrillos</button>
             </div>
             <div class="hero-scores">
-                <span><strong id="hudGame">VIBÓRICA</strong></span>
+                <span><strong id="hudGame">CIUDAD FUTURA</strong></span>
                 <span>PTS <strong id="hudScore">0</strong></span>
                 <span>MAX <strong id="hudBest">0</strong></span>
             </div>
         </div>
 
         <div class="hero-overlay" id="heroOverlay">
-            <h1 id="overlayTitle">ACNES DIGITAL ARCADE</h1>
-            <p id="overlayDesc">Portada táctil con Vibórica, Tetris, Pin Pon y Ladrillos. Desliza o arrastra directo sobre la pantalla.</p>
+            <h1 id="overlayTitle">CIUDAD FUTURA</h1>
+            <p id="overlayDesc">Pilota en una ciudad future punk minimalista esquivando torres. Arrastra o usa flechas.</p>
             <div class="hero-actions">
-                <button type="button" class="hero-btn" id="btnStart">Jugar ahora</button>
+                <button type="button" class="hero-btn" id="btnStart">Despegar</button>
                 <button type="button" class="hero-btn hero-btn--ghost" id="btnPause">Pausa</button>
             </div>
         </div>
 
-        <div class="touch-gesture-hint" id="touchHint">Desliza para girar · Toque para pausar</div>
+        <div class="touch-gesture-hint" id="touchHint">Arrastra horizontalmente para pilotar</div>
     </header>
 
     <!-- SECCIÓN HERRAMIENTAS (ANTES DE SERVICIOS) -->
@@ -814,15 +815,16 @@
             const chips = Array.from(document.querySelectorAll('.mode-chip'));
 
             const META = {
-                snake:    { label: 'VIBÓRICA',  desc: 'Desliza para girar y come los puntos dorados.', hint: 'Desliza para girar · Toque para pausar' },
-                tetris:   { label: 'TETRIS',    desc: 'Desliza izq/der para mover, abajo para bajar y toca para girar.', hint: 'Desliza mover/bajar · Toque girar' },
-                pong:     { label: 'PIN PON',   desc: 'Arrastra arriba o abajo sobre la pantalla para mover tu paleta.', hint: 'Arrastra verticalmente tu paleta' },
-                breakout: { label: 'LADRILLOS', desc: 'Arrastra izquierda o derecha sobre la pantalla para seguir la bola.', hint: 'Arrastra horizontalmente tu paleta' }
+                skyline:  { label: 'CIUDAD FUTURA', desc: 'Pilota en una ciudad future punk minimalista esquivando torres. Arrastra o usa flechas.', hint: 'Arrastra horizontalmente para pilotar' },
+                snake:    { label: 'VIBÓRICA',      desc: 'Desliza para girar y come los puntos dorados.', hint: 'Desliza para girar · Toque para pausar' },
+                tetris:   { label: 'TETRIS',        desc: 'Desliza izq/der para mover, abajo para bajar y toca para girar.', hint: 'Desliza mover/bajar · Toque girar' },
+                pong:     { label: 'PIN PON',       desc: 'Arrastra arriba o abajo sobre la pantalla para mover tu paleta.', hint: 'Arrastra verticalmente tu paleta' },
+                breakout: { label: 'LADRILLOS',     desc: 'Arrastra izquierda o derecha sobre la pantalla para seguir la bola.', hint: 'Arrastra horizontalmente tu paleta' }
             };
 
             let W = 1280;
             let H = 720;
-            let currentGame = 'snake';
+            let currentGame = 'skyline';
             let running = false;
             let paused = false;
             let score = 0;
@@ -832,7 +834,6 @@
 
             const keys = {};
 
-            // Estado táctil directo
             const touchState = {
                 active: false,
                 pointerId: null,
@@ -845,6 +846,13 @@
                 fastDrop: false
             };
 
+            // Ciudad Futura (Future Punk Minimalista)
+            let sky = {
+                planeX: 640, planeY: 460, targetX: 640,
+                speed: 5.5, spawnTimer: 0, buildings: [], trail: [], stars: [], sparks: [], shake: 0
+            };
+
+            // Vibórica
             const cell = 24;
             let cols = 40;
             let rows = 24;
@@ -853,6 +861,7 @@
             let nextSnakeDir = { x: 1, y: 0 };
             let food = { x: 12, y: 10 };
 
+            // Tetris
             const tCols = 10;
             const tRows = 18;
             const SHAPES = [
@@ -862,6 +871,7 @@
             let board = [];
             let piece = null;
 
+            // Pin Pon & Ladrillos
             let pong = { py: 260, ay: 260, ph: 110, bx: 600, by: 300, vx: 7.2, vy: 4.5, aiScore: 0 };
             let brk = { px: 540, pw: 150, bx: 600, by: 500, vx: 6.4, vy: -6.4, bricks: [] };
 
@@ -877,6 +887,9 @@
 
                 cols = Math.max(12, Math.floor(W / cell));
                 rows = Math.max(10, Math.floor(H / cell));
+                sky.planeY = Math.min(H - 110, Math.max(220, H * 0.72));
+                sky.planeX = Math.max(36, Math.min(W - 36, sky.planeX));
+                sky.targetX = Math.max(36, Math.min(W - 36, sky.targetX));
                 if (currentGame === 'breakout' && brk.bricks.length) buildBricks();
             }
 
@@ -890,6 +903,35 @@
                 hudScore.textContent = String(score);
                 hudBest.textContent = String(Math.max(score, getBest(currentGame)));
                 touchHint.textContent = META[currentGame].hint;
+                btnStart.textContent = currentGame === 'skyline' ? 'Despegar' : 'Jugar ahora';
+            }
+
+            function initSkyline() {
+                sky.planeX = W * 0.5;
+                sky.targetX = W * 0.5;
+                sky.planeY = Math.min(H - 110, Math.max(220, H * 0.72));
+                sky.speed = W < 600 ? 4.4 : 6.0;
+                sky.spawnTimer = 0;
+                sky.buildings = [];
+                sky.trail = [];
+                sky.sparks = [];
+                sky.shake = 0;
+                sky.stars = Array.from({ length: 42 }, () => ({
+                    x: Math.random() * W,
+                    y: Math.random() * (H * 0.65),
+                    r: Math.random() * 1.6 + 0.5,
+                    a: Math.random() * 0.65 + 0.2
+                }));
+            }
+
+            function spawnBuildingRow() {
+                const gapW = Math.max(125, Math.min(220, W * 0.22));
+                const gapX = 60 + Math.random() * Math.max(40, W - gapW - 120);
+                const bH = 66 + Math.random() * 54;
+                const accent = Math.random() > 0.72 ? '#ff2a85' : (Math.random() > 0.35 ? '#00fff7' : '#ffd500');
+
+                sky.buildings.push({ x: 0, y: -bH, w: gapX, h: bH, accent, scored: false, nearMissDone: false });
+                sky.buildings.push({ x: gapX + gapW, y: -bH, w: Math.max(0, W - (gapX + gapW)), h: bH, accent, scored: false, nearMissDone: false });
             }
 
             function spawnFood() {
@@ -921,7 +963,9 @@
                 paused = false;
                 touchState.fastDrop = false;
 
-                if (game === 'snake') {
+                if (game === 'skyline') {
+                    initSkyline();
+                } else if (game === 'snake') {
                     const sy = Math.floor(rows / 2);
                     const sx = Math.max(4, Math.floor(cols / 3));
                     snake = [{ x: sx, y: sy }, { x: sx - 1, y: sy }, { x: sx - 2, y: sy }];
@@ -1028,6 +1072,171 @@
                 if (!collidesTetris(piece.x, piece.y, rot)) piece.shape = rot;
             }
 
+            function updateSkyline(dt) {
+                const factor = dt / 16.67;
+                sky.speed = Math.min(11.5, sky.speed + 0.0018 * factor);
+
+                const steer = W < 600 ? 9.5 : 12.5;
+                if (keys['ArrowLeft'] || keys['KeyA']) sky.targetX -= steer * factor;
+                if (keys['ArrowRight'] || keys['KeyD']) sky.targetX += steer * factor;
+                sky.targetX = Math.max(36, Math.min(W - 36, sky.targetX));
+
+                sky.planeX += (sky.targetX - sky.planeX) * Math.min(1, 0.22 * factor);
+
+                sky.trail.push({ x: sky.planeX, y: sky.planeY + 22, life: 1 });
+                sky.trail.forEach(p => { p.y += sky.speed * 0.45 * factor; p.life -= 0.055 * factor; });
+                sky.trail = sky.trail.filter(p => p.life > 0);
+
+                sky.sparks.forEach(sp => { sp.x += sp.vx * factor; sp.y += sp.vy * factor; sp.life -= 0.04 * factor; });
+                sky.sparks = sky.sparks.filter(sp => sp.life > 0);
+
+                sky.spawnTimer += sky.speed * factor;
+                const spacing = Math.max(175, Math.min(250, H * 0.34));
+                if (sky.spawnTimer >= spacing) {
+                    sky.spawnTimer = 0;
+                    spawnBuildingRow();
+                }
+
+                const px = sky.planeX;
+                const py = sky.planeY;
+                const hitR = 16;
+
+                for (const b of sky.buildings) {
+                    b.y += sky.speed * factor;
+                    if (b.w <= 12) continue;
+
+                    const closestX = Math.max(b.x, Math.min(px, b.x + b.w));
+                    const closestY = Math.max(b.y, Math.min(py, b.y + b.h));
+                    const dist = Math.hypot(px - closestX, py - closestY);
+
+                    if (dist < hitR) {
+                        sky.shake = 11;
+                        gameOver('Impactaste contra una torre');
+                        return;
+                    }
+
+                    if (!b.nearMissDone && dist < hitR + 18 && b.y + b.h > py - 10) {
+                        b.nearMissDone = true;
+                        score += 5;
+                        setBest('skyline', score);
+                        syncHud();
+                        for (let i = 0; i < 6; i++) {
+                            sky.sparks.push({
+                                x: closestX, y: py,
+                                vx: (Math.random() - 0.5) * 4, vy: (Math.random() - 0.5) * 4,
+                                life: 1, color: '#ffd500'
+                            });
+                        }
+                    }
+
+                    if (!b.scored && b.y > py + 24) {
+                        b.scored = true;
+                        if (b.x === 0) {
+                            score += 10;
+                            setBest('skyline', score);
+                            syncHud();
+                        }
+                    }
+                }
+
+                sky.buildings = sky.buildings.filter(b => b.y < H + 80);
+            }
+
+            function drawSkyline() {
+                ctx.save();
+                if (sky.shake > 0) {
+                    ctx.translate((Math.random() - 0.5) * sky.shake, (Math.random() - 0.5) * sky.shake);
+                    sky.shake *= 0.82;
+                }
+
+                const grad = ctx.createLinearGradient(0, 0, 0, H);
+                grad.addColorStop(0, '#03060d');
+                grad.addColorStop(0.55, '#091426');
+                grad.addColorStop(1, '#040812');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, W, H);
+
+                for (const s of sky.stars) {
+                    ctx.fillStyle = `rgba(180, 245, 255, ${s.a})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                const sunR = Math.min(W, H) * 0.14;
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(W * 0.5, H * 0.34, sunR, 0, Math.PI * 2);
+                ctx.clip();
+                const sunGrad = ctx.createLinearGradient(0, H * 0.34 - sunR, 0, H * 0.34 + sunR);
+                sunGrad.addColorStop(0, 'rgba(255, 213, 0, 0.24)');
+                sunGrad.addColorStop(1, 'rgba(255, 42, 133, 0.22)');
+                ctx.fillStyle = sunGrad;
+                ctx.fillRect(W * 0.5 - sunR, H * 0.34 - sunR, sunR * 2, sunR * 2);
+                ctx.fillStyle = '#07101e';
+                for (let y = H * 0.34 - sunR * 0.1; y < H * 0.34 + sunR; y += 11) {
+                    ctx.fillRect(W * 0.5 - sunR, y, sunR * 2, 4);
+                }
+                ctx.restore();
+
+                for (const b of sky.buildings) {
+                    if (b.w <= 12) continue;
+                    ctx.fillStyle = 'rgba(7, 13, 24, 0.94)';
+                    ctx.fillRect(b.x, b.y, b.w, b.h);
+
+                    ctx.strokeStyle = b.accent;
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(b.x + 0.75, b.y + 0.75, Math.max(0, b.w - 1.5), Math.max(0, b.h - 1.5));
+
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+                    for (let wy = b.y + 12; wy < b.y + b.h - 12; wy += 16) {
+                        for (let wx = b.x + 12; wx < b.x + b.w - 14; wx += 26) {
+                            ctx.fillRect(wx, wy, 10, 3);
+                        }
+                    }
+                }
+
+                for (const p of sky.trail) {
+                    ctx.fillStyle = `rgba(0, 255, 247, ${p.life * 0.45})`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 3.5 * p.life, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                for (const sp of sky.sparks) {
+                    ctx.fillStyle = `rgba(255, 213, 0, ${sp.life})`;
+                    ctx.fillRect(sp.x - 2, sp.y - 2, 4, 4);
+                }
+
+                const tilt = Math.max(-0.35, Math.min(0.35, (sky.targetX - sky.planeX) * 0.014));
+                ctx.save();
+                ctx.translate(sky.planeX, sky.planeY);
+                ctx.rotate(tilt);
+
+                ctx.beginPath();
+                ctx.moveTo(0, -26);
+                ctx.lineTo(24, 18);
+                ctx.lineTo(0, 10);
+                ctx.lineTo(-24, 18);
+                ctx.closePath();
+                ctx.fillStyle = '#0b192c';
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#00fff7';
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(0, -10);
+                ctx.lineTo(5, 6);
+                ctx.lineTo(-5, 6);
+                ctx.closePath();
+                ctx.fillStyle = '#ffd500';
+                ctx.fill();
+                ctx.restore();
+
+                ctx.restore();
+            }
+
             function updateSnake(dt) {
                 snakeTimer += dt;
                 if (snakeTimer < 110) return;
@@ -1109,6 +1318,11 @@
             }
 
             function draw() {
+                if (currentGame === 'skyline') {
+                    drawSkyline();
+                    return;
+                }
+
                 ctx.clearRect(0, 0, W, H);
                 ctx.strokeStyle = 'rgba(0,255,247,0.04)';
                 ctx.lineWidth = 1;
@@ -1157,7 +1371,8 @@
                 const dt = Math.min(50, ts - lastTime || 16);
                 lastTime = ts;
                 if (running && !paused) {
-                    if (currentGame === 'snake') updateSnake(dt);
+                    if (currentGame === 'skyline') updateSkyline(dt);
+                    else if (currentGame === 'snake') updateSnake(dt);
                     else if (currentGame === 'tetris') updateTetris(dt);
                     else if (currentGame === 'pong') updatePong();
                     else if (currentGame === 'breakout') updateBreakout();
@@ -1166,7 +1381,6 @@
                 requestAnimationFrame(loop);
             }
 
-            // Gestos táctiles directos sobre el canvas
             canvas.addEventListener('pointerdown', (e) => {
                 if (!running || paused) return;
                 canvas.setPointerCapture(e.pointerId);
@@ -1177,6 +1391,12 @@
                 touchState.moved = 0;
                 touchState.stepAccumulatorX = 0;
                 touchState.fastDrop = false;
+
+                if (currentGame === 'skyline') {
+                    const rect = canvas.getBoundingClientRect();
+                    const relX = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * W;
+                    sky.targetX = Math.max(36, Math.min(W - 36, relX));
+                }
             });
 
             canvas.addEventListener('pointermove', (e) => {
@@ -1187,7 +1407,11 @@
                 touchState.lastY = e.clientY;
                 touchState.moved += Math.hypot(dx, dy);
 
-                if (currentGame === 'pong') {
+                if (currentGame === 'skyline') {
+                    const rect = canvas.getBoundingClientRect();
+                    const relX = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * W;
+                    sky.targetX = Math.max(36, Math.min(W - 36, relX));
+                } else if (currentGame === 'pong') {
                     const rect = canvas.getBoundingClientRect();
                     const relY = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * H;
                     pong.py = Math.max(16, Math.min(H - pong.ph - 16, relY - pong.ph / 2));
@@ -1199,24 +1423,16 @@
                     touchState.stepAccumulatorX += dx;
                     const stepPx = 30;
                     while (Math.abs(touchState.stepAccumulatorX) >= stepPx) {
-                        if (touchState.stepAccumulatorX > 0) {
-                            triggerDir('right');
-                            touchState.stepAccumulatorX -= stepPx;
-                        } else {
-                            triggerDir('left');
-                            touchState.stepAccumulatorX += stepPx;
-                        }
+                        if (touchState.stepAccumulatorX > 0) { triggerDir('right'); touchState.stepAccumulatorX -= stepPx; }
+                        else { triggerDir('left'); touchState.stepAccumulatorX += stepPx; }
                     }
                     touchState.fastDrop = (e.clientY - touchState.startY) > 48;
                 } else if (currentGame === 'snake') {
                     const totalDx = e.clientX - touchState.startX;
                     const totalDy = e.clientY - touchState.startY;
                     if (Math.hypot(totalDx, totalDy) >= 22) {
-                        if (Math.abs(totalDx) > Math.abs(totalDy)) {
-                            triggerDir(totalDx > 0 ? 'right' : 'left');
-                        } else {
-                            triggerDir(totalDy > 0 ? 'down' : 'up');
-                        }
+                        if (Math.abs(totalDx) > Math.abs(totalDy)) triggerDir(totalDx > 0 ? 'right' : 'left');
+                        else triggerDir(totalDy > 0 ? 'down' : 'up');
                         touchState.startX = e.clientX;
                         touchState.startY = e.clientY;
                     }
@@ -1264,7 +1480,7 @@
             window.addEventListener('resize', () => { syncHeroOffset(); resizeCanvas(); });
             syncHeroOffset();
             resizeCanvas();
-            resetGame('snake');
+            resetGame('skyline');
             requestAnimationFrame(loop);
         })();
 
