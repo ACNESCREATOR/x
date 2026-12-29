@@ -410,6 +410,189 @@
         .action-key:active { background: #ffd500; color: #000000; }
 
         /* =========================================
+           SECCIÓN HERRAMIENTAS (MANIFIESTO + SHOWCASE)
+           ========================================= */
+        .digital-tools-section {
+            position: relative;
+            padding: 88px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background:
+                radial-gradient(circle at 50% 0%, rgba(0, 255, 247, 0.11), transparent 58%),
+                #000000;
+        }
+
+        .digital-tools-container {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .tools-manifesto-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            padding: clamp(28px, 5vw, 52px);
+            background: linear-gradient(145deg, rgba(13, 24, 40, 0.94), rgba(5, 10, 18, 0.98));
+            border: 1px solid rgba(0, 255, 247, 0.28);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            text-align: left;
+        }
+
+        .tools-manifesto-card::before {
+            content: "";
+            position: absolute;
+            inset: -1px auto auto 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00fff7, #ffd500, transparent);
+        }
+
+        .tools-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #ffd500;
+            margin-bottom: 16px;
+        }
+
+        .tools-manifesto-quote {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.35rem, 3vw, 2.35rem);
+            font-weight: 800;
+            line-height: 1.22;
+            color: #ffffff;
+            max-width: 24ch;
+            margin-bottom: 18px;
+        }
+
+        .tools-manifesto-quote .accent-cyan {
+            color: #00fff7;
+            text-shadow: 0 0 22px rgba(0, 255, 247, 0.28);
+        }
+
+        .tools-manifesto-sub {
+            color: #c5d6e6;
+            font-size: 1rem;
+            line-height: 1.65;
+            max-width: 68ch;
+            margin-bottom: 28px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .tool-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 22px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 255, 247, 0.5);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .tool-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .tool-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: rgba(0, 255, 247, 0.12);
+            color: #00fff7;
+            font-size: 1.1rem;
+        }
+
+        .tool-card-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #ffd500;
+        }
+
+        .tool-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .tool-card p {
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: #b4c6d8;
+        }
+
+        .tool-card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #00fff7;
+            text-decoration: none;
+        }
+
+        .tool-card-link:hover { color: #ffd500; }
+
+        .tools-footer-cta {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .tools-footer-note { font-size: 0.92rem; color: #9cb3c9; }
+
+        .tools-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 999px;
+            background: #ffd500;
+            color: #000000;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: transform 0.18s ease, box-shadow 0.2s ease;
+        }
+
+        .tools-cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 18px rgba(255, 213, 0, 0.4);
+        }
+
+        /* =========================================
            SECCIONES BASE TEMPORALES
            ========================================= */
         .digital-placeholder-section {
@@ -477,12 +660,17 @@
             .footer-container { width: 90%; }
         }
 
+        @media (max-width: 900px) {
+            .tools-grid { grid-template-columns: 1fr; }
+        }
+
         @media (max-width: 768px) {
             .digital-hero { min-height: 620px; }
             .hero-hud-bar { padding: 8px 12px; }
             .hero-scores { font-size: 0.52rem; gap: 10px; }
             .arrow-pad { right: 14px; bottom: 14px; grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(2, 42px); }
             .arrow-rotate { left: 14px; bottom: 14px; }
+            .digital-tools-section { padding: 64px 16px; }
             .digital-placeholder-section { padding: 50px 20px; }
 
             .navbar { height: 74px; padding: 12px 20px; }
@@ -564,8 +752,8 @@
                     <li><a href="#contacto">Automatización y Contacto</a></li>
                 </ul>
             </li>
-            <li><a href="#servicios">Servicios</a></li>
             <li><a href="#herramientas">Herramientas</a></li>
+            <li><a href="#servicios">Servicios</a></li>
             <li><a href="https://acnespublicidad.com" target="_blank" rel="noopener noreferrer">ACNES Publicidad</a></li>
             <li><a href="#contacto">Contacto</a></li>
             <li>
@@ -625,17 +813,83 @@
         </div>
     </header>
 
+    <!-- SECCIÓN HERRAMIENTAS (ANTES DE SERVICIOS) -->
+    <section class="digital-tools-section" id="herramientas">
+        <div class="digital-tools-container">
+            <div class="tools-manifesto-card">
+                <div class="tools-kicker">
+                    <span class="badge-dot"></span>
+                    Herramientas con propósito · Antes de servicios
+                </div>
+
+                <h2 class="tools-manifesto-quote">
+                    No hacemos simples páginas ni código vacío: hacemos <span class="accent-cyan">herramientas útiles</span> que vuelven el trabajo más fácil y divertido.
+                </h2>
+
+                <p class="tools-manifesto-sub">
+                    Cada desarrollo de ACNES Digital nace para resolver fricciones reales de operación y venta: simuladores visuales, cotizadores en tiempo real y flujos conectados a WhatsApp que tus clientes entienden al instante.
+                </p>
+
+                <div class="tools-grid">
+                    <article class="tool-card">
+                        <div>
+                            <div class="tool-card-top">
+                                <span class="tool-card-icon"><i class="fas fa-sliders"></i></span>
+                                <span class="tool-card-tag">Simuladores</span>
+                            </div>
+                            <h3 style="margin-top: 14px;">Cotizadores y Vista Previa 3D</h3>
+                            <p style="margin-top: 6px;">Permite que el cliente pruebe acabados, medidas y textos en vivo antes de pedir, reduciendo idas y vueltas.</p>
+                        </div>
+                        <a href="https://acnespublicidad.com" target="_blank" rel="noopener noreferrer" class="tool-card-link">
+                            Ver ejemplo en ACNES Publicidad <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </article>
+
+                    <article class="tool-card">
+                        <div>
+                            <div class="tool-card-top">
+                                <span class="tool-card-icon"><i class="fas fa-file-invoice-dollar"></i></span>
+                                <span class="tool-card-tag">Operación</span>
+                            </div>
+                            <h3 style="margin-top: 14px;">Sistemas Cloud a Medida</h3>
+                            <p style="margin-top: 6px;">Paneles ligeros tipo ACNES Cloud para administrar prospectos, cotizaciones activas, archivo y exportación limpia.</p>
+                        </div>
+                        <a href="#contacto" class="tool-card-link">
+                            Solicitar arquitectura <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </article>
+
+                    <article class="tool-card">
+                        <div>
+                            <div class="tool-card-top">
+                                <span class="tool-card-icon"><i class="fab fa-whatsapp"></i></span>
+                                <span class="tool-card-tag">Conversión</span>
+                            </div>
+                            <h3 style="margin-top: 14px;">Pedidos y Atención Guiada</h3>
+                            <p style="margin-top: 6px;">Canastas digitales y mensajes estructurados hacia WhatsApp para cerrar pedidos sin fricción desde el celular.</p>
+                        </div>
+                        <a href="#servicios" class="tool-card-link">
+                            Explorar servicios <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </article>
+                </div>
+
+                <div class="tools-footer-cta">
+                    <p class="tools-footer-note">
+                        ¿Listo para ver cómo aplicamos esto a tu web, SEO y automatización?
+                    </p>
+                    <a href="#servicios" class="tools-cta-btn">
+                        Ver servicios digitales <i class="fas fa-chevron-down"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- SECCIONES BASE TEMPORALES -->
     <section class="digital-placeholder-section" id="servicios">
         <div class="digital-placeholder-container">
             <h2>Servicios Digitales</h2>
-            <p>Sección reservada para definir en el siguiente paso.</p>
-        </div>
-    </section>
-
-    <section class="digital-placeholder-section" id="herramientas">
-        <div class="digital-placeholder-container">
-            <h2>Herramientas</h2>
             <p>Sección reservada para definir en el siguiente paso.</p>
         </div>
     </section>
@@ -660,8 +914,8 @@
                     <h4 class="footer-title">ENLACES</h4>
                     <ul class="footer-links">
                         <li><a href="#">Inicio</a></li>
-                        <li><a href="#servicios">Servicios</a></li>
                         <li><a href="#herramientas">Herramientas</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
                         <li><a href="https://acnespublicidad.com" target="_blank" rel="noopener noreferrer">ACNES Publicidad</a></li>
                         <li><a href="#contacto">Contacto</a></li>
                         <li><a href="sitemap.xml" target="_blank">Mapa del Sitio</a></li>
@@ -731,7 +985,6 @@
             const hold = { left: false, right: false, up: false, down: false };
             const keys = {};
 
-            // Vibórica
             const cell = 24;
             let cols = 40;
             let rows = 24;
@@ -740,7 +993,6 @@
             let nextSnakeDir = { x: 1, y: 0 };
             let food = { x: 12, y: 10 };
 
-            // Tetris
             const tCols = 10;
             const tRows = 18;
             const SHAPES = [
@@ -750,10 +1002,7 @@
             let board = [];
             let piece = null;
 
-            // Pin Pon
             let pong = { py: 260, ay: 260, ph: 110, bx: 600, by: 300, vx: 7.2, vy: 4.5, aiScore: 0 };
-
-            // Ladrillos
             let brk = { px: 540, pw: 150, bx: 600, by: 500, vx: 6.4, vy: -6.4, bricks: [] };
 
             function resizeCanvas() {
