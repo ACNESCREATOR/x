@@ -1037,23 +1037,29 @@
 
             function seedSideTowers() {
                 state.sideTowers = [];
-                for (let z = 8; z <= FAR_Z; z += 11) {
+                for (let z = 6; z <= FAR_Z; z += 9.5) {
                     [-1, 1].forEach(side => {
                         state.sideTowers.push({
                             side,
                             z,
-                            w: 4.5 + Math.random() * 4.2,
-                            h: 9 + Math.random() * 15,
-                            depth: 6.5,
+                            w: 4.8 + Math.random() * 4.8,
+                            h: 10 + Math.random() * 17,
+                            depth: 6.2,
                             gold: Math.random() > 0.45,
-                            spire: Math.random() > 0.55,
+                            spire: Math.random() > 0.4,
+                            setback: Math.random() > 0.45,
+                            beaconPhase: Math.random() * Math.PI * 2,
                             pulse: 0
                         });
                     });
                 }
                 state.arches = [];
-                for (let z = 24; z <= FAR_Z; z += 44) {
-                    state.arches.push({ z, gold: (z / 44) % 2 === 0 });
+                for (let z = 22; z <= FAR_Z; z += 40) {
+                    state.arches.push({
+                        z,
+                        gold: (z / 40) % 2 === 0,
+                        trafficPhase: Math.random() * 10
+                    });
                 }
             }
 
@@ -1070,26 +1076,26 @@
                 if (pattern === 0) {
                     const w = 3.6 + Math.random() * 1.5;
                     const cx = (Math.random() - 0.5) * 9.5;
-                    state.buildings.push({ x1: cx - w * 0.5, x2: cx + w * 0.5, y1: FLOOR_Y, y2: CEIL_Y, z: zPos, depth, accent, nearMiss: false, spire: Math.random() > 0.4 });
+                    state.buildings.push({ x1: cx - w * 0.5, x2: cx + w * 0.5, y1: FLOOR_Y, y2: CEIL_Y, z: zPos, depth, accent, nearMiss: false, spire: Math.random() > 0.4, setback: Math.random() > 0.5 });
                     edgeX = cx > 0 ? -CORRIDOR_HALF_W + 2.2 : CORRIDOR_HALF_W - 2.2;
                     edgeY = (Math.random() - 0.5) * 2.8;
                 } else if (pattern === 1) {
                     const gapCenter = (Math.random() - 0.5) * 6.5;
                     const gapHalf = 3.9;
-                    state.buildings.push({ x1: -CORRIDOR_HALF_W, x2: gapCenter - gapHalf, y1: FLOOR_Y, y2: CEIL_Y, z: zPos, depth, accent: '#00fff7', nearMiss: false, spire: true });
-                    state.buildings.push({ x1: gapCenter + gapHalf, x2: CORRIDOR_HALF_W, y1: FLOOR_Y, y2: CEIL_Y, z: zPos, depth, accent: '#ffd500', nearMiss: false, spire: true });
+                    state.buildings.push({ x1: -CORRIDOR_HALF_W, x2: gapCenter - gapHalf, y1: FLOOR_Y, y2: CEIL_Y, z: zPos, depth, accent: '#00fff7', nearMiss: false, spire: true, setback: false });
+                    state.buildings.push({ x1: gapCenter + gapHalf, x2: CORRIDOR_HALF_W, y1: FLOOR_Y, y2: CEIL_Y, z: zPos, depth, accent: '#ffd500', nearMiss: false, spire: true, setback: false });
                     edgeX = gapCenter + (Math.random() > 0.5 ? 2.1 : -2.1);
                     edgeY = Math.random() > 0.5 ? 2.7 : -1.9;
                 } else if (pattern === 2) {
                     const midY = (Math.random() - 0.35) * 1.4;
                     const halfGapY = 2.1;
-                    state.buildings.push({ x1: -CORRIDOR_HALF_W, x2: CORRIDOR_HALF_W, y1: FLOOR_Y, y2: midY - halfGapY, z: zPos, depth, accent: '#ffd500', nearMiss: false, spire: false });
-                    state.buildings.push({ x1: -CORRIDOR_HALF_W, x2: CORRIDOR_HALF_W, y1: midY + halfGapY, y2: CEIL_Y, z: zPos, depth, accent: '#00fff7', nearMiss: false, spire: false });
+                    state.buildings.push({ x1: -CORRIDOR_HALF_W, x2: CORRIDOR_HALF_W, y1: FLOOR_Y, y2: midY - halfGapY, z: zPos, depth, accent: '#ffd500', nearMiss: false, spire: false, setback: false });
+                    state.buildings.push({ x1: -CORRIDOR_HALF_W, x2: CORRIDOR_HALF_W, y1: midY + halfGapY, y2: CEIL_Y, z: zPos, depth, accent: '#00fff7', nearMiss: false, spire: false, setback: false });
                     edgeX = (Math.random() > 0.5 ? 1 : -1) * 6.8;
                     edgeY = midY;
                 } else {
                     const leftSide = Math.random() > 0.5;
-                    state.buildings.push({ x1: leftSide ? -CORRIDOR_HALF_W : 1.5, x2: leftSide ? -1.5 : CORRIDOR_HALF_W, y1: FLOOR_Y, y2: 2.2, z: zPos, depth, accent, nearMiss: false, spire: true });
+                    state.buildings.push({ x1: leftSide ? -CORRIDOR_HALF_W : 1.5, x2: leftSide ? -1.5 : CORRIDOR_HALF_W, y1: FLOOR_Y, y2: 2.2, z: zPos, depth, accent, nearMiss: false, spire: true, setback: true });
                     edgeX = leftSide ? 7.6 : -7.6;
                     edgeY = 3.1;
                 }
@@ -1318,20 +1324,31 @@
             function drawPrism3D(x1, x2, y1, y2, z1, z2, accent, fillAlpha, opts = {}) {
                 const fbl = project(x1, y1, z1), fbr = project(x2, y1, z1), ftr = project(x2, y2, z1), ftl = project(x1, y2, z1);
                 const bbl = project(x1, y1, z2), bbr = project(x2, y1, z2), btr = project(x2, y2, z2), btl = project(x1, y2, z2);
-                const fog = Math.max(0.08, Math.min(1, 1 - (z1 - 16) / (FAR_Z - 16)));
+                const fog = Math.max(0.08, Math.min(1, 1 - (z1 - 14) / (FAR_Z - 14)));
                 const isGold = accent === '#ffd500';
                 const pulse = opts.pulse || 0;
 
-                ctx.fillStyle = `rgba(5, 11, 20, ${fillAlpha * fog})`;
+                ctx.fillStyle = `rgba(4, 10, 20, ${fillAlpha * fog})`;
                 ctx.beginPath();
                 ctx.moveTo(fbl.sx, fbl.sy); ctx.lineTo(fbr.sx, fbr.sy); ctx.lineTo(ftr.sx, ftr.sy); ctx.lineTo(ftl.sx, ftl.sy);
+                ctx.closePath();
+                ctx.fill();
+
+                const innerX = Math.abs(x1) < Math.abs(x2) ? x1 : x2;
+                const iFb = project(innerX, y1, z1), iFt = project(innerX, y2, z1);
+                const iBb = project(innerX, y1, z2), iBt = project(innerX, y2, z2);
+                ctx.fillStyle = isGold
+                    ? `rgba(255, 213, 0, ${0.045 * fog})`
+                    : `rgba(0, 255, 247, ${0.045 * fog})`;
+                ctx.beginPath();
+                ctx.moveTo(iFb.sx, iFb.sy); ctx.lineTo(iFt.sx, iFt.sy); ctx.lineTo(iBt.sx, iBt.sy); ctx.lineTo(iBb.sx, iBb.sy);
                 ctx.closePath();
                 ctx.fill();
 
                 ctx.strokeStyle = isGold
                     ? `rgba(255, 213, 0, ${(0.88 + pulse * 0.12) * fog})`
                     : `rgba(0, 255, 247, ${(0.88 + pulse * 0.12) * fog})`;
-                ctx.lineWidth = Math.max(0.8, (1.7 + pulse * 1.1) * fog);
+                ctx.lineWidth = Math.max(0.85, (1.65 + pulse * 1.1) * fog);
                 ctx.beginPath();
                 ctx.moveTo(fbl.sx, fbl.sy); ctx.lineTo(bbl.sx, bbl.sy);
                 ctx.moveTo(fbr.sx, fbr.sy); ctx.lineTo(bbr.sx, bbr.sy);
@@ -1340,44 +1357,117 @@
                 ctx.moveTo(fbl.sx, fbl.sy); ctx.lineTo(fbr.sx, fbr.sy); ctx.lineTo(ftr.sx, ftr.sy); ctx.lineTo(ftl.sx, ftl.sy); ctx.closePath();
                 ctx.stroke();
 
-                if (opts.spire && fog > 0.25) {
+                if (opts.setback && fog > 0.2) {
+                    const inset = (x2 - x1) * 0.22;
+                    const topH = y2 + 2.1;
+                    const sfl = project(x1 + inset, y2, z1 + 0.6), sfr = project(x2 - inset, y2, z1 + 0.6);
+                    const stl = project(x1 + inset, topH, z1 + 0.6), str = project(x2 - inset, topH, z1 + 0.6);
+                    ctx.strokeStyle = isGold ? `rgba(0, 255, 247, ${0.72 * fog})` : `rgba(255, 213, 0, ${0.72 * fog})`;
+                    ctx.lineWidth = 1.15;
+                    ctx.beginPath();
+                    ctx.moveTo(sfl.sx, sfl.sy); ctx.lineTo(stl.sx, stl.sy); ctx.lineTo(str.sx, str.sy); ctx.lineTo(sfr.sx, sfr.sy);
+                    ctx.stroke();
+                }
+
+                if (opts.spire && fog > 0.22) {
                     const cx = (x1 + x2) * 0.5;
-                    const baseTop = project(cx, y2, z1);
-                    const tipTop = project(cx, y2 + 3.2, z1);
+                    const baseTop = project(cx, y2 + (opts.setback ? 2.1 : 0), z1 + 0.8);
+                    const tipTop = project(cx, y2 + (opts.setback ? 5.2 : 3.4), z1 + 0.8);
                     ctx.strokeStyle = `rgba(255, 213, 0, ${0.75 * fog})`;
                     ctx.lineWidth = 1.2;
                     ctx.beginPath(); ctx.moveTo(baseTop.sx, baseTop.sy); ctx.lineTo(tipTop.sx, tipTop.sy); ctx.stroke();
-                    ctx.fillStyle = `rgba(0, 255, 247, ${0.9 * fog})`;
-                    ctx.fillRect(tipTop.sx - 2, tipTop.sy - 2, 4, 4);
+
+                    const blink = 0.45 + 0.55 * Math.sin(performance.now() * 0.006 + (opts.beaconPhase || 0));
+                    ctx.fillStyle = isGold ? `rgba(0, 255, 247, ${blink * fog})` : `rgba(255, 213, 0, ${blink * fog})`;
+                    ctx.beginPath(); ctx.arc(tipTop.sx, tipTop.sy, 2.3, 0, Math.PI * 2); ctx.fill();
                 }
 
                 const hPx = Math.abs(fbl.sy - ftl.sy);
                 const wPx = Math.abs(fbr.sx - fbl.sx);
-                if (hPx > 34 && wPx > 24) {
+                if (hPx > 32 && wPx > 22) {
                     ctx.strokeStyle = isGold
-                        ? `rgba(255, 213, 0, ${(0.22 + pulse * 0.45) * fog})`
-                        : `rgba(0, 255, 247, ${(0.22 + pulse * 0.45) * fog})`;
+                        ? `rgba(255, 213, 0, ${(0.22 + pulse * 0.42) * fog})`
+                        : `rgba(0, 255, 247, ${(0.22 + pulse * 0.42) * fog})`;
                     ctx.lineWidth = 1;
-                    const steps = Math.min(6, Math.floor(hPx / 36));
-                    for (let i = 1; i < steps; i++) {
-                        const t = i / steps;
+                    const rows = Math.min(7, Math.floor(hPx / 32));
+                    for (let i = 1; i < rows; i++) {
+                        const t = i / rows;
                         const ly = fbl.sy + (ftl.sy - fbl.sy) * t;
                         ctx.beginPath(); ctx.moveTo(fbl.sx + 4, ly); ctx.lineTo(fbr.sx - 4, ly); ctx.stroke();
                     }
+                    const colX = innerX === x1 ? fbl.sx + Math.min(8, wPx * 0.18) : fbr.sx - Math.min(8, wPx * 0.18);
+                    ctx.strokeStyle = isGold ? `rgba(0, 255, 247, ${0.35 * fog})` : `rgba(255, 213, 0, ${0.35 * fog})`;
+                    ctx.beginPath(); ctx.moveTo(colX, fbl.sy - 4); ctx.lineTo(colX, ftl.sy + 4); ctx.stroke();
                 }
             }
 
             function drawGuideArch(a) {
-                const fog = Math.max(0.06, Math.min(0.65, 1 - a.z / FAR_Z));
+                const fog = Math.max(0.06, Math.min(0.75, 1 - a.z / FAR_Z));
                 const bl = project(-CORRIDOR_HALF_W, FLOOR_Y, a.z);
                 const br = project(CORRIDOR_HALF_W, FLOOR_Y, a.z);
-                const tr = project(CORRIDOR_HALF_W, CEIL_Y, a.z);
-                const tl = project(-CORRIDOR_HALF_W, CEIL_Y, a.z);
-                ctx.strokeStyle = a.gold ? `rgba(255, 213, 0, ${fog * 0.45})` : `rgba(0, 255, 247, ${fog * 0.45})`;
-                ctx.lineWidth = 1.2;
+                const tr = project(CORRIDOR_HALF_W, CEIL_Y + 0.6, a.z);
+                const tl = project(-CORRIDOR_HALF_W, CEIL_Y + 0.6, a.z);
+                const trTop = project(CORRIDOR_HALF_W, CEIL_Y + 1.35, a.z);
+                const tlTop = project(-CORRIDOR_HALF_W, CEIL_Y + 1.35, a.z);
+
+                ctx.strokeStyle = a.gold ? `rgba(255, 213, 0, ${fog * 0.55})` : `rgba(0, 255, 247, ${fog * 0.55})`;
+                ctx.lineWidth = 1.35;
                 ctx.beginPath();
-                ctx.moveTo(bl.sx, bl.sy); ctx.lineTo(tl.sx, tl.sy); ctx.lineTo(tr.sx, tr.sy); ctx.lineTo(br.sx, br.sy);
+                ctx.moveTo(bl.sx, bl.sy); ctx.lineTo(tlTop.sx, tlTop.sy); ctx.lineTo(trTop.sx, trTop.sy); ctx.lineTo(br.sx, br.sy);
+                ctx.moveTo(tl.sx, tl.sy); ctx.lineTo(tr.sx, tr.sy);
                 ctx.stroke();
+
+                const tPos = ((performance.now() * 0.00028 + a.trafficPhase) % 1);
+                const px = tl.sx + (tr.sx - tl.sx) * tPos;
+                const py = (tl.sy + tlTop.sy) * 0.5;
+                ctx.fillStyle = a.gold ? `rgba(0, 255, 247, ${fog * 0.9})` : `rgba(255, 213, 0, ${fog * 0.9})`;
+                ctx.fillRect(px - 4, py - 1.5, 8, 3);
+            }
+
+            function drawSkylineBackdrop(vp) {
+                const horizonY = vp.sy + 14;
+                const skylineBuildings = [
+                    { x: -0.48, w: 0.055, h: 74, gold: false, spire: true },
+                    { x: -0.41, w: 0.065, h: 112, gold: true, spire: false },
+                    { x: -0.33, w: 0.05, h: 88, gold: false, spire: true },
+                    { x: -0.26, w: 0.07, h: 132, gold: false, spire: true },
+                    { x: -0.17, w: 0.055, h: 96, gold: true, spire: false },
+                    { x: -0.10, w: 0.045, h: 72, gold: false, spire: false },
+                    { x: 0.06, w: 0.048, h: 78, gold: true, spire: false },
+                    { x: 0.12, w: 0.062, h: 124, gold: false, spire: true },
+                    { x: 0.20, w: 0.052, h: 92, gold: true, spire: true },
+                    { x: 0.27, w: 0.072, h: 138, gold: false, spire: true },
+                    { x: 0.36, w: 0.058, h: 102, gold: true, spire: false },
+                    { x: 0.43, w: 0.065, h: 82, gold: false, spire: true }
+                ];
+
+                for (const sb of skylineBuildings) {
+                    const bx = vp.sx + sb.x * W;
+                    const bw = sb.w * W;
+                    const bh = sb.h * (H / 720);
+                    const by = horizonY - bh;
+
+                    ctx.fillStyle = 'rgba(3, 8, 17, 0.92)';
+                    ctx.fillRect(bx, by, bw, bh);
+
+                    ctx.strokeStyle = sb.gold ? 'rgba(255, 213, 0, 0.24)' : 'rgba(0, 255, 247, 0.24)';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(bx, by, bw, bh);
+
+                    if (sb.spire) {
+                        const mid = bx + bw * 0.5;
+                        ctx.beginPath(); ctx.moveTo(mid, by); ctx.lineTo(mid, by - 16); ctx.stroke();
+                        ctx.fillStyle = sb.gold ? 'rgba(0, 255, 247, 0.55)' : 'rgba(255, 213, 0, 0.55)';
+                        ctx.fillRect(mid - 1.5, by - 18, 3, 3);
+                    }
+                }
+
+                const mist = ctx.createLinearGradient(0, horizonY - 36, 0, horizonY + 26);
+                mist.addColorStop(0, 'rgba(0, 255, 247, 0)');
+                mist.addColorStop(0.5, 'rgba(0, 255, 247, 0.12)');
+                mist.addColorStop(1, 'rgba(2, 5, 12, 0)');
+                ctx.fillStyle = mist;
+                ctx.fillRect(0, horizonY - 36, W, 62);
             }
 
             function drawDiscountGate(g) {
@@ -1415,7 +1505,6 @@
                 }
             }
 
-            // Caza moderno 3D wireframe: alas en flecha más metidas, malla cyan densa y detalles dorados
             function drawShip3D() {
                 const isBoost = state.boostTimer > 0.05;
                 drawTrail(state.trailL, isBoost);
@@ -1559,22 +1648,32 @@
                 for (let y = vp.sy - sunR * 0.15; y < vp.sy + sunR; y += 9) ctx.fillRect(vp.sx - sunR, y, sunR * 2, 3.5);
                 ctx.restore();
 
+                drawSkylineBackdrop(vp);
+
                 ctx.lineWidth = 1;
                 for (let gx = -CORRIDOR_HALF_W; gx <= CORRIDOR_HALF_W; gx += 2.5) {
                     const p1 = project(gx, FLOOR_Y, 2), p2 = project(gx, FLOOR_Y, FAR_Z);
                     const g = ctx.createLinearGradient(0, p1.sy, 0, p2.sy);
+                    const isEdge = Math.abs(Math.abs(gx) - CORRIDOR_HALF_W) < 0.2;
                     const isCenter = Math.abs(gx) < 0.1;
-                    g.addColorStop(0, isCenter ? 'rgba(255, 213, 0, 0.35)' : 'rgba(0, 255, 247, 0.24)');
+                    g.addColorStop(0, isEdge ? 'rgba(255, 213, 0, 0.55)' : (isCenter ? 'rgba(255, 213, 0, 0.32)' : 'rgba(0, 255, 247, 0.22)'));
                     g.addColorStop(1, 'rgba(0, 255, 247, 0.02)');
                     ctx.strokeStyle = g;
                     ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
                 }
+
                 const zOffset = state.dist % 7;
                 for (let gz = 7 - zOffset; gz < FAR_Z; gz += 7) {
                     const fog = Math.max(0.03, 1 - gz / FAR_Z);
                     const p1 = project(-CORRIDOR_HALF_W, FLOOR_Y, gz), p2 = project(CORRIDOR_HALF_W, FLOOR_Y, gz);
                     ctx.strokeStyle = `rgba(0, 255, 247, ${0.2 * fog})`;
                     ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+
+                    const c1 = project(0, FLOOR_Y, gz), c2 = project(0, FLOOR_Y, gz + 2.8);
+                    ctx.strokeStyle = `rgba(255, 213, 0, ${0.42 * fog})`;
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath(); ctx.moveTo(c1.sx, c1.sy); ctx.lineTo(c2.sx, c2.sy); ctx.stroke();
+                    ctx.lineWidth = 1;
                 }
 
                 const queue = [];
@@ -1584,10 +1683,18 @@
                 for (const t of state.sideTowers) {
                     const x1 = t.side < 0 ? -CORRIDOR_HALF_W - t.w : CORRIDOR_HALF_W;
                     const x2 = t.side < 0 ? -CORRIDOR_HALF_W : CORRIDOR_HALF_W + t.w;
-                    queue.push({ z: t.z, draw: () => drawPrism3D(x1, x2, FLOOR_Y, FLOOR_Y + t.h, t.z, t.z + t.depth, t.gold ? '#ffd500' : '#00fff7', 0.45, { spire: t.spire, pulse: t.pulse }) });
+                    queue.push({
+                        z: t.z,
+                        draw: () => drawPrism3D(x1, x2, FLOOR_Y, FLOOR_Y + t.h, t.z, t.z + t.depth, t.gold ? '#ffd500' : '#00fff7', 0.55, {
+                            spire: t.spire,
+                            setback: t.setback,
+                            beaconPhase: t.beaconPhase,
+                            pulse: t.pulse
+                        })
+                    });
                 }
                 for (const b of state.buildings) {
-                    queue.push({ z: b.z, draw: () => drawPrism3D(b.x1, b.x2, b.y1, b.y2, b.z, b.z + b.depth, b.accent, 0.86, { spire: b.spire }) });
+                    queue.push({ z: b.z, draw: () => drawPrism3D(b.x1, b.x2, b.y1, b.y2, b.z, b.z + b.depth, b.accent, 0.88, { spire: b.spire, setback: b.setback }) });
                 }
                 for (const g of state.gates) {
                     queue.push({ z: g.z, draw: () => drawDiscountGate(g) });
